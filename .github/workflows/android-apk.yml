@@ -4,8 +4,6 @@ on:
   push:
     branches:
       - file-transfer
-      - upstream-99.0.3
-      - upstream-99.0.4
   workflow_dispatch:
 
 jobs:
