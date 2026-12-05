@@ -1740,18 +1740,6 @@ class MeshCoreConnector extends ChangeNotifier {
     return _contactSmazEnabled[contactKeyHex] ?? false;
   }
 
-  bool _lastShowLinkImagesByDefault = false;
-
-  void _onAppSettingsChanged() {
-    final showByDefault = _showLinkImagesByDefault;
-    if (showByDefault == _lastShowLinkImagesByDefault) return;
-    _lastShowLinkImagesByDefault = showByDefault;
-    notifyListeners();
-  }
-
-  bool get _showLinkImagesByDefault =>
-      _appSettingsService?.settings.showLinkImagesByDefault ?? false;
-
   bool isChannelUrlImagesEnabled(int channelIndex) {
     // Loading images from the internet is disabled in this build.
     return false;
@@ -2394,8 +2382,6 @@ class MeshCoreConnector extends ChangeNotifier {
     _retryService = retryService;
     _pathHistoryService = pathHistoryService;
     _appSettingsService = appSettingsService;
-    _lastShowLinkImagesByDefault = _showLinkImagesByDefault;
-    appSettingsService?.addListener(_onAppSettingsChanged);
     _translationService = translationService;
     _messageFilterService?.removeListener(_onMessageFilterChanged);
     _messageFilterService = messageFilterService;
@@ -10320,7 +10306,6 @@ class MeshCoreConnector extends ChangeNotifier {
   void dispose() {
     _messageFilterService?.removeListener(_onMessageFilterChanged);
     _disposed = true;
-    _appSettingsService?.removeListener(_onAppSettingsChanged);
     _scanSubscription?.cancel();
     _isScanningSubscription?.cancel();
     _connectionSubscription?.cancel();

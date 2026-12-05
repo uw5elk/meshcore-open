@@ -5,9 +5,12 @@ import 'package:meshcore_open/helpers/message_url_image_helper.dart';
 
 void main() {
   group('MessageUrlImageHelper', () {
+    // Link images are off by default in this build; these tests cover the
+    // parser itself.
+    setUp(() => MessageUrlImageHelper.loadLinkImages.value = true);
     tearDown(() {
       MessageUrlImageHelper.httpClient = null;
-      MessageUrlImageHelper.loadLinkImages.value = true;
+      MessageUrlImageHelper.loadLinkImages.value = false;
     });
 
     void mockPyxPage(String id) {

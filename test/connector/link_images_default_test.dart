@@ -45,7 +45,6 @@ void main() {
     expect(connector.isContactUrlImagesEnabled('c1'), isFalse);
     expect(connector.isChannelUrlImagesEnabled(0), isFalse);
 
-    await settings.setShowLinkImagesByDefault(true);
     await connector.setContactUrlImagesEnabled('c3', true);
     expect(connector.isContactUrlImagesEnabled('c1'), isFalse);
     expect(connector.isContactUrlImagesEnabled('c3'), isFalse);

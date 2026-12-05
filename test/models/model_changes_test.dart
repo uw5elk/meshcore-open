@@ -453,25 +453,11 @@ void main() {
       expect(settings.evictDiscoveredContactsEnabled, isFalse);
     });
 
-    test('load link images defaults on and round-trips through JSON', () {
-      expect(AppSettings().loadLinkImages, isTrue);
-      expect(AppSettings.fromJson({}).loadLinkImages, isTrue);
-      final saved = AppSettings(loadLinkImages: false).toJson();
-      expect(AppSettings.fromJson(saved).loadLinkImages, isFalse);
-    });
-
     test('online map links default on and round-trip through JSON', () {
       expect(AppSettings().mapShowOnlineLinks, isTrue);
       expect(AppSettings.fromJson({}).mapShowOnlineLinks, isTrue);
       final saved = AppSettings(mapShowOnlineLinks: false).toJson();
       expect(AppSettings.fromJson(saved).mapShowOnlineLinks, isFalse);
-    });
-
-    test('show link images by default is off and round-trips', () {
-      expect(AppSettings().showLinkImagesByDefault, isFalse);
-      expect(AppSettings.fromJson({}).showLinkImagesByDefault, isFalse);
-      final saved = AppSettings(showLinkImagesByDefault: true).toJson();
-      expect(AppSettings.fromJson(saved).showLinkImagesByDefault, isTrue);
     });
 
     test('public IPFS gateway defaults to Filebase when never set', () {

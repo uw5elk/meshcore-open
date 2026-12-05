@@ -24,9 +24,9 @@ class MessageUrlImageHelper {
   @visibleForTesting
   static http.Client? httpClient;
 
-  /// Mirrors [AppSettings.loadLinkImages]. When false, nothing is fetched
-  /// for link images and every parse returns null.
-  static final ValueNotifier<bool> loadLinkImages = ValueNotifier<bool>(true);
+  /// When false, nothing is fetched for link images and every parse returns
+  /// null. Off in this build (radio only); tests switch it on.
+  static final ValueNotifier<bool> loadLinkImages = ValueNotifier<bool>(false);
 
   static final RegExp _pyxPattern = RegExp(
     r'''https?://pyx\.li/\?i=([A-Za-z0-9_-]+)''',

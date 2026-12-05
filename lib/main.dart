@@ -17,7 +17,6 @@ import 'utils/platform_info.dart';
 import 'connector/meshcore_connector.dart';
 import 'games/chess/chess_link.dart';
 import 'games/chess/chess_service.dart';
-import 'helpers/message_url_image_helper.dart';
 import 'models/image_codec_support.dart';
 import 'screens/scanner_screen.dart';
 import 'services/file_job_store_factory.dart';
@@ -189,9 +188,6 @@ void main() async {
   notificationService.setPublicIpfsGateway(
     appSettingsService.settings.publicIpfsGateway,
   );
-  // Images behind links are never fetched in this build (radio only), so the
-  // stored preference, which defaults to on, is ignored.
-  MessageUrlImageHelper.loadLinkImages.value = false;
   appSettingsService.addListener(() {
     notificationService.setPublicIpfsGateway(
       appSettingsService.settings.publicIpfsGateway,
