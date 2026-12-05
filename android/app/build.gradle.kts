@@ -61,6 +61,14 @@ android {
         }
     }
 
+    // abiFilters alone does not keep prebuilt plugin libraries (ONNX Runtime,
+    // ML Kit barcode) for other ABIs out of the APK: ~65 MB of dead weight.
+    packaging {
+        jniLibs {
+            excludes += listOf("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+        }
+    }
+
     signingConfigs {
         create("release") {
             val storeFilePath = keystoreProperties["storeFile"] as String?
