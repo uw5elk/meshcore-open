@@ -12,8 +12,7 @@ import 'package:meshcore_open/widgets/image_send_preview_sheet.dart';
 /// which fails the test even though the sheet has an errorBuilder, so the test
 /// must hand it bytes that actually decode.
 final Uint8List _onePixelPng = base64Decode(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg=='
-  'q842iQAAAABJRU5ErkJggg==',
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==',
 );
 
 /// Radio settings a connected device would report: SF10 / BW 250k / CR 4/5.
