@@ -3314,7 +3314,7 @@
   "connectSheet_chooseRadioSubtitle": "Bluetooth, USB або TCP",
   "connectSheet_stopReconnecting": "Зупинити перепідключення",
   "connectSheet_reconnectFailed": "Не вдалося зв'язатися з {name}. Переконайтеся, що воно увімкнене й поруч.",
-  "chat_composerOffline": "Підключіться до радіо, щоб надсилати повідомлення",
+  "chat_composerOffline": "Підключіть радіо, щоб писати",
   "appSettings_directRetries": "Прямі спроби: {count}",
   "appSettings_directRetriesSubtitle": "Скільки разів пробувати відомий маршрут. Доступно і коли авторотацію вимкнено.",
   "appSettings_floodRetries": "Спроби Flood: {count}",
