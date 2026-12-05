@@ -97,6 +97,8 @@ Future<void> _writeGroup(
       bookmark.text,
       publicGateway: publicGateway,
       respectLoadSetting: false,
+      // Exporting never goes online.
+      allowNetwork: false,
     );
     if (imageUrl != null) {
       final destination = _markdownDestination(imageUrl);

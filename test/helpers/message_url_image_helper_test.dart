@@ -147,5 +147,29 @@ void main() {
         );
       }
     });
+
+    test('allowNetwork false never fetches an ibb.co page', () async {
+      MessageUrlImageHelper.httpClient = MockClient((request) async {
+        fail('Unexpected request to ${request.url}');
+      });
+
+      expect(
+        await MessageUrlImageHelper.parse(
+          'https://ibb.co/abc123',
+          respectLoadSetting: false,
+          allowNetwork: false,
+        ),
+        isNull,
+      );
+      // Links that need no request still resolve.
+      expect(
+        await MessageUrlImageHelper.parse(
+          'https://example.com/photo.png',
+          respectLoadSetting: false,
+          allowNetwork: false,
+        ),
+        'https://example.com/photo.png',
+      );
+    });
   });
 }

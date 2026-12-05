@@ -63,10 +63,13 @@ class MessageUrlImageHelper {
         _imagePattern.hasMatch(text);
   }
 
+  /// With [allowNetwork] false, links whose image can only be found by
+  /// fetching their page (ibb.co) give null instead of a request.
   static Future<String?> parse(
     String text, {
     String publicGateway = AppSettings.defaultPublicIpfsGateway,
     bool respectLoadSetting = true,
+    bool allowNetwork = true,
   }) async {
     if (respectLoadSetting && !loadLinkImages.value) return null;
     final trimmed = text.trim();
@@ -92,6 +95,7 @@ class MessageUrlImageHelper {
 
     final ibbMatch = _ibbSharePattern.firstMatch(trimmed);
     if (ibbMatch != null) {
+      if (!allowNetwork) return null;
       return _extractFromUrl(
         _trimBoundary(ibbMatch.group(0)!),
         RegExp(
