@@ -12,8 +12,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
@@ -22,12 +22,12 @@ jobs:
           flutter-version-file: pubspec.yaml
           cache: true
       - name: Restore Gradle cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ github.run_id }}
+          key: gradle-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: gradle-
       - name: Fetch Gradle (with mirrors)
         run: |
@@ -74,13 +74,13 @@ jobs:
           exit 1
       - name: Save Gradle cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ github.run_id }}
-      - uses: actions/upload-artifact@v4
+          key: gradle-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v6
         with:
           name: meshcore-open-apk
           path: build/app/outputs/flutter-apk/app-release.apk
