@@ -113,6 +113,8 @@
   "settings_rebootDeviceSubtitle": "Перезапуск пристрою MeshCore",
   "settings_rebootDeviceConfirm": "Перезавантажити пристрій? Зв'язок буде розірвано.",
   "settings_debug": "Налагодження",
+  "settings_bleDebugLog": "Журнал налагодження BLE",
+  "settings_bleDebugLogSubtitle": "Команди BLE, відповіді та необроблені дані",
   "settings_appDebugLog": "Журнал застосунку",
   "settings_appDebugLogSubtitle": "Налагоджувальні повідомлення застосунку",
   "settings_about": "Про застосунок",
@@ -139,6 +141,7 @@
   "settings_spreadingFactor": "Spreading factor",
   "settings_codingRate": "Coding rate",
   "settings_txPower": "Потужність TX (дБм)",
+  "settings_txPowerHelper": "0 - 22",
   "settings_error": "Помилка: {message}",
   "@settings_error": {
     "placeholders": {
@@ -278,6 +281,7 @@
   },
   "contacts_filterContacts": "Фільтр контактів…",
   "contacts_noContactsMatchFilter": "Немає контактів за фільтром",
+  "contacts_noMembers": "Немає учасників",
   "contacts_lastSeenNow": "щойно",
   "contacts_lastSeenMinsAgo": "~ {minutes} хв",
   "@contacts_lastSeenMinsAgo": {
@@ -373,9 +377,6 @@
       }
     }
   },
-  "channels_smazCompression": "Стиснення SMAZ",
-  "channels_cyr2latCompression": "Стиснення Cyr2Lat",
-  "channels_cyr2latCompressionDscr": "Під час надсилання замінює частину кириличних літер латинськими.",
   "channels_cyr2latSettingsHeading": "Налаштування Cyr2Lat",
   "channels_cyr2latSettingsSubheading": "Список замін",
   "channels_cyr2latSettingsDscr": "Редагування JSON-конфігурації заміни символів",
@@ -457,7 +458,9 @@
     }
   },
   "chat_selectSendAction": "Вибір дії надсилання",
+  "chat_sendGif": "Надіслати GIF",
   "chat_reply": "Відповісти",
+  "chat_resend": "Надіслати знову",
   "chat_addReaction": "Додати реакцію",
   "chat_me": "Я",
   "emojiCategorySmileys": "Смайли",
@@ -538,6 +541,14 @@
     }
   },
   "debugFrame_hexDump": "Hex-дамп:",
+  "chat_pathManagement": "Керування шляхами",
+  "chat_routingMode": "Режим маршрутизації",
+  "chat_autoUseSavedPath": "Авто (використовувати збережений шлях)",
+  "chat_forceFloodMode": "Примусовий режим Flood",
+  "chat_recentAckPaths": "Підтверджені шляхи (натисніть, щоб використати):",
+  "chat_pathHistoryFull": "Історія шляхів заповнена. Видаліть записи, щоб додати нові.",
+  "chat_hopSingular": "Перехід",
+  "chat_hopPlural": "переходів",
   "chat_hopsCount": "{count} {count, plural, one{хоп} few{хопи} many{хопів} other{хопа}}",
   "@chat_hopsCount": {
     "placeholders": {
@@ -546,17 +557,37 @@
       }
     }
   },
+  "chat_successes": "Успішно",
+  "chat_score": "Оцінка",
   "chat_removePath": "Видалити шлях",
   "chat_noPathHistoryYet": "Історії шляхів ще немає.\nНадішліть повідомлення, щоб знайти шляхи.",
+  "chat_pathActions": "Дії зі шляхом:",
+  "chat_setCustomPath": "Встановити власний шлях",
+  "chat_setCustomPathSubtitle": "Вказати шлях маршрутизації вручну",
+  "chat_clearPath": "Очистити шлях",
+  "chat_clearPathSubtitle": "Примусово повторити пошук при наступному надсиланні",
   "chat_pathCleared": "Шлях скинуто. Наступне повідомлення знову шукатиме маршрут.",
+  "chat_floodModeSubtitle": "Використовувати перемикач маршрутизації в панелі застосунку",
+  "chat_floodModeEnabled": "Режим Flood увімкнено. Вимикайте через іконку маршрутизації на панелі застосунку.",
   "chat_fullPath": "Повний шлях",
+  "chat_pathDetailsNotAvailable": "Деталі шляху ще недоступні. Спробуйте надіслати повідомлення для оновлення.",
+  "chat_pathSetHops": "Шлях встановлено: {hopCount} {hopCount, plural, =1{перехід} few{переходи} many{переходів} other{переходів}} - {status}",
+  "@chat_pathSetHops": {
+    "placeholders": {
+      "hopCount": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "chat_pathSavedLocally": "Збережено локально. Підключіться для синхронізації.",
   "chat_pathDeviceConfirmed": "Пристрій підтвердив.",
   "chat_pathDeviceNotConfirmed": "Пристрій ще не підтвердив.",
   "chat_type": "Тип",
   "chat_path": "Шлях",
   "chat_publicKey": "Публічний ключ",
-  "chat_compressOutgoingMessages": "Стискати вихідні повідомлення",
   "chat_floodForced": "Flood (примусово)",
   "chat_directForced": "Direct (примусово)",
   "chat_hopsForced": "{count} хопів (примусово)",
@@ -836,8 +867,41 @@
   },
   "login_failedMessage": "Помилка входу. Невірний пароль або репітер недоступний.",
   "common_clear": "Очистити",
+  "path_currentPath": "Поточний шлях: {path}",
+  "@path_currentPath": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "path_usingHopsPath": "Використання шляху з {count} {count, plural, =1{переходом} few{переходами} many{переходами} other{переходами}}",
+  "@path_usingHopsPath": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "path_enterCustomPath": "Ввести власний шлях",
   "path_currentPathLabel": "Поточний шлях",
+  "path_hexPrefixInstructions": "Введіть 2-символьні hex-префікси для кожного переходу, розділені комами.",
+  "path_hexPrefixExample": "Приклад: A1,F2,3C (кожен вузол використовує перший байт свого відкритого ключа).",
+  "path_labelHexPrefixes": "Hex-префікси",
+  "path_helperMaxHops": "Макс. 64 переходи. Кожен префікс — 2 шістнадцяткові символи (1 байт)",
+  "path_selectFromContacts": "Вибрати з контактів:",
   "path_noRepeatersFound": "Репітерів і Room-серверів не знайдено.",
+  "path_customPathsRequire": "Власні шляхи вимагають проміжних вузлів, які можуть передавати повідомлення.",
+  "path_invalidHexPrefixes": "Некоректні hex-префікси: {prefixes}",
+  "@path_invalidHexPrefixes": {
+    "placeholders": {
+      "prefixes": {
+        "type": "String"
+      }
+    }
+  },
+  "path_tooLong": "Шлях занадто довгий. Максимум 64 переходи.",
+  "path_setPath": "Встановити шлях",
   "repeater_management": "Керування репітером",
   "repeater_managementTools": "Керування",
   "repeater_status": "Статус",
@@ -850,6 +914,9 @@
   "repeater_settingsSubtitle": "Параметри репітера",
   "repeater_statusTitle": "Статус репітера",
   "repeater_routingMode": "Режим маршрутизації",
+  "repeater_autoUseSavedPath": "Авто (використовувати збережений шлях)",
+  "repeater_forceFloodMode": "Примусовий режим Flood",
+  "repeater_pathManagement": "Керування шляхами",
   "repeater_refresh": "Оновити",
   "repeater_statusRequestTimeout": "Час очікування статусу вичерпано.",
   "repeater_errorLoadingStatus": "Помилка завантаження статусу: {error}",
@@ -1074,6 +1141,7 @@
     }
   },
   "repeater_refreshRadioSettings": "Оновити налаштування радіо",
+  "repeater_refreshLocationSettings": "Оновити налаштування геопозиції",
   "repeater_refreshed": "Оновлено: {label}",
   "@repeater_refreshed": {
     "placeholders": {
@@ -1270,7 +1338,7 @@
     }
   },
   "channelPath_title": "Шлях пакета",
-  "channelPath_viewMap": "Мапа",
+  "channelPath_viewMap": "Карта",
   "channelPath_otherObservedPaths": "Інші спостережені шляхи",
   "channelPath_repeaterHops": "Хопи репітерів",
   "channelPath_noHopDetails": "Для цього пакета немає даних про хопи.",
@@ -1322,7 +1390,7 @@
       }
     }
   },
-  "channelPath_mapTitle": "Мапа шляху",
+  "channelPath_mapTitle": "Карта шляху",
   "channelPath_noRepeaterLocations": "Для цього шляху немає координат репітерів.",
   "channelPath_primaryPath": "Шлях {index} (основний)",
   "@channelPath_primaryPath": {
@@ -1603,9 +1671,9 @@
   "settings_gpxExportContacts": "Експорт companion-вузлів у GPX",
   "settings_gpxExportRepeatersRoom": "Розташування репітерів і Room-серверів",
   "settings_gpxExportChat": "Розташування companion-вузлів",
-  "settings_gpxExportShareText": "Дані мапи, експортовані з meshcore-open",
+  "settings_gpxExportShareText": "Дані карти, експортовані з meshcore-open",
   "settings_gpxExportAllContacts": "Розташування всіх контактів",
-  "settings_gpxExportShareSubject": "Експорт мапи GPX із meshcore-open",
+  "settings_gpxExportShareSubject": "Експорт карти GPX із meshcore-open",
   "map_tapToAdd": "Торкайтеся вузлів, щоб додати їх до шляху.",
   "map_runTrace": "Запустити трасування шляху",
   "map_removeLast": "Видалити останній",
@@ -1621,6 +1689,7 @@
   "scanner_chromeRequiredMessage": "Для Bluetooth цей вебзастосунок потребує Google Chrome або браузера на Chromium.",
   "scanner_bluetoothOff": "Bluetooth вимкнено",
   "snrIndicator_nearByRepeaters": "Репітери поруч",
+  "chat_ShowAllPaths": "Показати всі шляхи",
   "settings_clientRepeatFreqWarning": "Off-grid repeat потребує частоти 433, 869,495 або 918 МГц",
   "settings_clientRepeatSubtitle": "Дозволити пристрою повторювати mesh-пакети для інших",
   "settings_clientRepeat": "Off-grid repeat",
@@ -1640,8 +1709,8 @@
   },
   "losClearAllPoints": "Очистити всі точки",
   "losMenuTitle": "Меню LOS",
-  "losMenuSubtitle": "Торкніться вузлів або утримуйте мапу для власних точок",
-  "losShowDisplayNodes": "Показати вузли мапи",
+  "losMenuSubtitle": "Торкніться вузлів або утримуйте карту для власних точок",
+  "losShowDisplayNodes": "Показати вузли карти",
   "losCustomPoints": "Власні точки",
   "losCustomPointLabel": "Власна {index}",
   "@losCustomPointLabel": {
@@ -1887,6 +1956,16 @@
   "tcpConnectionFailed": "Помилка TCP: {error}",
   "map_showDiscoveryContacts": "Показувати знайдені контакти",
   "map_setAsMyLocation": "Встановити як моє розташування",
+  "@path_routeWeight": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "settings_privacySubtitle": "Які дані передавати",
   "settings_privacy": "Приватність",
   "settings_telemetryBaseMode": "Хто може запитувати заряд і статус",
@@ -1909,8 +1988,7 @@
   "contact_lastSeen": "Востаннє в мережі",
   "contact_teleEnv": "Телеметрія: середовище",
   "contact_teleEnvSubtitle": "Дозволити передачу даних сенсорів середовища",
-  "appSettings_maxMessageRetries": "Макс. повторів повідомлення",
-  "appSettings_maxMessageRetriesSubtitle": "Кількість спроб, після яких повідомлення вважається недоставленим",
+  "path_routeWeight": "{weight}/{max}",
   "settings_telemetryModeUpdated": "Режим телеметрії оновлено",
   "map_showOverlaps": "Збіги ключів репітерів",
   "@radioStats_noiseFloor": {
@@ -1983,16 +2061,8 @@
   "translation_translateMessage": "Перекласти повідомлення",
   "translation_targetLanguage": "Мова перекладу",
   "translation_useAppLanguage": "Мова застосунку",
-  "translation_downloadedModelLabel": "Завантажена модель",
-  "translation_presetModelLabel": "Готова модель Hugging Face",
   "translation_manualUrlLabel": "URL моделі вручну",
-  "translation_downloadModel": "Завантажити модель",
-  "translation_downloading": "Завантаження…",
-  "translation_working": "Обробка…",
-  "translation_stop": "Стоп",
   "translation_mergingChunks": "Об'єднання завантажених частин у файл…",
-  "translation_downloadedModels": "Завантажені моделі",
-  "translation_deleteModel": "Видалити модель",
   "translation_modelDownloaded": "Модель перекладу завантажено.",
   "translation_downloadStopped": "Завантаження зупинено.",
   "translation_downloadFailed": "Помилка завантаження: {error}",
@@ -2128,7 +2198,7 @@
       }
     }
   },
-  "losBlockedSpotsHint": "Торкніться перешкоди, щоб виділити її на мапі.",
+  "losBlockedSpotsHint": "Торкніться перешкоди, щоб виділити її на карті.",
   "losBlockedSpotsTitle": "Перешкоди",
   "losSelectedObstructionTitle": "Вибрана перешкода",
   "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
@@ -2209,7 +2279,6 @@
   "pathEditor_title": "Побудова шляху",
   "pathEditor_hopCounter": "{count} з 64 хопів",
   "pathEditor_noHops": "Хопів ще немає. Торкайтеся репітерів нижче, щоб додати їх по порядку, або збережіть без хопів для direct.",
-  "pathEditor_addHops": "Додавайте хопи по порядку",
   "pathEditor_searchRepeaters": "Пошук репітерів",
   "pathEditor_advancedHex": "Додатково: шлях у hex",
   "pathEditor_hexLabel": "Hex-префікси",
@@ -2223,7 +2292,7 @@
   "pathEditor_unknownHop": "Невідомий репітер",
   "map_zoomIn": "Збільшити",
   "map_zoomOut": "Зменшити",
-  "map_centerMap": "Центрувати мапу",
+  "map_centerMap": "Центрувати карту",
   "chrome_bluetoothRequiresChromium": "Web Bluetooth потребує браузера на Chromium",
   "channels_communityShortId": "ID: {id}…",
   "pathTrace_legendGpsConfirmed": "GPS підтверджено",
@@ -2775,7 +2844,7 @@
   "repeater_extraSf": "Додаткові spreading factor",
   "repeater_extraSfHelper": "До 3 додаткових spreading factor для одночасного прийому, через кому (напр. 9,10). Порожнє значення вимикає.",
   "repeater_lr2021Only": "Лише для репітерів із радіо LR2021. Інші не мають цього параметра й відхиляють його.",
-  "losMapDetailTooltip": "Деталізація мапи",
+  "losMapDetailTooltip": "Деталізація карти",
   "losUnitsTooltip": "Одиниці",
   "losDistance": "Відстань",
   "losClearance": "Зазор",
@@ -2787,7 +2856,7 @@
   "losFromA": "Від A",
   "losFromB": "Від B",
   "losElevation": "Висота",
-  "losCenterOnMap": "Центрувати на мапі",
+  "losCenterOnMap": "Центрувати на карті",
   "losStatusClear": "Чисто",
   "losStatusMarginal": "На межі",
   "losStatusBlocked": "Перешкода",
@@ -2801,7 +2870,7 @@
   "qr_cameraStartFailed": "Не вдалося запустити камеру.\n{details}",
   "imageMessages_downloadFailedWithError": "Не вдалося завантажити модель зображень: {error}",
   "map_nodeId": "ID",
-  "map_markerHideHint": "Сховати: приховано, доки не вийдете з мапи.",
+  "map_markerHideHint": "Сховати: приховано, доки не вийдете з карти.",
   "map_markerRemoveHint": "Видалити: приховано, доки не відновите з меню фільтра.",
   "map_markerRemoved": "Маркер видалено",
   "map_restoreRemovedMarkers": "Відновити видалені маркери",
@@ -2872,9 +2941,6 @@
   "appSettings_showApiKey": "Показати ключ API",
   "appSettings_hideApiKey": "Сховати ключ API",
   "translation_defaultModelName": "Модель",
-  "translation_downloadProgressBytes": "{fileName}: {current} МБ",
-  "translation_downloadProgressTotal": "{fileName}: {current} / {total} МБ ({percent}%)",
-  "translation_downloadedModelDetails": "{size} МБ • {source}",
   "repeater_radioDisconnected": "Радіо відключено",
   "repeater_radioDisconnectedHint": "Підключіться до радіо, щоб надсилати команди, оновлювати чи зберігати зміни.",
   "repeater_cliSend": "Надіслати команду",
@@ -2908,8 +2974,8 @@
   "neighbors_durationSeconds": "{seconds} с",
   "neighbors_durationMinutes": "{minutes} хв {seconds} с",
   "neighbors_durationHours": "{hours} год {minutes} хв",
-  "networkMap_zoomInHint": "Збільште масштаб, щоб побачити онлайн-мапу мережі",
-  "networkMap_loadFailed": "Не вдалося завантажити онлайн-мапу мережі",
+  "networkMap_zoomInHint": "Збільште масштаб, щоб побачити онлайн-карту мережі",
+  "networkMap_loadFailed": "Не вдалося завантажити онлайн-карту мережі",
   "networkMap_inYourContacts": "У ваших контактах",
   "networkMap_status": "Статус",
   "networkMap_statusActive": "Активний за останню годину",
@@ -3229,7 +3295,7 @@
   "backupRestore_backupComplete": "Файл резервної копії створено.",
   "backupRestore_restoreComplete": "Відновлення завершено. Перепідключіться, якщо ви відновили ідентифікатор радіо.",
   "backupRestore_missingModelsTitle": "Моделі не завантажено",
-  "backupRestore_missingModelsMessage": "Відновлені налаштування вибирають моделі, яких немає на цьому пристрої:\n{models}\n\nЗавантажити їх зараз?",
+  "backupRestore_missingModelsMessage": "Відновлені налаштування вибирають моделі, яких немає на цьому пристрої. Завантажити їх зараз?",
   "backupRestore_downloadModels": "Завантажити моделі",
   "backupRestore_downloading": "Завантаження…",
   "backupRestore_cancelDownload": "Скасувати завантаження",
@@ -3249,6 +3315,200 @@
   "connectSheet_stopReconnecting": "Зупинити перепідключення",
   "connectSheet_reconnectFailed": "Не вдалося зв'язатися з {name}. Переконайтеся, що воно увімкнене й поруч.",
   "chat_composerOffline": "Підключіться до радіо, щоб надсилати повідомлення",
+  "appSettings_directRetries": "Прямі спроби: {count}",
+  "appSettings_directRetriesSubtitle": "Скільки разів пробувати відомий маршрут. Доступно і коли авторотацію вимкнено.",
+  "appSettings_floodRetries": "Спроби Flood: {count}",
+  "appSettings_floodRetriesSubtitle": "Скільки разів використовувати Flood. Flood займає більше ефірного часу. Якщо ротацію ввімкнено, вони йдуть після прямих спроб.",
+  "appSettings_loginAttempts": "Спроби входу: {count}",
+  "appSettings_loginAttemptsSubtitle": "Скільки разів пробувати вхід до репітера або room-сервера, перш ніж здатися.",
+  "appSettings_repeatersAndRooms": "Репітери та кімнати",
+  "appSettings_clockSyncAfterLogin": "Синхронізувати годинник репітера під час входу",
+  "appSettings_clockSyncAfterLoginSubtitle": "Після успішного входу на репітер надсилається clock sync. Для кожного репітера можна лишити Типово, Увімк. або Вимк.",
+  "appSettings_loginPasswordAutofocus": "Фокус на полі пароля",
+  "appSettings_loginPasswordAutofocusSubtitle": "Коли відкривається вхід на репітер або в кімнату, курсор стає в порожнє поле пароля. Вимкнено лишає вікно видимим, доки ви не торкнетеся поля.",
+  "appSettings_resetRepeaterRoomSettings": "Скинути налаштування репітерів і кімнат",
+  "appSettings_resetRepeaterRoomSettingsSubtitle": "Відновлює налаштування цього розділу. Вибір, збережений для окремих репітерів, лишається.",
+  "appSettings_repeaterRoomSettingsReset": "Налаштування репітерів і кімнат скинуто",
+  "repeater_clockSyncDefault": "Типово",
+  "repeater_clockSyncOn": "Увімк.",
+  "repeater_clockSyncOff": "Вимк.",
+  "modelDownload_notDownloaded": "Не завантажено",
+  "modelDownload_downloading": "Завантаження",
+  "modelDownload_active": "Активна",
+  "modelDownload_failed": "Не вдалося завантажити",
+  "modelDownload_incomplete": "Неповна",
+  "modelDownload_verifying": "Перевірка завантаження",
+  "modelDownload_useModel": "Використовувати цю модель",
+  "modelDownload_removeFailed": "Не вдалося видалити модель: {error}",
+  "modelDownload_progress": "{current} / {total} МБ ({percent}%)",
+  "chess_menuGames": "Шахові партії",
+  "chess_menuGamesCount": "Шахові партії ({count})",
+  "chess_sheetTitle": "Шахи",
+  "chess_sectionNewGame": "Нова партія",
+  "chess_sectionYourGames": "Ваші партії",
+  "chess_sectionInvites": "Відкриті запрошення",
+  "chess_sectionLive": "Тривають зараз",
+  "chess_sectionFinished": "Завершені",
+  "chess_newChallenge": "Кинути виклик",
+  "chess_newChallengeSubtitle": "Оберіть того, кого нещодавно чутно в цьому каналі",
+  "chess_newOpenInvite": "Опублікувати відкрите запрошення",
+  "chess_newOpenInviteSubtitle": "Прийняти виклик може будь-хто в цьому каналі",
+  "chess_emptyTitle": "Партій поки немає",
+  "chess_emptySubtitle": "Киньте комусь виклик або опублікуйте відкрите запрошення. Спостерігати може будь-хто в каналі.",
+  "chess_vs": "{white} проти {black}",
+  "chess_unknownPlayer": "Невідомий",
+  "chess_rowYourOpenInvite": "Ваше відкрите запрошення",
+  "chess_rowYourChallenge": "Ви кинули виклик: {name}",
+  "chess_rowInviteFrom": "Партія з {name}",
+  "chess_rowStarting": "Очікування початку партії",
+  "chess_rowMoveTurn": "Хід {number} · {turn}",
+  "chess_rowOpenInvite": "{name} шукає партнера для гри",
+  "chess_rowChallengedYou": "{name} кидає вам виклик",
+  "chess_rowInviteDetails": "Час на хід: {deadline}",
+  "chess_accept": "Прийняти",
+  "chess_decline": "Відхилити",
+  "chess_remove": "Видалити",
+  "chess_cancelInvite": "Скасувати запрошення",
+  "chess_cancelInviteTitle": "Скасувати це запрошення?",
+  "chess_sendFailed": "Не вдалося надіслати. Перевірте підключення до радіо.",
+  "chess_challengeSent": "Виклик надіслано: {name}",
+  "chess_inviteSent": "Відкрите запрошення опубліковано",
+  "chess_pickOpponent": "Кому кинути виклик",
+  "chess_noRecentSenders": "Нещодавно в цьому каналі ніхто не писав.",
+  "chess_deadlineLabel": "Час на хід",
+  "chess_deadlineNone": "Без обмеження",
+  "chess_deadline15m": "15 хвилин",
+  "chess_deadline1h": "1 година",
+  "chess_deadline6h": "6 годин",
+  "chess_deadline1d": "1 день",
+  "chess_deadline3d": "3 дні",
+  "chess_colourLabel": "Ваш колір",
+  "chess_colourRandom": "Випадково",
+  "chess_colourWhite": "Білі",
+  "chess_colourBlack": "Чорні",
+  "chess_sendChallenge": "Надіслати виклик",
+  "chess_postInvite": "Опублікувати",
+  "chess_gameGone": "Ця партія більше недоступна.",
+  "chess_playerYou": "{name} (ви)",
+  "chess_toMoveChip": "Хід",
+  "chess_statusYourMove": "Ваш хід",
+  "chess_statusWaiting": "Очікування: {name}",
+  "chess_statusToMove": "Хід: {name}",
+  "chess_statusTimeLeft": "Залишилось на цей хід: {time}",
+  "chess_statusOverdue": "Час на цей хід вичерпано",
+  "chess_statusDrawOffered": "{name} пропонує нічию",
+  "chess_statusUnknownPosition": "Дошка з’явиться після наступного ходу.",
+  "chess_statusUnverified": "Учасників ще не підтверджено. Запросіть оновлення, щоб перевірити їх.",
+  "chess_actionResign": "Здатися",
+  "chess_actionOfferDraw": "Запропонувати нічию",
+  "chess_actionAcceptDraw": "Прийняти нічию",
+  "chess_actionClaimTimeout": "Вимагати перемогу за часом",
+  "chess_actionNudge": "Запросити оновлення",
+  "chess_actionNudgeTooltip": "Попросити гравців повторно надіслати останній хід",
+  "chess_resignConfirmTitle": "Здатися в цій партії?",
+  "chess_resignConfirmBody": "Переможе ваш суперник.",
+  "chess_movesTitle": "Ходи",
+  "chess_noMovesYet": "Ходів поки немає",
+  "chess_movesMissed": "(пропущено)",
+  "chess_promoteTitle": "Перетворення на",
+  "chess_pieceQueen": "Ферзь",
+  "chess_pieceRook": "Тура",
+  "chess_pieceBishop": "Слон",
+  "chess_pieceKnight": "Кінь",
+  "chess_resultDraw": "Нічия",
+  "chess_resultWon": "Перемога: {name}",
+  "chess_resultWithReason": "{result} · {reason}",
+  "chess_endCheckmate": "Мат",
+  "chess_endResignation": "Здача",
+  "chess_endTimeout": "За часом",
+  "chess_endDrawAgreed": "Нічия за згодою",
+  "chess_endStalemate": "Пат",
+  "chess_endInsufficient": "Недостатньо матеріалу для мату",
+  "chess_endFiftyMoves": "Правило 50 ходів",
+  "chess_endRepetition": "Повторення позиції",
+  "chess_endCancelled": "Запрошення скасовано",
+  "chess_endDeclined": "Виклик відхилено",
+  "chess_endExpired": "Запрошення закінчилося",
+  "chess_endTaken": "Інший гравець прийняв раніше",
+  "chess_timeMinutes": "{minutes} хв",
+  "chess_timeHours": "{hours} год {minutes} хв",
+  "chess_timeDays": "{days} д {hours} год",
+  "chess_notificationSender": "Шахи",
+  "chess_notifyChallenge": "{name} кидає вам виклик",
+  "chess_notifyAccepted": "Вашу партію прийнято: {name}",
+  "chess_notifyAcceptedYourMove": "Вашу партію прийнято: {name}. Ви граєте білими, ваш хід.",
+  "chess_notifyDeclined": "{name} відхиляє ваш виклик",
+  "chess_notifyTaken": "Інший гравець прийняв цю партію раніше",
+  "chess_notifyGameStartedYourMove": "Ваша партія почалася. Ви граєте білими, ваш хід.",
+  "chess_notifyYourMove": "{name}: {move}. Ваш хід.",
+  "chess_notifyGameOver": "Ваша партія з {name} завершена",
+  "chess_notifyResigned": "{name} здався. Ви перемогли.",
+  "chess_notifyDrawOffered": "{name} пропонує нічию",
+  "chess_notifyDrawAccepted": "{name} приймає нічию",
+  "chess_notifyTimeout": "{name} вимагає перемогу за часом",
+  "chess_rowChallenge": "{inviter} кидає виклик: {target}",
+  "chess_statusPlayersUnchecked": "Гравців не підтверджено: цей телефон не чув запрошення.",
+  "chess_statusMoveUnconfirmed": "Ваш хід міг не піти. Натисніть «Запросити оновлення», щоб надіслати його знову.",
+  "chess_pieceKing": "Король",
+  "chess_piecePawn": "Пішак",
+  "chess_squareWhitePiece": "{square}: {piece}, білі",
+  "chess_squareBlackPiece": "{square}: {piece}, чорні",
+  "backupRestore_bookmarks": "Закладки",
+  "appSettings_showCompressionIndicator": "Індикатор стиснення",
+  "appSettings_showCompressionIndicatorSubtitle": "Показувати значок на стиснутих повідомленнях (SMAZ, UaZip, UaPack).",
+  "contacts_groupCurrentMembers": "Поточні учасники ({count})",
+  "contacts_groupAddContacts": "Додати контакти",
+  "contacts_groupRemoveMember": "Видалити {name} з групи",
+  "contacts_groupAddMember": "Додати {name} до групи",
+  "contacts_lastSeenNever": "ще не чули",
+  "chat_bookmark": "У закладки",
+  "chat_removeBookmark": "Прибрати із закладок",
+  "chat_showBookmarks": "Показати закладки",
+  "bookmarks_title": "Закладки",
+  "bookmarks_empty": "Немає повідомлень у закладках",
+  "bookmarks_channel": "Канал",
+  "bookmarks_contact": "Контакт",
+  "bookmarks_remove": "Прибрати із закладок",
+  "settings_exportBookmarks": "Експорт закладок у Markdown",
+  "settings_exportBookmarksSubtitle": "Поділіться закладками або збережіть їх у файл Markdown.",
+  "settings_exportBookmarksSuccess": "Закладки експортовано.",
+  "settings_exportBookmarksNoBookmarks": "Немає закладок для експорту.",
+  "receivedImage_packetEchoes": "Пакет {number}: {count, plural, =0{репітер не чутно} one{повторено {count} раз} few{повторено {count} рази} many{повторено {count} разів} other{повторено {count} разу}}",
+  "receivedImage_recoveryPacketEchoes": "Пакет відновлення: {count, plural, =0{репітер не чутно} one{повторено {count} раз} few{повторено {count} рази} many{повторено {count} разів} other{повторено {count} разу}}",
+  "imageSend_preparingPreview": "Підготовка попереднього перегляду…",
+  "imageSend_tryAnother": "Інший варіант",
+  "imageSend_versionsHint": "Кожен варіант відновлюється трохи по-різному. Виберіть той, що найбільше схожий на ваше фото.",
+  "imageSend_versionLabel": "Варіант {number}",
+  "imageSend_versionPackets": "{count, plural, one{{count} пакет} few{{count} пакети} many{{count} пакетів} other{{count} пакета}}",
+  "chatCompression_title": "Стиснення",
+  "chatCompression_label": "Стиснення: {mode}",
+  "chatCompression_off": "Вимк.",
+  "chatCompression_smaz": "SMAZ",
+  "chatCompression_cyr2lat": "Cyr2Lat",
+  "chatCompression_changeHint": "Змінити стиснення для цього чату",
+  "chatCompression_sheetSubtitle": "Діє для повідомлень, які ви надсилаєте в цьому чаті. Зберігається на цьому телефоні.",
+  "chatCompression_offDescription": "Без стиснення. Текст надсилається точно так, як набрано. Його прочитає будь-який застосунок. Байти не економляться.",
+  "chatCompression_smazDescription": "Стиснення без втрат для коротких текстів: SMAZ або UaZip/UaPack, якщо так коротше (найкраще для української). Отримувач має користуватися цією збіркою, інші застосунки покажуть нечитабельний текст на кшталт «s:…». Застосовується, лише коли повідомлення стає коротшим, тому стискаються не всі повідомлення.",
+  "chatCompression_cyr2latDescription": "Стиснення з втратами. Частина кириличних літер замінюється схожими латинськими (А→A, З→3), щоб заощадити байти. Читається в будь-якому застосунку без декодування, але точні символи змінюються, зокрема у ваших надісланих повідомленнях тут. Це може вплинути на копіювання, пошук і технічний текст. Результат залежить від вибраного профілю.",
+  "chatCompression_profile": "Профіль Cyr2Lat",
+  "chatCompression_noStorageId": "Не можна змінити стиснення, доки цей канал не синхронізовано з радіо.",
+  "chatCompression_saveFailed": "Не вдалося зберегти налаштування стиснення. Показано збережене налаштування.",
+  "messageMeta_smazCompressed": "Стиснуто",
+  "addContact_title": "Додати контакт",
+  "addContact_infoBanner": "Якщо ви знаєте відкритий ключ потрібного абонента, можна додати його вручну, не чекаючи на його оголошення (advert).",
+  "addContact_contactType": "Тип контакту",
+  "addContact_name": "Ім'я",
+  "addContact_nameRequired": "Введіть ім'я",
+  "addContact_publicKeyHex": "Відкритий ключ (hex)",
+  "addContact_publicKeyRequired": "Введіть відкритий ключ",
+  "addContact_publicKeyInvalid": "Відкритий ключ має містити 64 hex-символи (32 байти)",
+  "addContact_clipboardKeyLoaded": "Відкритий ключ підставлено. Виберіть тип контакту, введіть ім'я та натисніть «Зберегти».",
+  "addContact_fromDiscovered": "Додати з виявлених контактів",
+  "addContact_saveFailed": "Не вдалося додати контакт.",
+  "coordinateMap_title": "Місцезнаходження",
+  "coordinate_copyLocation": "Копіювати місцезнаходження",
+  "coordinate_openInMaps": "Відкрити на карті",
+  "coordinate_copied": "Місцезнаходження скопійовано",
   "@themes_holidayAutoApplied": {
     "placeholders": {
       "holiday": {
@@ -3827,42 +4087,6 @@
         "type": "String"
       },
       "description": {
-        "type": "String"
-      }
-    }
-  },
-  "@translation_downloadProgressBytes": {
-    "placeholders": {
-      "fileName": {
-        "type": "String"
-      },
-      "current": {
-        "type": "String"
-      }
-    }
-  },
-  "@translation_downloadProgressTotal": {
-    "placeholders": {
-      "fileName": {
-        "type": "String"
-      },
-      "current": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "@translation_downloadedModelDetails": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      },
-      "source": {
         "type": "String"
       }
     }

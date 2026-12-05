@@ -15,6 +15,8 @@ import 'screens/channels_screen.dart';
 import 'utils/platform_info.dart';
 
 import 'connector/meshcore_connector.dart';
+import 'games/chess/chess_link.dart';
+import 'games/chess/chess_service.dart';
 import 'helpers/message_url_image_helper.dart';
 import 'models/image_codec_support.dart';
 import 'screens/scanner_screen.dart';
@@ -144,6 +146,8 @@ void main() async {
       <Uint8List>[blob],
       channelIndex: channelIndex,
       interChunkDelay: Duration.zero,
+      // One blob at a time: echo tracking needs the whole chunk set.
+      repairUnheardChunks: false,
     ),
     // Overwritten by onImageSenderPrefix as soon as SELF_INFO lands.
     senderPrefix: 0,
@@ -185,14 +189,13 @@ void main() async {
   notificationService.setPublicIpfsGateway(
     appSettingsService.settings.publicIpfsGateway,
   );
-  MessageUrlImageHelper.loadLinkImages.value =
-      appSettingsService.settings.loadLinkImages;
+  // Images behind links are never fetched in this build (radio only), so the
+  // stored preference, which defaults to on, is ignored.
+  MessageUrlImageHelper.loadLinkImages.value = false;
   appSettingsService.addListener(() {
     notificationService.setPublicIpfsGateway(
       appSettingsService.settings.publicIpfsGateway,
     );
-    MessageUrlImageHelper.loadLinkImages.value =
-        appSettingsService.settings.loadLinkImages;
   });
   await notificationService.initialize();
   await backgroundService.initialize();
@@ -236,6 +239,9 @@ void main() async {
     // The online network map is disabled in this build.
     uploadsAllowed: false,
   );
+  final chessService = ChessService(
+    link: ConnectorChessLink(connector, settings: appSettingsService),
+  );
 
   await connector.restoreLastRadio();
 
@@ -258,6 +264,7 @@ void main() async {
       imageReassembler: imageReassembler,
       fileTransferService: fileTransferService,
       networkMapUploadService: networkMapUploadService,
+      chessService: chessService,
       chatBackgroundService: chatBackgroundService,
       messageFilterService: messageFilterService,
     ),
@@ -406,6 +413,7 @@ class MeshCoreApp extends StatefulWidget {
   final ImageStreamReassembler imageReassembler;
   final FileTransferService fileTransferService;
   final NetworkMapUploadService networkMapUploadService;
+  final ChessService chessService;
   final ChatBackgroundService chatBackgroundService;
   final MessageFilterService messageFilterService;
 
@@ -428,6 +436,7 @@ class MeshCoreApp extends StatefulWidget {
     required this.imageReassembler,
     required this.fileTransferService,
     required this.networkMapUploadService,
+    required this.chessService,
     required this.chatBackgroundService,
     required this.messageFilterService,
   });
@@ -540,6 +549,7 @@ class _MeshCoreAppState extends State<MeshCoreApp> with WidgetsBindingObserver {
         ChangeNotifierProvider.value(value: widget.receivedImageStore),
         ChangeNotifierProvider.value(value: widget.fileTransferService),
         ChangeNotifierProvider.value(value: widget.networkMapUploadService),
+        ChangeNotifierProvider.value(value: widget.chessService),
         ChangeNotifierProvider.value(value: widget.chatBackgroundService),
         ChangeNotifierProvider.value(value: widget.messageFilterService),
       ],
