@@ -47,7 +47,7 @@ const _gifToken = 'g:testgif123';
 const _markerToken = 'm:45.515232,-122.678385|Camp|poi';
 const _urlText = 'Check https://example.com/photo.png';
 const _png1x1 =
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==';
 
 (MeshCoreConnector, List<SingleChildWidget>, ReceivedImageStore)? _shared;
 

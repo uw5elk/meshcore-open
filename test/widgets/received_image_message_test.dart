@@ -11,7 +11,7 @@ import 'package:meshcore_open/services/received_image_store.dart';
 import 'package:meshcore_open/widgets/received_image_message.dart';
 
 const String _png1x1 =
-    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==';
 
 /// A decoder seam whose availability the test controls.
 ///
