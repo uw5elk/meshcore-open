@@ -101,7 +101,9 @@ class _TelemetryLocationMapState extends State<TelemetryLocationMap> {
                       maxZoom: _maxZoom,
                       interactionOptions: InteractionOptions(
                         flags: ~InteractiveFlag.rotate,
-                        scrollWheelVelocity: isDesktop ? 0.012 : 0.005,
+                        scrollZoomOptions: isDesktop
+                            ? const ScrollZoomOptions.snap(zoomRate: 0.012)
+                            : const ScrollZoomOptions.smooth(),
                         cursorKeyboardRotationOptions:
                             CursorKeyboardRotationOptions.disabled(),
                         keyboardOptions: isDesktop
