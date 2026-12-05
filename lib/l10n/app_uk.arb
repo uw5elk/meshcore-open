@@ -2282,7 +2282,7 @@
   "pathEditor_searchRepeaters": "Пошук репітерів",
   "pathEditor_advancedHex": "Додатково: шлях у hex",
   "pathEditor_hexLabel": "Hex-префікси",
-  "pathEditor_hexHelper": "Два hex-символи на хоп, через кому",
+  "pathEditor_hexHelper": "Hex-символів на хоп: {count}, через кому",
   "pathEditor_invalidTokens": "Некоректно: {tokens}",
   "routing_lastWorked": "працював {when}",
   "routing_deliveryCounts": "доставлено: {successes}, невдач: {failures}",

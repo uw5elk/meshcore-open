@@ -4727,13 +4727,6 @@
       }
     }
   },
-  "@backupRestore_missingModelsMessage": {
-    "placeholders": {
-      "models": {
-        "type": "String"
-      }
-    }
-  },
   "fileTransfer_action": "Send file over radio",
   "fileTransfer_openList": "File transfers",
   "fileTransfer_title": "File transfers",
