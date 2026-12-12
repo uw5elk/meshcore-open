@@ -21,7 +21,6 @@ import '../widgets/sync_progress_overlay.dart';
 import '../utils/keys.dart';
 import '../helpers/snack_bar_builder.dart';
 import 'repeater_acl_screen.dart';
-import 'repeater_regions_screen.dart';
 
 class RepeaterSettingsScreen extends StatefulWidget {
   final Contact repeater;
@@ -1673,18 +1672,6 @@ class _RepeaterSettingsScreenState extends State<RepeaterSettingsScreen> {
                 enabled: connected,
                 onTap: () =>
                     RepeaterAclScreen.push(context, repeater: widget.repeater),
-                contentPadding: EdgeInsets.zero,
-              ),
-              ListTile(
-                leading: const Icon(Icons.landscape),
-                title: Text(l10n.repeater_regionsTitle),
-                subtitle: Text(l10n.repeater_regionsTileSubtitle),
-                trailing: const Icon(Icons.chevron_right),
-                enabled: connected,
-                onTap: () => RepeaterRegionsScreen.push(
-                  context,
-                  repeater: widget.repeater,
-                ),
                 contentPadding: EdgeInsets.zero,
               ),
             ],
