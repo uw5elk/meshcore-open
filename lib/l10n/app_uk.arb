@@ -169,7 +169,7 @@
   "appSettings_enableNotificationsSubtitle": "Сповіщення про повідомлення й advert",
   "appSettings_notificationPermissionDenied": "Дозвіл на сповіщення відхилено",
   "appSettings_notificationsBlockedBrowser": "Заблоковано в цьому браузері. Дозвольте сповіщення для цього сайту в налаштуваннях браузера",
-  "notificationHint_title": "Отримуйте сповіщення про нові повідомлення",
+  "notificationHint_title": "Сповіщення про нові повідомлення",
   "notificationHint_body": "Браузер попросить дозвіл на сповіщення",
   "notificationHint_turnOn": "Увімкнути",
   "appSettings_notificationsEnabled": "Сповіщення ввімкнено",

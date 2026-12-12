@@ -301,7 +301,7 @@ void main() {
         );
 
         expect(tester.takeException(), isNull);
-        expect(find.text('Einschalten'), findsOneWidget);
+        expect(find.text('Увімкнути'), findsOneWidget);
         expect(
           tester.getSize(find.byType(NotificationHintCard)).height,
           lessThanOrEqualTo(568 * 0.4 + 12),
