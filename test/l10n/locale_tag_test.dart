@@ -48,37 +48,26 @@ void main() {
 
   testWidgets('a supported system language is kept', (tester) async {
     expect(
-      await resolvedLocale(tester, const [Locale('de', 'DE')]),
-      const Locale('de'),
+      await resolvedLocale(tester, const [Locale('uk', 'UA')]),
+      const Locale('uk'),
     );
   });
 
   testWidgets('the first supported preferred language wins', (tester) async {
     expect(
-      await resolvedLocale(tester, const [Locale('el', 'GR'), Locale('de')]),
-      const Locale('de'),
-    );
-  });
-
-  testWidgets('Portuguese regions resolve as before', (tester) async {
-    expect(
-      await resolvedLocale(tester, const [Locale('pt', 'PT')]),
-      const Locale('pt', 'PT'),
-    );
-    expect(
-      await resolvedLocale(tester, const [Locale('pt', 'BR')]),
-      const Locale('pt'),
+      await resolvedLocale(tester, const [Locale('el', 'GR'), Locale('uk')]),
+      const Locale('uk'),
     );
   });
 
   testWidgets('a saved language wins over the system language', (tester) async {
     expect(
-      await resolvedLocale(tester, const [Locale('el', 'GR')], saved: 'de'),
-      const Locale('de'),
+      await resolvedLocale(tester, const [Locale('el', 'GR')], saved: 'uk'),
+      const Locale('uk'),
     );
     expect(
-      await resolvedLocale(tester, const [Locale('de')], saved: 'pt_PT'),
-      const Locale('pt', 'PT'),
+      await resolvedLocale(tester, const [Locale('uk')], saved: 'en'),
+      const Locale('en'),
     );
   });
 

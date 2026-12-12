@@ -80,9 +80,9 @@ void main() {
   });
 
   test('direct messages get Mark as read, channels also Mute', () {
-    service.setLocale(const Locale('de'));
+    service.setLocale(const Locale('uk'));
     addTearDown(() => service.setLocale(const Locale('en')));
-    final l10n = lookupAppLocalizations(const Locale('de'));
+    final l10n = lookupAppLocalizations(const Locale('uk'));
 
     final dm = service.webConversationActions(false);
     expect(dm.map((a) => a.action), [notificationMarkReadActionId]);

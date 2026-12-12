@@ -260,8 +260,9 @@ void main() {
     final l10n = AppLocalizations.of(
       tester.element(find.byType(AppSettingsScreen)),
     );
+    // Past the image messages section: the next section's header.
     await tester.scrollUntilVisible(
-      find.text(l10n.appSettings_ipfsImageLinks),
+      find.text(l10n.appSettings_battery.toUpperCase()),
       300,
       scrollable: find.byType(Scrollable).first,
     );

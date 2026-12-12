@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
 import 'package:meshcore_open/l10n/app_localizations_en.dart';
-import 'package:meshcore_open/l10n/app_localizations_fr.dart';
+import 'package:meshcore_open/l10n/app_localizations_uk.dart';
 import 'package:meshcore_open/screens/backup_create_screen.dart';
 import 'package:meshcore_open/screens/backup_restore_screen.dart';
 import 'package:meshcore_open/screens/export_screen.dart';
@@ -858,7 +858,7 @@ void main() {
     testWidgets('the password helper is not cut on a small phone', (
       tester,
     ) async {
-      // French is one of the longest; the test font is far wider than Inter.
+      // Ukrainian is the longer of the two; the test font is far wider than Inter.
       await tester.runAsync(
         () => (FontLoader(
           'Inter',
@@ -866,11 +866,11 @@ void main() {
       );
       tester.platformDispatcher.textScaleFactorTestValue = 2.0;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      final hint = AppLocalizationsFr().backupRestore_importUnavailable;
+      final hint = AppLocalizationsUk().backupRestore_importUnavailable;
       await pumpAndPick(
         tester,
         await encryptedFile(tester),
-        locale: const Locale('fr'),
+        locale: const Locale('uk'),
       );
       await typePassword(tester, 'wrong');
       _setView(tester, const Size(320, 568));

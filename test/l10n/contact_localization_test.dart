@@ -70,13 +70,13 @@ void main() {
       expect(_contact(pathOverride: 3).pathLabel(l10n), '3 hops (forced)');
     });
 
-    test('forced hops use each plural form in Russian', () async {
-      final ru = await AppLocalizations.delegate.load(const Locale('ru'));
-      String label(int hops) => _contact(pathOverride: hops).pathLabel(ru);
-      expect(label(1), '1 хоп (принудительно)');
-      expect(label(2), '2 хопа (принудительно)');
-      expect(label(5), '5 хопов (принудительно)');
-      expect(label(21), '21 хоп (принудительно)');
+    test('forced hops use each plural form in Ukrainian', () async {
+      final uk = await AppLocalizations.delegate.load(const Locale('uk'));
+      String label(int hops) => _contact(pathOverride: hops).pathLabel(uk);
+      expect(label(1), '1 хоп (примусово)');
+      expect(label(2), '2 хопи (примусово)');
+      expect(label(5), '5 хопів (примусово)');
+      expect(label(21), '21 хоп (примусово)');
     });
 
     test('override takes precedence over pathLength', () {

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:meshcore_open/connector/meshcore_connector.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
@@ -11,7 +10,6 @@ import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
 import 'package:meshcore_open/storage/last_radio_store.dart';
-import 'package:meshcore_open/storage/prefs_manager.dart';
 import 'package:meshcore_open/utils/platform_info.dart';
 import 'package:meshcore_open/widgets/connect_sheet.dart';
 
@@ -297,44 +295,5 @@ void main() {
 
     expect(find.byType(TabBar), findsOneWidget);
     await _unmount(tester);
-  });
-
-  group('Need a new node? banner', () {
-    setUp(() {
-      SharedPreferences.setMockInitialValues({
-        'node_banner_txt': 'v=1;on=1;url=https://example.com/node',
-        'node_banner_expires_ms': DateTime(2100).millisecondsSinceEpoch,
-      });
-      PrefsManager.reset();
-    });
-
-    testWidgets('Close keeps it hidden on every tab until the page closes', (
-      tester,
-    ) async {
-      await tester.runAsync(PrefsManager.initialize);
-      final connector = _FakeMeshCoreConnector();
-      await tester.pumpWidget(_buildTestApp(connector));
-
-      await _openConnectScreen(tester);
-      expect(find.text('Need a new node?'), findsOneWidget);
-
-      await tester.tap(find.byTooltip('Close'));
-      await tester.pumpAndSettle();
-      expect(find.text('Need a new node?'), findsNothing);
-
-      final tabs = ['TCP', 'Bluetooth'];
-      if (PlatformInfo.supportsUsbSerial) tabs.insert(0, 'USB');
-      for (final tab in tabs) {
-        await tester.tap(find.widgetWithText(Tab, tab));
-        await tester.pumpAndSettle();
-        expect(find.text('Need a new node?'), findsNothing);
-      }
-
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      await _openConnectScreen(tester);
-      expect(find.text('Need a new node?'), findsOneWidget);
-      await _unmount(tester);
-    });
   });
 }

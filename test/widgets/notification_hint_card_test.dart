@@ -289,14 +289,14 @@ void main() {
 
   for (final dark in [false, true]) {
     testWidgets(
-      'fits 320 dp at 2.0x text in German, ${dark ? 'dark' : 'light'}',
+      'fits 320 dp at 2.0x text in Ukrainian, ${dark ? 'dark' : 'light'}',
       (tester) async {
         await useWebPlugin(WebNotificationPermission.defaultPermissions);
         await pumpCard(
           tester,
           size: const Size(320, 568),
           textScale: 2,
-          locale: const Locale('de'),
+          locale: const Locale('uk'),
           dark: dark,
         );
 

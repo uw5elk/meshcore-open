@@ -107,7 +107,7 @@
   "settings_autoZeroHopAdvertOnGpsUpdateSubtitle": "Налаштування застосунку: після зміни позиції GPS автоматично надсилати нові координати лише сусіднім вузлам (потрібне «Розташування в advert»).",
   "settings_actions": "Дії",
   "settings_deleteAllPaths": "Видалити всі шляхи",
-  "settings_deleteAllPathsSubtitle": "Очистити дані шляхів у всіх контактів.",
+  "settings_deleteAllPathsSubtitle": "Очистити історію шляхів застосунку для всіх контактів",
   "settings_allPathsDeleted": "Шляхи видалено",
   "settings_deleteAllContacts": "Видалити всі контакти",
   "settings_deleteAllContactsSubtitle": "Видалити всі контакти, збережені на радіо",
@@ -140,7 +140,7 @@
   "settings_presets": "Пресети",
   "settings_radioParameters": "Параметри",
   "settings_frequency": "Частота (МГц)",
-  "settings_frequencyHelper": "150,0 – 2500,0",
+  "settings_frequencyHelper": "150,0 – 2500,0 МГц",
   "settings_frequencyInvalid": "Некоректна частота (150–2500 МГц)",
   "settings_bandwidth": "Bandwidth",
   "settings_spreadingFactor": "Spreading factor",
@@ -608,7 +608,7 @@
   "chat_publicKey": "Публічний ключ",
   "chat_floodForced": "Flood (примусово)",
   "chat_directForced": "Direct (примусово)",
-  "chat_hopsForced": "{count} хопів (примусово)",
+  "chat_hopsForced": "{count} {count, plural, one{хоп} few{хопи} many{хопів} other{хопа}} (примусово)",
   "@chat_hopsForced": {
     "placeholders": {
       "count": {
@@ -855,7 +855,7 @@
   "login_password": "Пароль",
   "login_enterPassword": "Введіть пароль",
   "login_savePassword": "Зберегти пароль",
-  "login_savePasswordSubtitle": "Пароль буде безпечно збережено на цьому пристрої",
+  "login_savePasswordSubtitle": "Пароль буде збережено на цьому пристрої",
   "login_repeaterDescription": "Пароль адміністратора відкриває налаштування й CLI. Гостьовий пароль (або порожній) дає лише статус.",
   "login_roomDescription": "Пароль кімнати для гостьового чи адмін-доступу.",
   "login_routing": "Маршрутизація",
@@ -1175,7 +1175,7 @@
   "repeater_cliHelpSetAf": "Задає air-time factor.",
   "repeater_cliHelpSetTx": "Потужність передачі LoRa в дБм (після перезавантаження).",
   "repeater_cliHelpSetRepeat": "Вмикає або вимикає роль репітера на цьому вузлі.",
-  "repeater_cliHelpSetAllowReadOnly": "(Room-сервер) Якщо «on», вхід з порожнім паролем дозволений, але публікувати в кімнату не можна (лише читання).",
+  "repeater_cliHelpSetAllowReadOnly": "(Room-сервер) Якщо «on», вхід без пароля кімнати дозволено: лише читання, без публікацій.",
   "repeater_cliHelpSetFloodMax": "Задає макс. кількість хопів для вхідних flood-пакетів (якщо ≥ max, пакет не пересилається).",
   "repeater_cliHelpSetIntThresh": "Задає поріг завад (дБ). Типово 14. 0 вимикає виявлення завад у каналі.",
   "repeater_cliHelpSetAgcResetInterval": "Задає інтервал скидання AGC. 0 вимикає.",
@@ -1554,8 +1554,8 @@
     }
   },
   "settings_locationGPSEnable": "Увімкнути GPS",
-  "settings_locationGPSEnableSubtitle": "GPS автоматично оновлюватиме розташування.",
-  "settings_locationIntervalSec": "Інтервал GPS (с)",
+  "settings_locationGPSEnableSubtitle": "Оновлює розташування з GPS радіо.",
+  "settings_locationIntervalSec": "Інтервал оновлення (с)",
   "settings_locationIntervalHelper": "від 60 до 86399 секунд",
   "settings_locationIntervalInvalid": "Інтервал: від 60 до 86399 с.",
   "room_management": "Керування Room-сервером",
@@ -1739,12 +1739,12 @@
   "export_messagesDescription": "Повідомлення в закладках, збережені як файл Markdown.",
   "export_locationsTitle": "Геопозиції контактів",
   "export_locationsDescription": "Контакти з відомою геопозицією, збережені як файл GPX для картографічних застосунків.",
-  "settings_gpxExportRepeaters": "Експорт репітерів / Room-серверів у GPX",
+  "settings_gpxExportRepeaters": "Репітери й Room-сервери",
   "settings_gpxExportSuccess": "Файл GPX експортовано.",
   "settings_gpxExportNoContacts": "Немає контактів для експорту.",
   "settings_gpxExportError": "Помилка експорту.",
   "settings_gpxExportAll": "Усі контакти",
-  "settings_gpxExportContacts": "Експорт companion-вузлів у GPX",
+  "settings_gpxExportContacts": "Користувачі / companion",
   "settings_gpxExportRepeatersRoom": "Розташування репітерів і Room-серверів",
   "settings_gpxExportChat": "Розташування companion-вузлів",
   "settings_gpxExportShareText": "Дані карти, експортовані з meshcore-open",
@@ -1766,7 +1766,7 @@
   "scanner_bluetoothOff": "Bluetooth вимкнено",
   "snrIndicator_nearByRepeaters": "Репітери поруч",
   "settings_clientRepeatFreqWarning": "Off-grid repeat потребує частоти 433, 869,495 або 918 МГц",
-  "settings_clientRepeat": "Off-grid repeat",
+  "settings_clientRepeat": "Режим Off-grid repeat",
   "settings_clientRepeatDescription": "Дозволяє цьому пристрою ретранслювати пакети. Призначений для місць, де немає покриття репітерів.\n\nЦей режим використовує обмежений набір частот. Після УВІМКНЕННЯ ви, ймовірно, втратите зв'язок із загальною mesh-мережею. Усі вузли, з якими ви спілкуєтеся, мають використовувати ту саму частоту, смугу пропускання й коефіцієнт розширення (SF). Відрізнятися може лише швидкість кодування (CR).",
   "settings_clientRepeatSwitch": "Режим повтору",
   "settings_clientRepeatNote": "Примітка: Після ВИМКНЕННЯ буде відновлено попередню частоту. Якщо потім не вдається підключитися до mesh-мережі, перевірте попередні налаштування/параметри.",
@@ -1928,13 +1928,13 @@
   "contacts_unread": "Непрочитані",
   "settings_contactSettingsSubtitle": "Як додаються контакти",
   "settings_contactSettings": "Налаштування контактів",
-  "contactsSettings_autoAddRepeatersTitle": "Автододавання репітерів",
-  "contactsSettings_autoAddRoomServersTitle": "Автододавання Room-серверів",
+  "contactsSettings_autoAddRepeatersTitle": "Репітери",
+  "contactsSettings_autoAddRoomServersTitle": "Room-сервери",
   "contactsSettings_otherTitle": "Ліміти списку контактів",
-  "contactsSettings_autoAddTitle": "Автовиявлення",
+  "contactsSettings_autoAddTitle": "Автододавання контактів",
   "contactsSettings_autoAddDescription": "Вперше почуті вузли цих типів додаються до контактів радіо. Інші можна додати пізніше на екрані «Виявлені контакти».",
-  "contactsSettings_autoAddUsersTitle": "Автододавання користувачів",
-  "contactsSettings_autoAddSensorsTitle": "Автододавання сенсорів",
+  "contactsSettings_autoAddUsersTitle": "Користувачі",
+  "contactsSettings_autoAddSensorsTitle": "Сенсори",
   "discoveredContacts_contactAdded": "Контакт додано",
   "contactsSettings_overwriteOldestTitle": "Заміщувати найстаріші",
   "discoveredContacts_Title": "Знайдені контакти",
@@ -2000,12 +2000,12 @@
       }
     }
   },
-  "contactsSettings_overwriteOldestSubtitle": "Коли список контактів повний, найстаріший необраний контакт буде замінено.",
+  "contactsSettings_overwriteOldestSubtitle": "Коли список контактів радіо повний, замінюється найстаріший необраний контакт.",
   "contactsSettings_hopLimit": "Ліміт хопів",
   "contactsSettings_hopLimitOption": "{hops, plural, =0{Без ліміту} =1{1 (лише напряму)} other{{hops}}}",
   "contactsSettings_hopLimitSubtitle": "Радіо автоматично додає лише контакти, до яких менше хопів, ніж це значення.",
-  "contactsSettings_evictDiscoveredContactsTitle": "Видаляти знайдені контакти",
-  "contactsSettings_evictDiscoveredContactsSubtitle": "Коли ввімкнено, застосунок видаляє найстаріші знайдені контакти після досягнення ліміту списку ({limit}).",
+  "contactsSettings_evictDiscoveredContactsTitle": "Обмежувати знайдені контакти",
+  "contactsSettings_evictDiscoveredContactsSubtitle": "Список знайдених контактів обмежено {limit} записами, найстаріші видаляються. Вимкніть, щоб зняти ліміт.",
   "@contactsSettings_evictDiscoveredContactsSubtitle": {
     "placeholders": {
       "limit": {
@@ -2078,7 +2078,6 @@
   "contact_lastSeen": "Востаннє чули",
   "contact_teleEnv": "Телеметрія: середовище",
   "contact_teleEnvSubtitle": "Дозволити передачу даних сенсорів середовища",
-  "appSettings_ipfsImageLinks": "Налаштування IPFS-провайдера",
   "settings_telemetryModeUpdated": "Режим телеметрії оновлено",
   "map_showOverlaps": "Збіги ключів репітерів",
   "chat_sendCooldown": "Зачекайте перед наступним надсиланням.",
@@ -2261,7 +2260,7 @@
   "repeater_cliHelpRegionListAllowed": "Виводить регіони, що дозволяють flood.",
   "repeater_cliHelpRegionListDenied": "Виводить регіони, що забороняють flood.",
   "background_serviceTitle": "MeshCore працює",
-  "background_serviceText": "BLE-з'єднання активне",
+  "background_serviceText": "З'єднання з радіо активне",
   "appSettings_translationModelDeleted": "Видалено: {name}",
   "@appSettings_translationModelDeleted": {
     "placeholders": {
@@ -2760,8 +2759,8 @@
     }
   },
   "settings_regionDefaultNone": "Немає",
-  "settings_telemetryPerContactHint": "Щоб дозволити контакту, відкрийте його чат і виберіть «Налаштування контакту» в меню.",
-  "settings_multiAckSubtitle": "Додаткові ACK для кращої доставки; більше ефірного часу",
+  "settings_telemetryPerContactHint": "Щоб дозволити окремому контакту, відкрийте його чат і виберіть «Налаштування контакту» в меню.",
+  "settings_multiAckSubtitle": "2 ACK замість 1, коли ACK іде назад прямим шляхом. Надійніше, але більше ефіру.",
   "settings_presetCustom": "Власний",
   "settings_txPowerRangeHelper": "від {min} до {max} дБм",
   "@settings_txPowerRangeHelper": {
@@ -2782,7 +2781,7 @@
       }
     }
   },
-  "settings_pathHashModeHelper": "Розмір ID вузла в шляху flood-пакетів, які надсилає це радіо: 1 байт (256 ID, до 64 хопів), 2 байти (65 тис. ID, до 32 хопів), 3 байти (16 млн ID, до 21 хопа). Більші ID зменшують колізії, але репітери з прошивкою старішою за v1.14 відкидають пакети з 2- чи 3-байтовими ID.",
+  "settings_pathHashModeHelper": "Розмір ID вузла в шляху flood-пакетів, які надсилає це радіо:\n\n- 1 байт: 256 ID, до 64 хопів. \"ab\".\n- 2 байти: 65 тис. ID, до 32 хопів. \"ab12\".\n- 3 байти: 16 млн ID, до 21 хопа. \"ab12cd\".\n\nБільші ID рідше збігаються, але репітери з прошивкою старшою за v1.14 відкидають пакети з 2- і 3-байтовими ID.",
   "settings_requiresFirmware": "Потрібна прошивка {version} або новіша",
   "@settings_requiresFirmware": {
     "placeholders": {
@@ -3679,7 +3678,7 @@
     "description": "Message filter: Filter messages"
   },
   "messageFilter_filteringSection": "Фільтрація",
-  "messageFilter_enabledSubtitle": "Застосовується до повідомлень каналів",
+  "messageFilter_enabledSubtitle": "Діє в усіх каналах, якщо не вимкнено в меню каналу",
   "@messageFilter_enabledSubtitle": {
     "description": "Message filter: Applies to channel messages"
   },
@@ -3701,7 +3700,7 @@
   "messageFilter_rulesTitle": "Правила",
   "messageFilter_rulesHint": "Приховувати повідомлення за словом, фразою або ім’ям відправника",
   "messageFilter_rulesEmptyTitle": "Правил ще немає",
-  "messageFilter_rulesEmpty": "Правил немає. Додайте слово, фразу чи ім'я відправника, щоб ховати такі повідомлення.",
+  "messageFilter_rulesEmpty": "Додайте слово, фразу чи ім'я відправника, щоб ховати такі повідомлення",
   "@messageFilter_rulesEmpty": {
     "description": "Message filter: No rules yet. Add a word, phrase or sender name to hide messages that match it."
   },
@@ -3800,7 +3799,7 @@
   "@messageFilter_duplicates": {
     "description": "Message filter: Repeated messages"
   },
-  "messageFilter_duplicatesSubtitle": "Те саме повідомлення повторно або від кількох відправників",
+  "messageFilter_duplicatesSubtitle": "Повтор від однієї людини або від 3+ людей",
   "@messageFilter_duplicatesSubtitle": {
     "description": "Message filter: The same message sent again, or by several senders"
   },
@@ -3836,7 +3835,7 @@
   },
   "messageFilter_resetLearningSubtitle": "Забути все, чого фільтр навчився з повідомлень, позначених як спам, і недавніх повідомлень",
   "messageFilter_resetLearningNothing": "Ще нічого не вивчено",
-  "messageFilter_resetLearningConfirm": "Забути все, чого навчилися з ваших позначок «Спам» і «Не спам»? Правила збережуться.",
+  "messageFilter_resetLearningConfirm": "Забути все, чого навчився фільтр? Правила збережуться.",
   "@messageFilter_resetLearningConfirm": {
     "description": "Message filter: Forget everything learned from your Spam and Not spam taps? Your rules are kept."
   },
@@ -4320,9 +4319,9 @@
   "chatCompression_smaz": "SMAZ",
   "chatCompression_cyr2lat": "Cyr2Lat",
   "chatCompression_sheetSubtitle": "Для ваших повідомлень у цьому чаті. Зберігається на телефоні.",
-  "chatCompression_offDescription": "Без стиснення. Текст іде як набрано, його прочитає будь-який застосунок. Байти не економляться.",
-  "chatCompression_smazDescription": "Без втрат: SMAZ або UaZip/UaPack, якщо так коротше (найкраще для української). Отримувач має мати цю збірку, інші застосунки покажуть нечитабельне «s:…». Стискається лише те, що стає коротшим.",
-  "chatCompression_cyr2latDescription": "З втратами. Замінює частину кириличних літер схожими латинськими (А→A, З→3), щоб заощадити байти. Читається в будь-якому застосунку, але символи змінюються, зокрема у ваших надісланих тут. Може заважати копіюванню, пошуку й технічному тексту. Результат залежить від профілю.",
+  "chatCompression_offDescription": "Текст іде як набрано. Читається будь-де.",
+  "chatCompression_smazDescription": "Стискає текст: SMAZ або UaZip для української. Лише якщо стає коротше. Інші застосунки покажуть «s:…» чи «z:…» замість тексту.",
+  "chatCompression_cyr2latDescription": "Замінює кирилицю схожою латиницею (А→A). Читається будь-де, але літери змінюються. Із втратами.",
   "chatCompression_profile": "Профіль Cyr2Lat",
   "chatCompression_noStorageId": "Не можна змінити стиснення, доки цей канал не синхронізовано з радіо.",
   "chatCompression_saveFailed": "Не вдалося зберегти налаштування стиснення. Показано збережене налаштування.",

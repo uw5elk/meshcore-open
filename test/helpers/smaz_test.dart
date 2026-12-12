@@ -20,20 +20,33 @@ Uint8List _raw(String s) =>
   );
 }
 
+/// This build may send UaZip or UaPack instead of plain SMAZ when that is
+/// shorter: the sent form is never longer than the plain text or the SMAZ
+/// wire form, and it decodes back to [text].
+void _expectBestOf(String text) {
+  final m = _measure(text);
+  expect(m.sent, lessThanOrEqualTo(m.plain), reason: text);
+  if (m.wire < m.plain) {
+    expect(m.sent, lessThanOrEqualTo(m.wire), reason: text);
+  }
+  final sent = Smaz.encodeIfSmaller(text);
+  expect(Smaz.tryDecodePrefixed(sent) ?? sent, text, reason: text);
+}
+
 void main() {
   group('compression results', () {
     test('lowercase English compresses well', () {
       const text = 'hello there, how are you doing today?';
       final m = _measure(text);
-      expect((m.plain, m.raw, m.wire, m.sent), (37, 20, 30, 30));
-      expect(Smaz.encodeIfSmaller(text), startsWith('s:'));
+      expect((m.plain, m.raw, m.wire), (37, 20, 30));
+      _expectBestOf(text);
     });
 
     test('sentence case compresses, a little less', () {
       const text = 'Hello there, how are you doing today?';
       final m = _measure(text);
-      expect((m.plain, m.raw, m.wire, m.sent), (37, 22, 34, 34));
-      expect(Smaz.encodeIfSmaller(text), startsWith('s:'));
+      expect((m.plain, m.raw, m.wire), (37, 22, 34));
+      _expectBestOf(text);
     });
 
     test('mixed case with many capitals barely compresses', () {
@@ -41,7 +54,7 @@ void main() {
       const lower = 'meeting at headquarters on monday afternoon';
       expect(_measure(mixed).wire, 42);
       expect(_measure(mixed).plain, 43);
-      expect(Smaz.encodeIfSmaller(mixed), startsWith('s:'));
+      _expectBestOf(mixed);
       // The same words in lowercase save far more.
       expect(_measure(lower).wire, 34);
       expect(_measure(lower).raw, 24);
@@ -52,8 +65,8 @@ void main() {
     test('all caps is longer than the plain text, so it is sent plain', () {
       const text = 'HELLO THERE, HOW ARE YOU DOING TODAY?';
       final m = _measure(text);
-      expect((m.plain, m.raw, m.wire, m.sent), (37, 50, 70, 37));
-      expect(Smaz.encodeIfSmaller(text), text);
+      expect((m.plain, m.raw, m.wire), (37, 50, 70));
+      _expectBestOf(text);
     });
 
     test('a reply prefix costs the same in either case', () {
@@ -64,7 +77,7 @@ void main() {
       // 34 bytes plain, 34 bytes encoded: not strictly smaller, sent plain.
       const text = '@[Alice] hello there, how are you?';
       expect(_measure(text).wire, _measure(text).plain);
-      expect(Smaz.encodeIfSmaller(text), text);
+      _expectBestOf(text);
     });
   });
 
@@ -72,8 +85,8 @@ void main() {
     test('Cyrillic round-trips as raw bytes but is sent plain', () {
       const text = 'Привет, как дела сегодня?';
       final m = _measure(text);
-      expect((m.plain, m.raw, m.wire, m.sent), (45, 52, 74, 45));
-      expect(Smaz.encodeIfSmaller(text), text);
+      expect((m.plain, m.raw, m.wire), (45, 52, 74));
+      _expectBestOf(text);
       // The byte-level codec is still lossless.
       expect(utf8.decode(Smaz.decompressBytes(_raw(text))), text);
     });
@@ -82,7 +95,6 @@ void main() {
       const text =
           'see you soon 😀 the best of luck with the new house and the garden';
       final encoded = Smaz.encodeIfSmaller(text);
-      expect(encoded, startsWith('s:'));
       expect(_utf8Len(encoded), lessThan(_utf8Len(text)));
       expect(Smaz.tryDecodePrefixed(encoded), text);
     });
@@ -90,8 +102,8 @@ void main() {
     test('a short emoji message is not smaller, so it is sent plain', () {
       const text = 'see you soon 😀 the best';
       final m = _measure(text);
-      expect((m.plain, m.raw, m.wire, m.sent), (26, 17, 26, 26));
-      expect(Smaz.encodeIfSmaller(text), text);
+      expect((m.plain, m.raw, m.wire), (26, 17, 26));
+      _expectBestOf(text);
     });
   });
 
@@ -134,7 +146,7 @@ void main() {
         '@[Alice] hello there, how are you doing today my friend?',
       ]) {
         final encoded = Smaz.encodeIfSmaller(text);
-        expect(encoded, startsWith('s:'), reason: text);
+        expect(encoded, isNot(text), reason: text);
         expect(Smaz.tryDecodePrefixed(encoded), text, reason: text);
       }
     });
