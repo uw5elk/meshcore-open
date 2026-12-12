@@ -20,42 +20,63 @@ import 'package:meshcore_open/games/chess/ui/chess_game_screen.dart';
 import 'package:meshcore_open/games/chess/ui/chess_games_sheet.dart';
 import 'package:meshcore_open/games/hash_chain.dart';
 import 'package:meshcore_open/l10n/app_localizations.dart';
+import 'package:meshcore_open/models/channel.dart';
+import 'package:meshcore_open/models/channel_message.dart';
 import 'package:meshcore_open/models/contact.dart';
+import 'package:meshcore_open/models/message_filter.dart';
 import 'package:meshcore_open/review_mode/review_radio.dart';
+import 'package:meshcore_open/screens/about_screen.dart';
 import 'package:meshcore_open/screens/add_contact_screen.dart';
 import 'package:meshcore_open/screens/app_debug_log_screen.dart';
 import 'package:meshcore_open/screens/app_settings_screen.dart';
+import 'package:meshcore_open/screens/backup_create_screen.dart';
+import 'package:meshcore_open/screens/backup_restore_screen.dart';
 import 'package:meshcore_open/screens/ble_debug_log_screen.dart';
 import 'package:meshcore_open/screens/channel_chat_screen.dart';
 import 'package:meshcore_open/screens/channel_message_path_screen.dart';
 import 'package:meshcore_open/screens/channels_screen.dart';
 import 'package:meshcore_open/screens/chat_screen.dart';
-import 'package:meshcore_open/screens/chrome_required_screen.dart';
 import 'package:meshcore_open/screens/companion_radio_stats_screen.dart';
+import 'package:meshcore_open/screens/contact_settings_screen.dart';
 import 'package:meshcore_open/screens/contacts_screen.dart';
 import 'package:meshcore_open/screens/coordinate_map_screen.dart';
+import 'package:meshcore_open/screens/device_info_screen.dart';
 import 'package:meshcore_open/screens/discovery_screen.dart';
+import 'package:meshcore_open/screens/filtered_messages_screen.dart';
 import 'package:meshcore_open/screens/line_of_sight_map_screen.dart';
+import 'package:meshcore_open/screens/location_picker_screen.dart';
+import 'package:meshcore_open/screens/location_settings_screen.dart';
 import 'package:meshcore_open/screens/map_cache_screen.dart';
 import 'package:meshcore_open/screens/map_screen.dart';
+import 'package:meshcore_open/screens/message_filter_rules_screen.dart';
+import 'package:meshcore_open/screens/message_filter_settings_screen.dart';
 import 'package:meshcore_open/screens/neighbors_screen.dart';
+import 'package:meshcore_open/screens/node_name_screen.dart';
 import 'package:meshcore_open/screens/path_trace_map.dart';
+import 'package:meshcore_open/screens/privacy_settings_screen.dart';
+import 'package:meshcore_open/screens/radio_settings_screen.dart';
 import 'package:meshcore_open/screens/repeater_cli_screen.dart';
+import 'package:meshcore_open/screens/node_location_screen.dart';
+import 'package:meshcore_open/screens/repeater_device_info_screen.dart';
 import 'package:meshcore_open/screens/repeater_hub_screen.dart';
 import 'package:meshcore_open/screens/repeater_settings_screen.dart';
 import 'package:meshcore_open/screens/repeater_status_screen.dart';
+import 'package:meshcore_open/screens/connect_screen.dart';
 import 'package:meshcore_open/screens/scanner_screen.dart';
 import 'package:meshcore_open/screens/settings_screen.dart';
+import 'package:meshcore_open/screens/share_contact_screen.dart';
 import 'package:meshcore_open/screens/tcp_screen.dart';
 import 'package:meshcore_open/screens/telemetry_screen.dart';
 import 'package:meshcore_open/screens/usb_screen.dart';
 import 'package:meshcore_open/services/app_debug_log_service.dart';
 import 'package:meshcore_open/services/app_settings_service.dart';
+import 'package:meshcore_open/services/backup_service.dart';
 import 'package:meshcore_open/services/ble_debug_log_service.dart';
 import 'package:meshcore_open/services/chat_text_scale_service.dart';
 import 'package:meshcore_open/services/file_transfer_service.dart';
 import 'package:meshcore_open/services/image_codec_service.dart';
 import 'package:meshcore_open/services/map_tile_cache_service.dart';
+import 'package:meshcore_open/services/message_filter/message_filter_service.dart';
 import 'package:meshcore_open/services/message_retry_service.dart';
 import 'package:meshcore_open/services/network_map/network_map_upload_service.dart';
 import 'package:meshcore_open/services/path_history_service.dart';
@@ -88,6 +109,9 @@ Future<_Env> _connect(WidgetTester tester) async {
   final retry = MessageRetryService();
   final settings = AppSettingsService();
   final translation = TranslationService(settings);
+  final filter = MessageFilterService(
+    trainer: MessageFilterService.trainInline,
+  );
   final chess = ChessService(
     link: ConnectorChessLink(connector, settings: settings),
     startHousekeeping: false,
@@ -118,9 +142,28 @@ Future<_Env> _connect(WidgetTester tester) async {
     ChangeNotifierProvider.value(
       value: NetworkMapUploadService(connector: connector, settings: settings),
     ),
+    ChangeNotifierProvider.value(value: filter),
   ]);
   await tester.runAsync(() async {
     await settings.loadSettings();
+    await filter.load();
+    // A long rule and a sender rule for the Rules page.
+    await filter.addRule(
+      const FilterRule(
+        id: 'long',
+        pattern: 'Buy cheap radios now at the best price anywhere on the mesh',
+        field: FilterRuleField.both,
+        match: FilterRuleMatch.wholeWord,
+      ),
+    );
+    await filter.addRule(
+      const FilterRule(
+        id: 'sender',
+        pattern: 'Spam Bot',
+        field: FilterRuleField.sender,
+        match: FilterRuleMatch.exact,
+      ),
+    );
     connector.initialize(
       retryService: retry,
       pathHistoryService: PathHistoryService(storage),
@@ -193,6 +236,35 @@ void _seedChessGames(ChessService chess, String channelId) {
   );
 }
 
+/// A few filtered messages with long names for the Filtered Messages list.
+class _FilteredMessagesConnector extends MeshCoreConnector {
+  @override
+  bool get isConnected => true;
+
+  @override
+  List<(Channel, ChannelMessage)> recentFilteredChannelMessages({
+    int limit = 200,
+  }) => [
+    for (final (i, reason) in ['textRule', 'duplicate', 'learned'].indexed)
+      (
+        Channel(
+          index: i + 1,
+          name: 'Regional Emergency Coordination Net $i',
+          psk: Uint8List(16),
+        ),
+        ChannelMessage(
+          senderName: 'Bartholomew Repeater Fan',
+          text: 'Limited offer, visit the totally genuine site today',
+          timestamp: DateTime.now().subtract(Duration(hours: i)),
+          isOutgoing: false,
+          channelIndex: i + 1,
+          filterReason: reason,
+          filterDetail: 'visit the totally genuine site today',
+        ),
+      ),
+  ];
+}
+
 Contact _contactOfType(MeshCoreConnector c, int type) => c.contacts.firstWhere(
   (x) => x.type == type,
   orElse: () => c.contacts.first,
@@ -218,6 +290,9 @@ _interactions = {
   'Contacts add page': (t, _) async {
     await t.tap(find.byType(FloatingActionButton));
   },
+  'MessageFilterRules selection': (t, _) async {
+    await t.longPress(find.byKey(const ValueKey('messageFilter_rule_long')));
+  },
   // Four routing modes (Auto, Flood, Direct, Manual) share one row.
   'Chess games sheet': (t, c) async {
     unawaited(
@@ -227,6 +302,10 @@ _interactions = {
       ),
     );
   },
+  // Lays out the sections below the first screen.
+  'DeviceInfo scrolled': (t, _) async {
+    await t.drag(find.byType(ListView), const Offset(0, -3000));
+  },
   'Routing sheet': (t, c) async {
     unawaited(
       ContactRoutingSheet.show(
@@ -235,6 +314,46 @@ _interactions = {
       ),
     );
   },
+  // A backup with every item, so the list and the pinned button show.
+  'BackupRestore with a file': (t, _) async {
+    final dir = Directory.systemTemp.createTempSync('backup_layout');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final path = await t.runAsync(() async {
+      final file = File('${dir.path}/backup.json');
+      await file.writeAsString(
+        await BackupService.encodeBackup({
+          'format': 'meshcore-open-backup',
+          'version': 1,
+          'sourcePublicKey': '0011223344',
+          'items': [for (final item in BackupItem.values) item.name],
+          'sections': <String, Object?>{},
+        }, password: ''),
+      );
+      return file.path;
+    });
+    const channel = MethodChannel('plugins.flutter.io/file_selector');
+    final messenger = t.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (_) async => [path!]);
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    final chooseFile = find.byIcon(Icons.file_open_outlined);
+    await t.scrollUntilVisible(
+      chooseFile,
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await t.ensureVisible(chooseFile);
+    await t.pump();
+    await t.tap(chooseFile);
+    // The file is read for real; the pinned button shows once it is.
+    final button = find.byType(FilledButton);
+    for (var i = 0; i < 400 && button.evaluate().isEmpty; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await t.pump();
+    }
+    expect(button, findsOneWidget);
+  },
 };
 
 final Map<String, _ScreenBuilder> _screens = {
@@ -242,15 +361,44 @@ final Map<String, _ScreenBuilder> _screens = {
   'Contacts add page': (_) => const ContactsScreen(),
   'AddContact': (_) => const AddContactScreen(),
   'Routing sheet': (c) => ChatScreen(contact: _contactOfType(c, advTypeChat)),
+  'Connect': (_) => const ConnectScreen(),
   'Scanner': (_) => const ScannerScreen(),
   'Tcp': (_) => const TcpScreen(),
   'Usb': (_) => const UsbScreen(),
-  'ChromeRequired': (_) => const ChromeRequiredScreen(),
   'Contacts': (_) => const ContactsScreen(),
   'Channels': (_) => const ChannelsScreen(),
   'Settings': (_) => const SettingsScreen(),
+  'DeviceInfo': (_) => const DeviceInfoScreen(),
+  'DeviceInfo scrolled': (_) => const DeviceInfoScreen(),
+  'ShareContact': (c) => ShareContactScreen(
+    name: c.deviceDisplayName,
+    publicKeyHex: c.selfPublicKeyHex,
+  ),
   'AppSettings': (_) => const AppSettingsScreen(),
+  'NodeName': (_) => const NodeNameScreen(),
+  'RadioSettings': (c) => RadioSettingsScreen(connector: c),
+  'LocationSettings': (_) => const LocationSettingsScreen(),
+  'LocationPicker': (_) =>
+      const LocationPickerScreen(initial: LatLng(45.515232, -122.678385)),
+  'ContactSettings': (_) => const ContactSettingsScreen(),
+  'PrivacySettings': (_) => const PrivacySettingsScreen(),
+  'MessageFilter': (_) => const MessageFilterSettingsScreen(),
+  'MessageFilterRules': (_) => const MessageFilterRulesScreen(),
+  'MessageFilterRules selection': (_) => const MessageFilterRulesScreen(),
+  'MessageFilterRulesEmpty': (_) => ChangeNotifierProvider(
+    create: (_) => MessageFilterService(),
+    child: const MessageFilterRulesScreen(),
+  ),
+  'BackupCreate': (_) => const BackupCreateScreen(),
+  'BackupRestore': (_) => const BackupRestoreScreen(),
+  'BackupRestore with a file': (_) => const BackupRestoreScreen(),
+  'About': (_) => const AboutScreen(),
   'Discovery': (_) => const DiscoveryScreen(),
+  'FilteredMessages': (_) => ChangeNotifierProvider<MeshCoreConnector>.value(
+    value: _FilteredMessagesConnector(),
+    child: const FilteredMessagesScreen(),
+  ),
+  'FilteredMessages empty': (_) => const FilteredMessagesScreen(),
   'MapCache': (_) => const MapCacheScreen(),
   'CompanionRadioStats': (_) => const CompanionRadioStatsScreen(),
   'AppDebugLog': (_) => const AppDebugLogScreen(),
@@ -272,6 +420,16 @@ final Map<String, _ScreenBuilder> _screens = {
     repeater: _contactOfType(c, advTypeRepeater),
     password: '',
     isAdmin: true,
+  ),
+  'RepeaterDeviceInfo': (c) => RepeaterDeviceInfoScreen(
+    repeater: _contactOfType(c, advTypeRepeater),
+    isAdmin: true,
+  ),
+  'NodeLocation': (c) => NodeLocationScreen(
+    name: _contactOfType(c, advTypeRepeater).name,
+    type: advTypeRepeater,
+    latitude: 45.515232,
+    longitude: -122.678385,
   ),
   'RepeaterStatus': (c) => RepeaterStatusScreen(
     repeater: _contactOfType(c, advTypeRepeater),
@@ -322,16 +480,20 @@ void main() {
       );
 
   setUpAll(() async {
-    SharedPreferences.setMockInitialValues({});
+    // A cached banner record, so the connect screen shows its banner.
+    SharedPreferences.setMockInitialValues({
+      'node_banner_txt': 'v=1;on=1;url=https://example.com/node',
+      'node_banner_expires_ms': DateTime(2100).millisecondsSinceEpoch,
+    });
     PrefsManager.reset();
     await PrefsManager.initialize();
   });
 
   final variants = [
     for (final entry in _screens.entries) (entry, false),
-    // Repeater screens add a banner while the companion radio is offline;
-    // the main and chat screens swap in the Connect button and the
-    // read-only composer bar.
+    // Repeater screens, the radio settings pages and the backup pages add a
+    // banner while the companion radio is offline; the main and chat screens
+    // swap in the Connect button and the read-only composer bar.
     for (final entry in _screens.entries)
       if (entry.key.startsWith('Repeater') ||
           const {
@@ -343,6 +505,14 @@ void main() {
             'ChannelChat',
             'ChessGame',
             'Settings',
+            'DeviceInfo',
+            'NodeName',
+            'RadioSettings',
+            'LocationSettings',
+            'ContactSettings',
+            'PrivacySettings',
+            'BackupCreate',
+            'BackupRestore',
           }.contains(entry.key))
         (entry, true),
   ];

@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart'
+    show WebNotificationPermission;
 import 'package:provider/provider.dart';
 
 import '../connector/meshcore_connector.dart';
@@ -60,12 +62,14 @@ class AppSettingsScreen extends StatelessWidget {
                 child: _settingsCard(_buildAppearanceContent),
               ),
 
-              // NOTIFICATIONS
-              SectionHeader(context.l10n.appSettings_notifications),
-              const MeshCard(
-                padding: EdgeInsets.zero,
-                child: NotificationsSettingsSection(),
-              ),
+              // NOTIFICATIONS: hidden in a browser that cannot show them.
+              if (NotificationService().isSupported) ...[
+                SectionHeader(context.l10n.appSettings_notifications),
+                const MeshCard(
+                  padding: EdgeInsets.zero,
+                  child: NotificationsSettingsSection(),
+                ),
+              ],
 
               // MESSAGING
               SectionHeader(context.l10n.appSettings_messaging),
@@ -302,6 +306,18 @@ class AppSettingsScreen extends StatelessWidget {
           ),
           value: settingsService.settings.showCompressionIndicator,
           onChanged: settingsService.setShowCompressionIndicator,
+        ),
+        const Divider(height: 1, indent: 16),
+        SwitchListTile(
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 4,
+          ),
+          secondary: const Icon(Icons.extension_outlined, size: 24),
+          title: Text(context.l10n.appSettings_gameNotices),
+          subtitle: Text(context.l10n.appSettings_gameNoticesSubtitle),
+          value: settingsService.settings.showChannelGameNotices,
+          onChanged: settingsService.setShowChannelGameNotices,
         ),
       ],
     );
@@ -541,48 +557,53 @@ class AppSettingsScreen extends StatelessWidget {
   ) {
     return Column(
       children: [
-        _ScrollIntoViewOnce(
-          enabled: focusImageMessages,
-          child: SwitchListTile(
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 4,
-            ),
-            secondary: const Icon(Icons.image_outlined, size: 24),
-            title: Text(context.l10n.imageMessages_enableTitle),
-            subtitle: Text(context.l10n.imageMessages_enableSubtitle),
-            value: settingsService.settings.imageMessagesEnabled,
-            onChanged: (value) async {
-              // ImageCodecService.availability requires BOTH the app-level
-              // toggle and its own `enabled` preference; one switch drives both
-              // so the user is never left with a silently half-on feature.
-              final codec = _imageCodecService(context);
-              await settingsService.setImageMessagesEnabled(value);
-              await codec?.setEnabled(value);
-            },
-          ),
-        ),
-        SettingsReveal(
-          visible: settingsService.settings.imageMessagesEnabled,
-          children: [
-            SwitchListTile(
+        // Web: the image model is too big for a browser (image-messages.md).
+        if (!PlatformInfo.isWeb) ...[
+          const Divider(height: 1, indent: 16),
+          _ScrollIntoViewOnce(
+            enabled: focusImageMessages,
+            child: SwitchListTile(
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 16,
                 vertical: 4,
               ),
-              secondary: const Icon(Icons.auto_awesome_outlined, size: 24),
-              title: Text(context.l10n.imageMessages_autoProcessTitle),
-              subtitle: Text(context.l10n.imageMessages_autoProcessSubtitle),
-              value: settingsService.settings.imageProcessAutomatically,
-              onChanged: (value) =>
-                  settingsService.setImageProcessAutomatically(value),
+              secondary: const Icon(Icons.image_outlined, size: 24),
+              title: Text(context.l10n.imageMessages_enableTitle),
+              subtitle: Text(context.l10n.imageMessages_enableSubtitle),
+              value: settingsService.settings.imageMessagesEnabled,
+              onChanged: (value) async {
+                // ImageCodecService.availability requires BOTH the app-level
+                // toggle and its own `enabled` preference; one switch drives
+                // both so the user is never left with a silently half-on
+                // feature.
+                final codec = _imageCodecService(context);
+                await settingsService.setImageMessagesEnabled(value);
+                await codec?.setEnabled(value);
+              },
             ),
-            if (_imageCodecService(context) != null) ...[
-              const Divider(height: 1, indent: 16),
-              const ImageCodecModelsSection(),
+          ),
+          SettingsReveal(
+            visible: settingsService.settings.imageMessagesEnabled,
+            children: [
+              SwitchListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 4,
+                ),
+                secondary: const Icon(Icons.auto_awesome_outlined, size: 24),
+                title: Text(context.l10n.imageMessages_autoProcessTitle),
+                subtitle: Text(context.l10n.imageMessages_autoProcessSubtitle),
+                value: settingsService.settings.imageProcessAutomatically,
+                onChanged: (value) =>
+                    settingsService.setImageProcessAutomatically(value),
+              ),
+              if (_imageCodecService(context) != null) ...[
+                const Divider(height: 1, indent: 16),
+                const ImageCodecModelsSection(),
+              ],
             ],
-          ],
-        ),
+          ),
+        ],
       ],
     );
   }
@@ -728,15 +749,6 @@ class AppSettingsScreen extends StatelessWidget {
           subtitle: Text(context.l10n.appSettings_showOtherNodesSubtitle),
           value: settings.mapShowOtherNodes,
           onChanged: (value) => settingsService.setMapShowOtherNodes(value),
-        ),
-        const Divider(height: 1, indent: 16),
-        SwitchListTile(
-          contentPadding: tilePadding,
-          secondary: const Icon(Icons.polyline_outlined, size: 24),
-          title: Text(context.l10n.appSettings_showOnlineLinks),
-          subtitle: Text(context.l10n.appSettings_showOnlineLinksSubtitle),
-          value: settings.mapShowOnlineLinks,
-          onChanged: (value) => settingsService.setMapShowOnlineLinks(value),
         ),
         const Divider(height: 1, indent: 16),
         MeshNavTile(
@@ -1358,6 +1370,7 @@ class _NotificationsSettingsSectionState
     with WidgetsBindingObserver {
   bool _hasNotificationPermission = false;
   bool _permissionCheckComplete = false;
+  WebNotificationPermission? _webPermission;
   int _permissionCheckGeneration = 0;
 
   @override
@@ -1413,18 +1426,23 @@ class _NotificationsSettingsSectionState
         return;
       }
       if (!mounted) return;
-      if (_permissionCheckComplete && _hasNotificationPermission == granted) {
+      final webPermission = NotificationService().webPermission;
+      if (_permissionCheckComplete &&
+          _hasNotificationPermission == granted &&
+          _webPermission == webPermission) {
         return;
       }
       setState(() {
         _hasNotificationPermission = granted;
         _permissionCheckComplete = true;
+        _webPermission = webPermission;
       });
     });
     isSyncWindow = false;
     if (completedSynchronously) {
       _hasNotificationPermission = syncResult;
       _permissionCheckComplete = true;
+      _webPermission = NotificationService().webPermission;
     }
   }
 
@@ -1437,6 +1455,14 @@ class _NotificationsSettingsSectionState
         settings.notificationsEnabled && _hasNotificationPermission;
     final permissionDenied =
         _permissionCheckComplete && !_hasNotificationPermission;
+    // Web: a browser that was never asked is not denied, and a blocked site
+    // cannot ask again, so the subtitle says where to allow it.
+    final webBlocked = _webPermission == WebNotificationPermission.denied;
+    final subtitle = webBlocked
+        ? l10n.appSettings_notificationsBlockedBrowser
+        : permissionDenied && _webPermission == null
+        ? l10n.appSettings_notificationPermissionDenied
+        : l10n.appSettings_enableNotificationsSubtitle;
     const tilePadding = EdgeInsets.symmetric(horizontal: 16, vertical: 4);
 
     return Column(
@@ -1446,25 +1472,40 @@ class _NotificationsSettingsSectionState
           contentPadding: tilePadding,
           secondary: const Icon(Icons.notifications_outlined, size: 24),
           title: Text(l10n.appSettings_enableNotifications),
-          subtitle: Text(
-            permissionDenied
-                ? l10n.appSettings_notificationPermissionDenied
-                : l10n.appSettings_enableNotificationsSubtitle,
-          ),
+          subtitle: Text(subtitle),
           value: effectiveEnabled,
           onChanged: (value) async {
+            if (value && webBlocked) {
+              showDismissibleSnackBar(
+                context,
+                content: Text(l10n.appSettings_notificationsBlockedBrowser),
+              );
+              return;
+            }
             _permissionCheckGeneration++;
             if (value) {
               final granted = await _requestPermission();
               if (!granted) {
                 if (!context.mounted) return;
+                final webPermission = NotificationService().webPermission;
                 setState(() {
                   _hasNotificationPermission = false;
                   _permissionCheckComplete = true;
+                  _webPermission = webPermission;
                 });
+                // Web: a dismissed prompt leaves the browser unasked, which
+                // is not a denial; a blocked site says where to allow it.
+                if (webPermission ==
+                    WebNotificationPermission.defaultPermissions) {
+                  return;
+                }
                 showDismissibleSnackBar(
                   context,
-                  content: Text(l10n.appSettings_notificationPermissionDenied),
+                  content: Text(
+                    webPermission == WebNotificationPermission.denied
+                        ? l10n.appSettings_notificationsBlockedBrowser
+                        : l10n.appSettings_notificationPermissionDenied,
+                  ),
                   duration: const Duration(seconds: 2),
                 );
                 return;

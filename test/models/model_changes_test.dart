@@ -460,6 +460,14 @@ void main() {
       expect(AppSettings.fromJson(saved).mapShowOnlineLinks, isFalse);
     });
 
+    test('online map paths default off and round-trip through JSON', () {
+      expect(AppSettings().mapUseOnlineMapForPaths, isFalse);
+      expect(AppSettings.fromJson({}).mapUseOnlineMapForPaths, isFalse);
+      final saved = AppSettings(mapUseOnlineMapForPaths: true).toJson();
+      expect(AppSettings.fromJson(saved).mapUseOnlineMapForPaths, isTrue);
+    });
+
+
     test('public IPFS gateway defaults to Filebase when never set', () {
       expect(
         AppSettings.fromJson({}).publicIpfsGateway,

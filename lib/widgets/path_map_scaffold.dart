@@ -132,6 +132,7 @@ MapOptions buildPathMapOptions({
   double minZoom = kPathMapMinZoom,
   double maxZoom = kPathMapMaxZoom,
   PositionCallback? onPositionChanged,
+  VoidCallback? onMapReady,
   TapCallback? onLongPress,
   TapCallback? onSecondaryTap,
 }) {
@@ -146,9 +147,9 @@ MapOptions buildPathMapOptions({
     maxZoom: maxZoom,
     interactionOptions: InteractionOptions(
       flags: ~InteractiveFlag.rotate,
-      scrollZoomOptions: isDesktop
-          ? const ScrollZoomOptions.snap(zoomRate: 0.012)
-          : const ScrollZoomOptions.smooth(),
+      scrollZoomOptions: ScrollZoomOptions.snap(
+        zoomRate: isDesktop ? 0.012 : 0.005,
+      ),
       cursorKeyboardRotationOptions: CursorKeyboardRotationOptions.disabled(),
       keyboardOptions: isDesktop
           ? const KeyboardOptions(
@@ -159,6 +160,7 @@ MapOptions buildPathMapOptions({
           : const KeyboardOptions.disabled(),
     ),
     onPositionChanged: onPositionChanged,
+    onMapReady: onMapReady,
     onLongPress: onLongPress,
     onSecondaryTap: onSecondaryTap,
   );

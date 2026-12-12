@@ -89,9 +89,6 @@ keystore.properties
 .vscode/settings.json
 .contextstream/
 
-# Cloudflare Wrangler
-.wrangler
-
 # Claude Code local working dir (worktrees, jobs, settings)
 .claude/
 
@@ -100,3 +97,7 @@ lib/l10n/app_localizations*.dart
 
 # Written by scripts/onnx.sh off (ONNX-free build)
 /pubspec_overrides.yaml
+
+# Downloaded by scripts/web_fallback_fonts.dart
+/web/fallback-fonts/*
+!/web/fallback-fonts/LICENSE.txt

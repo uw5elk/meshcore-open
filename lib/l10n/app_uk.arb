@@ -1,4 +1,5 @@
 {
+  "@@locale": "uk",
   "channels_channelDeleteFailed": "Не вдалося видалити канал «{name}»",
   "@channels_channelDeleteFailed": {
     "placeholders": {
@@ -7,7 +8,6 @@
       }
     }
   },
-  "@@locale": "uk",
   "appTitle": "MeshCore Open",
   "nav_contacts": "Контакти",
   "nav_channels": "Канали",
@@ -38,14 +38,6 @@
   "common_reboot": "Перезавантажити",
   "common_loading": "Завантаження…",
   "common_notAvailable": "—",
-  "common_voltageValue": "{volts} В",
-  "@common_voltageValue": {
-    "placeholders": {
-      "volts": {
-        "type": "String"
-      }
-    }
-  },
   "common_percentValue": "{percent}%",
   "@common_percentValue": {
     "placeholders": {
@@ -54,7 +46,6 @@
       }
     }
   },
-  "scanner_title": "MeshCore Open",
   "scanner_scanning": "Пошук пристроїв…",
   "scanner_connecting": "Підключення…",
   "scanner_disconnecting": "Відключення…",
@@ -87,12 +78,26 @@
   "settings_nodeName": "Ім'я вузла",
   "settings_nodeNameNotSet": "Не задано",
   "settings_nodeNameHint": "Введіть ім'я вузла",
+  "nodeName_info": "Кожен байт імені на байт зменшує довжину повідомлень у каналах. Кирилиця, спецсимволи та емодзі займають понад один байт.",
+  "nodeName_messageLength": "Довжина повідомлення",
+  "nodeName_channelMessages": "Повідомлення в каналах",
+  "nodeName_channelMessagesSubtitle": "Коротші на довжину імені",
+  "nodeName_directMessages": "Особисті повідомлення",
+  "nodeName_directMessagesSubtitle": "Не залежать від імені",
+  "nodeName_bytesAvailable": "{count, plural, one{{count} байт доступний} few{{count} байти доступні} many{{count} байтів доступно} other{{count} байта доступно}}",
+  "nodeName_bytesOver": "{count, plural, one{{count} байт понад ліміт} few{{count} байти понад ліміт} many{{count} байтів понад ліміт} other{{count} байта понад ліміт}}",
   "settings_nodeNameUpdated": "Ім'я оновлено",
   "settings_radioSettings": "Налаштування радіо",
   "settings_radioSettingsSubtitle": "Частота, потужність, spreading factor",
+  "settings_unsavedChangesMessage": "У вас є зміни, не збережені на радіо.",
   "settings_radioSettingsUpdated": "Налаштування радіо оновлено",
   "settings_location": "Розташування",
   "settings_locationSubtitle": "Координати GPS",
+  "location_coordinates": "Координати",
+  "location_coordinatesDescription": "Позиція вашого вузла. Показується на карті, використовується, коли ви ділитеся геопозицією, і надсилається в оголошеннях, якщо увімкнено «Геопозиція в оголошенні» (Налаштування приватності).",
+  "location_pickOnMap": "Вибрати на карті",
+  "locationPicker_hint": "Перетягніть карту або торкніться, щоб поставити мітку.",
+  "locationPicker_useLocation": "Використати це місце",
   "settings_locationUpdated": "Розташування й налаштування GPS оновлено",
   "settings_locationBothRequired": "Введіть широту й довготу.",
   "settings_locationInvalid": "Некоректна широта або довгота.",
@@ -103,37 +108,37 @@
   "settings_actions": "Дії",
   "settings_deleteAllPaths": "Видалити всі шляхи",
   "settings_deleteAllPathsSubtitle": "Очистити дані шляхів у всіх контактів.",
+  "settings_allPathsDeleted": "Шляхи видалено",
+  "settings_deleteAllContacts": "Видалити всі контакти",
+  "settings_deleteAllContactsSubtitle": "Видалити всі контакти, збережені на радіо",
+  "settings_deleteAllContactsConfirm": "Усі контакти буде видалено з радіо, історію чату буде видалено, і це не можна скасувати.",
+  "settings_deleteAllContactsProgress": "Видалення {done} з {total}",
+  "settings_allContactsDeleted": "{count, plural, one{{count} контакт видалено} few{{count} контакти видалено} many{{count} контактів видалено} other{{count} контакту видалено}}",
+  "settings_contactsRefreshed": "Контакти оновлено",
+  "settings_rebootSent": "Перезавантаження надіслано. Радіо від'єднається.",
   "settings_advertisementSent": "Advert надіслано",
   "settings_syncTime": "Синхронізувати час",
   "settings_syncTimeSubtitle": "Встановити на пристрої час телефону",
-  "settings_timeSynchronized": "Час синхронізовано",
+  "settings_timeSent": "Час надіслано на радіо",
+  "settings_radioNoReply": "Немає відповіді від радіо",
   "settings_refreshContacts": "Оновити контакти",
   "settings_refreshContactsSubtitle": "Перечитати список контактів із пристрою",
   "settings_rebootDevice": "Перезавантажити пристрій",
   "settings_rebootDeviceSubtitle": "Перезапуск пристрою MeshCore",
   "settings_rebootDeviceConfirm": "Перезавантажити пристрій? Зв'язок буде розірвано.",
   "settings_debug": "Налагодження",
-  "settings_bleDebugLog": "Журнал налагодження BLE",
-  "settings_bleDebugLogSubtitle": "Команди BLE, відповіді та необроблені дані",
   "settings_appDebugLog": "Журнал застосунку",
   "settings_appDebugLogSubtitle": "Налагоджувальні повідомлення застосунку",
   "settings_about": "Про застосунок",
-  "settings_aboutVersion": "MeshCore Open v{version}",
-  "@settings_aboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "settings_aboutLegalese": "2026 MeshCore Open Source Project",
+  "settings_aboutTheApp": "Про застосунок",
+  "settings_aboutLegalese": "{year} MeshCore Open Source Project",
   "settings_aboutDescription": "Відкритий Flutter-клієнт для LoRa mesh-пристроїв MeshCore.",
-  "settings_infoId": "ID",
+  "settings_infoName": "Ім'я",
+  "settings_infoStatus": "Статус",
   "settings_infoBattery": "Акумулятор",
   "settings_infoPublicKey": "Публічний ключ",
-  "settings_infoContactsCount": "Кількість контактів",
-  "settings_infoChannelCount": "Кількість каналів",
   "settings_presets": "Пресети",
+  "settings_radioParameters": "Параметри",
   "settings_frequency": "Частота (МГц)",
   "settings_frequencyHelper": "150,0 – 2500,0",
   "settings_frequencyInvalid": "Некоректна частота (150–2500 МГц)",
@@ -141,7 +146,6 @@
   "settings_spreadingFactor": "Spreading factor",
   "settings_codingRate": "Coding rate",
   "settings_txPower": "Потужність TX (дБм)",
-  "settings_txPowerHelper": "0 - 22",
   "settings_error": "Помилка: {message}",
   "@settings_error": {
     "placeholders": {
@@ -164,6 +168,10 @@
   "appSettings_enableNotifications": "Увімкнути сповіщення",
   "appSettings_enableNotificationsSubtitle": "Сповіщення про повідомлення й advert",
   "appSettings_notificationPermissionDenied": "Дозвіл на сповіщення відхилено",
+  "appSettings_notificationsBlockedBrowser": "Заблоковано в цьому браузері. Дозвольте сповіщення для цього сайту в налаштуваннях браузера",
+  "notificationHint_title": "Отримуйте сповіщення про нові повідомлення",
+  "notificationHint_body": "Браузер попросить дозвіл на сповіщення",
+  "notificationHint_turnOn": "Увімкнути",
   "appSettings_notificationsEnabled": "Сповіщення ввімкнено",
   "appSettings_notificationsDisabled": "Сповіщення вимкнено",
   "appSettings_messageNotifications": "Сповіщення про повідомлення",
@@ -252,6 +260,16 @@
   "contacts_title": "Контакти",
   "contacts_noContacts": "Контактів ще немає",
   "contacts_searchContacts": "Пошук серед {number}{str} контактів…",
+  "@contacts_searchContacts": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_noUnreadContacts": "Немає непрочитаних контактів",
   "contacts_noContactsFound": "Контактів і груп не знайдено",
   "contacts_manageRepeater": "Керування репітером",
@@ -324,6 +342,13 @@
   },
   "channels_public": "Публічний",
   "channels_via": "через {path}",
+  "@channels_via": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
   "channels_private": "Приватний",
   "channels_editChannel": "Змінити канал",
   "channels_notificationSettings": "Налаштування сповіщень",
@@ -338,6 +363,10 @@
       }
     }
   },
+  "channels_markRead": "Позначити прочитаним",
+  "channels_markedRead": "Канал позначено як прочитаний",
+  "channels_markAllRead": "Усі прочитані",
+  "channels_markAllReadConfirm": "Позначити всі канали як прочитані? Це не можна скасувати.",
   "channels_deleteChannel": "Видалити канал",
   "channels_deleteChannelConfirm": "Видалити «{name}»? Цю дію не можна скасувати.",
   "@channels_deleteChannelConfirm": {
@@ -382,6 +411,11 @@
   "channels_cyr2latSettingsDscr": "Редагування JSON-конфігурації заміни символів",
   "channels_cyr2latSettingsDialogHint": "JSON-карта замін",
   "channels_cyr2latSettingsDialogWrongJSON": "Некоректний JSON: {error}",
+  "@channels_cyr2latSettingsDialogWrongJSON": {
+    "placeholders": {
+      "error": {}
+    }
+  },
   "settings_cyr2latProfileAdd": "Додати профіль Cyr2Lat",
   "settings_cyr2latProfileName": "Назва профілю",
   "settings_cyr2latProfileNameEmpty": "Назва профілю не може бути порожньою",
@@ -391,6 +425,13 @@
   "settings_cyr2latProfileDelete": "Видалити профіль Cyr2Lat",
   "settings_cyr2latProfileDeleted": "Профіль видалено",
   "settings_cyr2latProfileDeleteDscr": "Видалити профіль «{name}»?",
+  "@settings_cyr2latProfileDeleteDscr": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "channels_channelUpdated": "Канал «{name}» оновлено",
   "@channels_channelUpdated": {
     "placeholders": {
@@ -425,7 +466,13 @@
   },
   "chat_location": "Розташування",
   "chat_noRadioLocation": "На радіо не задано розташування",
+  "@chat_noRadioLocation": {
+    "description": "Shown when sharing a location but the radio reports no usable position"
+  },
   "chat_shareMyLocation": "Поділитися розташуванням",
+  "@chat_shareMyLocation": {
+    "description": "Chat input menu action that shares the radio's own position as a map marker"
+  },
   "chat_sendMessageTo": "Повідомлення для {contactName}",
   "@chat_sendMessageTo": {
     "placeholders": {
@@ -541,14 +588,6 @@
     }
   },
   "debugFrame_hexDump": "Hex-дамп:",
-  "chat_pathManagement": "Керування шляхами",
-  "chat_routingMode": "Режим маршрутизації",
-  "chat_autoUseSavedPath": "Авто (використовувати збережений шлях)",
-  "chat_forceFloodMode": "Примусовий режим Flood",
-  "chat_recentAckPaths": "Підтверджені шляхи (натисніть, щоб використати):",
-  "chat_pathHistoryFull": "Історія шляхів заповнена. Видаліть записи, щоб додати нові.",
-  "chat_hopSingular": "Перехід",
-  "chat_hopPlural": "переходів",
   "chat_hopsCount": "{count} {count, plural, one{хоп} few{хопи} many{хопів} other{хопа}}",
   "@chat_hopsCount": {
     "placeholders": {
@@ -557,31 +596,10 @@
       }
     }
   },
-  "chat_successes": "Успішно",
-  "chat_score": "Оцінка",
   "chat_removePath": "Видалити шлях",
   "chat_noPathHistoryYet": "Історії шляхів ще немає.\nНадішліть повідомлення, щоб знайти шляхи.",
-  "chat_pathActions": "Дії зі шляхом:",
-  "chat_setCustomPath": "Встановити власний шлях",
-  "chat_setCustomPathSubtitle": "Вказати шлях маршрутизації вручну",
-  "chat_clearPath": "Очистити шлях",
-  "chat_clearPathSubtitle": "Примусово повторити пошук при наступному надсиланні",
   "chat_pathCleared": "Шлях скинуто. Наступне повідомлення знову шукатиме маршрут.",
-  "chat_floodModeSubtitle": "Використовувати перемикач маршрутизації в панелі застосунку",
-  "chat_floodModeEnabled": "Режим Flood увімкнено. Вимикайте через іконку маршрутизації на панелі застосунку.",
   "chat_fullPath": "Повний шлях",
-  "chat_pathDetailsNotAvailable": "Деталі шляху ще недоступні. Спробуйте надіслати повідомлення для оновлення.",
-  "chat_pathSetHops": "Шлях встановлено: {hopCount} {hopCount, plural, =1{перехід} few{переходи} many{переходів} other{переходів}} - {status}",
-  "@chat_pathSetHops": {
-    "placeholders": {
-      "hopCount": {
-        "type": "int"
-      },
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "chat_pathSavedLocally": "Збережено. Підключіться для синхронізації.",
   "chat_pathDeviceConfirmed": "Пристрій підтвердив.",
   "chat_pathDeviceNotConfirmed": "Пристрій ще не підтвердив.",
@@ -867,41 +885,9 @@
   },
   "login_failedMessage": "Помилка входу. Невірний пароль або репітер недоступний.",
   "common_clear": "Очистити",
-  "path_currentPath": "Поточний шлях: {path}",
-  "@path_currentPath": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "path_usingHopsPath": "Використання шляху з {count} {count, plural, =1{переходом} few{переходами} many{переходами} other{переходами}}",
-  "@path_usingHopsPath": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "path_enterCustomPath": "Ввести власний шлях",
+  "common_reset": "Скинути",
   "path_currentPathLabel": "Поточний шлях",
-  "path_hexPrefixInstructions": "Введіть 2-символьні hex-префікси для кожного переходу, розділені комами.",
-  "path_hexPrefixExample": "Приклад: A1,F2,3C (кожен вузол використовує перший байт свого відкритого ключа).",
-  "path_labelHexPrefixes": "Hex-префікси",
-  "path_helperMaxHops": "Макс. 64 переходи. Кожен префікс — 2 шістнадцяткові символи (1 байт)",
-  "path_selectFromContacts": "Вибрати з контактів:",
   "path_noRepeatersFound": "Репітерів і Room-серверів не знайдено.",
-  "path_customPathsRequire": "Власні шляхи вимагають проміжних вузлів, які можуть передавати повідомлення.",
-  "path_invalidHexPrefixes": "Некоректні hex-префікси: {prefixes}",
-  "@path_invalidHexPrefixes": {
-    "placeholders": {
-      "prefixes": {
-        "type": "String"
-      }
-    }
-  },
-  "path_tooLong": "Шлях занадто довгий. Максимум 64 переходи.",
-  "path_setPath": "Встановити шлях",
   "repeater_management": "Керування репітером",
   "repeater_managementTools": "Керування",
   "repeater_status": "Статус",
@@ -914,9 +900,6 @@
   "repeater_settingsSubtitle": "Параметри репітера",
   "repeater_statusTitle": "Статус репітера",
   "repeater_routingMode": "Режим маршрутизації",
-  "repeater_autoUseSavedPath": "Авто (використовувати збережений шлях)",
-  "repeater_forceFloodMode": "Примусовий режим Flood",
-  "repeater_pathManagement": "Керування шляхами",
   "repeater_refresh": "Оновити",
   "repeater_statusRequestTimeout": "Час очікування статусу вичерпано.",
   "repeater_errorLoadingStatus": "Помилка завантаження статусу: {error}",
@@ -944,7 +927,6 @@
   "repeater_received": "Отримано",
   "repeater_duplicates": "Дублікати",
   "repeater_daysHoursMinsSecs": "{days} дн {hours} год {minutes} хв {seconds} с",
-  "repeater_hoursMinsSecs": "{hours} год {minutes} хв {seconds} с",
   "@repeater_daysHoursMinsSecs": {
     "placeholders": {
       "days": {
@@ -961,6 +943,7 @@
       }
     }
   },
+  "repeater_hoursMinsSecs": "{hours} год {minutes} хв {seconds} с",
   "repeater_packetTxTotal": "Усього: {total}, Flood: {flood}, Direct: {direct}",
   "@repeater_packetTxTotal": {
     "placeholders": {
@@ -1087,7 +1070,7 @@
   "repeater_floodMaxHelper": "Максимум хопів для flood-пакета (0–64)",
   "repeater_advancedSettings": "Додатково",
   "repeater_advancedSettingsSubtitle": "Тонке налаштування для досвідчених операторів",
-  "repeater_pathHashMode": "Розмір ID вузла в шляхах",
+  "repeater_pathHashMode": "Розмір хешу ID",
   "repeater_pathHashModeHelper": "Розмір ID цього репітера в шляхах advert, які він надсилає: 1 байт (256 ID, до 64 хопів), 2 байти (65 тис. ID, до 32 хопів), 3 байти (16 млн ID, до 21 хопа). На пересилання не впливає: репітери v1.14+ пересилають усі розміри, а старіша прошивка відкидає пакети з 2- чи 3-байтовими ID.",
   "repeater_txDelay": "Затримка TX для Flood",
   "repeater_txDelayHelper": "Інтервал ретрансляції flood-трафіку у частках airtime пакета (0–2, типово 0,5). Більше значення: менше колізій, але повільніша доставка.",
@@ -1141,7 +1124,6 @@
     }
   },
   "repeater_refreshRadioSettings": "Оновити налаштування радіо",
-  "repeater_refreshLocationSettings": "Оновити налаштування геопозиції",
   "repeater_refreshed": "Оновлено: {label}",
   "@repeater_refreshed": {
     "placeholders": {
@@ -1284,16 +1266,93 @@
   "telemetry_switchLabel": "Перемикач",
   "telemetry_polylineLabel": "Ламана",
   "telemetry_altitudeValue": "{meters} м",
+  "@telemetry_altitudeValue": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_frequencyValue": "{hertz} Гц",
+  "@telemetry_frequencyValue": {
+    "placeholders": {
+      "hertz": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_pressureValue": "{hpa} гПа",
+  "@telemetry_pressureValue": {
+    "placeholders": {
+      "hpa": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_luminosityValue": "{lux} лк",
+  "@telemetry_luminosityValue": {
+    "placeholders": {
+      "lux": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_powerValue": "{watts} Вт",
+  "@telemetry_powerValue": {
+    "placeholders": {
+      "watts": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_distanceValue": "{meters} м",
+  "@telemetry_distanceValue": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_energyValue": "{kilowattHours} кВт·год",
+  "@telemetry_energyValue": {
+    "placeholders": {
+      "kilowattHours": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_directionValue": "{degrees}°",
+  "@telemetry_directionValue": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_concentrationValue": "{ppm} ppm",
+  "@telemetry_concentrationValue": {
+    "placeholders": {
+      "ppm": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_percentageValue": "{percent}%",
+  "@telemetry_percentageValue": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_analogValue": "{value}",
+  "@telemetry_analogValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_autoFetchQuantity": "Кількість запитів",
   "telemetry_error": "Не вдалося отримати дані",
   "telemetry_noData": "Телеметрії немає.",
@@ -1347,6 +1406,13 @@
   "channelPath_timeLabel": "Час",
   "channelPath_repeatsLabel": "Повтори",
   "channelPath_pathLabel": "Шлях {index}",
+  "@channelPath_pathLabel": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "channelPath_observedLabel": "Спостережено",
   "channelPath_observedPathTitle": "Спостережений шлях {index} • {hops}",
   "@channelPath_observedPathTitle": {
@@ -1400,13 +1466,6 @@
       }
     }
   },
-  "@channelPath_pathLabel": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
   "channelPath_pathLabelTitle": "Шлях",
   "channelPath_observedPathHeader": "Спостережений шлях",
   "channelPath_selectedPathLabel": "{label} • {prefixes}",
@@ -1433,6 +1492,10 @@
   "listFilter_repeaters": "Репітери",
   "listFilter_roomServers": "Room-сервери",
   "listFilter_unreadOnly": "Лише непрочитані",
+  "repeater_neighbors": "Сусіди",
+  "repeater_neighborsSubtitle": "Zero-hop сусіди.",
+  "neighbors_requestTimedOut": "Час очікування сусідів вичерпано.",
+  "neighbors_errorLoading": "Помилка завантаження сусідів: {error}",
   "@neighbors_errorLoading": {
     "placeholders": {
       "error": {
@@ -1440,10 +1503,6 @@
       }
     }
   },
-  "repeater_neighbors": "Сусіди",
-  "repeater_neighborsSubtitle": "Zero-hop сусіди.",
-  "neighbors_requestTimedOut": "Час очікування сусідів вичерпано.",
-  "neighbors_errorLoading": "Помилка завантаження сусідів: {error}",
   "neighbors_repeatersNeighbors": "Сусіди репітера",
   "neighbors_noData": "Даних про сусідів немає.",
   "channels_createPrivateChannelDesc": "Захищений секретним ключем.",
@@ -1458,6 +1517,7 @@
   "channels_scanQrCodeDesc": "Приєднання до каналу чи спільноти за QR-кодом.",
   "channels_scanQrInstructions": "Наведіть камеру на QR-код каналу або спільноти",
   "channels_invalidQrCode": "Це не QR-код каналу чи спільноти MeshCore",
+  "channels_qrAddFailed": "Не вдалося додати канал або приєднатися до спільноти",
   "channels_joinChannelTitle": "Приєднання до каналу",
   "channels_joinChannelConfirm": "Додати «{name}» на радіо?",
   "@channels_joinChannelConfirm": {
@@ -1477,6 +1537,7 @@
   },
   "channels_enterHashtag": "Введіть хештег",
   "channels_hashtagHint": "напр. #team",
+  "neighbors_unknownContact": "Невідомий {pubkey}",
   "@neighbors_unknownContact": {
     "placeholders": {
       "pubkey": {
@@ -1484,6 +1545,7 @@
       }
     }
   },
+  "neighbors_heardAgo": "Чутно: {time} тому",
   "@neighbors_heardAgo": {
     "placeholders": {
       "time": {
@@ -1491,13 +1553,18 @@
       }
     }
   },
-  "neighbors_unknownContact": "Невідомий {pubkey}",
-  "neighbors_heardAgo": "Чутно: {time} тому",
   "settings_locationGPSEnable": "Увімкнути GPS",
   "settings_locationGPSEnableSubtitle": "GPS автоматично оновлюватиме розташування.",
   "settings_locationIntervalSec": "Інтервал GPS (с)",
+  "settings_locationIntervalHelper": "від 60 до 86399 секунд",
   "settings_locationIntervalInvalid": "Інтервал: від 60 до 86399 с.",
   "room_management": "Керування Room-сервером",
+  "common_ok": "OK",
+  "community_create": "Створити спільноту",
+  "community_createDesc": "Створіть спільноту й поділіться через QR-код.",
+  "community_join": "Приєднатися",
+  "community_joinTitle": "Приєднатися до спільноти",
+  "community_joinConfirmation": "Приєднатися до спільноти «{name}»?",
   "@community_joinConfirmation": {
     "placeholders": {
       "name": {
@@ -1505,6 +1572,12 @@
       }
     }
   },
+  "community_showQr": "Показати QR-код",
+  "community_publicChannel": "Публічний канал спільноти",
+  "community_hashtagChannel": "Хештег спільноти",
+  "community_name": "Назва спільноти",
+  "community_enterName": "Введіть назву спільноти",
+  "community_created": "Спільноту «{name}» створено",
   "@community_created": {
     "placeholders": {
       "name": {
@@ -1512,6 +1585,7 @@
       }
     }
   },
+  "community_joined": "Ви приєдналися до «{name}»",
   "@community_joined": {
     "placeholders": {
       "name": {
@@ -1519,6 +1593,8 @@
       }
     }
   },
+  "community_qrTitle": "Поділитися спільнотою",
+  "community_qrInstructions": "Скануйте QR-код, щоб приєднатися до «{name}»",
   "@community_qrInstructions": {
     "placeholders": {
       "name": {
@@ -1526,6 +1602,9 @@
       }
     }
   },
+  "community_hashtagPrivacyHint": "До хештег-каналів спільноти можуть приєднатися лише її учасники",
+  "community_alreadyMember": "Ви вже учасник",
+  "community_alreadyMemberMessage": "Ви вже учасник «{name}».",
   "@community_alreadyMemberMessage": {
     "placeholders": {
       "name": {
@@ -1533,38 +1612,6 @@
       }
     }
   },
-  "@community_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@community_deleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "common_ok": "OK",
-  "community_create": "Створити спільноту",
-  "community_createDesc": "Створіть спільноту й поділіться через QR-код.",
-  "community_join": "Приєднатися",
-  "community_joinTitle": "Приєднатися до спільноти",
-  "community_joinConfirmation": "Приєднатися до спільноти «{name}»?",
-  "community_showQr": "Показати QR-код",
-  "community_publicChannel": "Публічний канал спільноти",
-  "community_hashtagChannel": "Хештег спільноти",
-  "community_name": "Назва спільноти",
-  "community_enterName": "Введіть назву спільноти",
-  "community_created": "Спільноту «{name}» створено",
-  "community_joined": "Ви приєдналися до «{name}»",
-  "community_qrTitle": "Поділитися спільнотою",
-  "community_qrInstructions": "Скануйте QR-код, щоб приєднатися до «{name}»",
-  "community_hashtagPrivacyHint": "До хештег-каналів спільноти можуть приєднатися лише її учасники",
-  "community_alreadyMember": "Ви вже учасник",
-  "community_alreadyMemberMessage": "Ви вже учасник «{name}».",
   "community_addPublicChannel": "Додати публічний канал спільноти",
   "community_addPublicChannelHint": "Автоматично додати публічний канал цієї спільноти",
   "community_noCommunities": "Спільнот ще немає",
@@ -1572,6 +1619,13 @@
   "community_manageCommunities": "Керування спільнотами",
   "community_delete": "Вийти зі спільноти",
   "community_deleteConfirm": "Вийти з «{name}»?",
+  "@community_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "community_deleteChannelsWarning": "Також буде видалено канали ({count}) та їхні повідомлення.",
   "@community_deleteChannelsWarning": {
     "placeholders": {
@@ -1581,18 +1635,18 @@
     }
   },
   "community_deleted": "Ви вийшли зі спільноти «{name}»",
-  "community_selectCommunity": "Вибір спільноти",
-  "community_regularHashtag": "Звичайний хештег",
-  "community_regularHashtagDesc": "Публічний хештег (приєднатися може кожен)",
-  "community_communityHashtag": "Хештег спільноти",
-  "community_communityHashtagDesc": "Лише для учасників спільноти",
-  "@contacts_pathTraceTo": {
+  "@community_deleted": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
+  "community_selectCommunity": "Вибір спільноти",
+  "community_regularHashtag": "Звичайний хештег",
+  "community_regularHashtagDesc": "Публічний хештег (приєднатися може кожен)",
+  "community_communityHashtag": "Хештег спільноти",
+  "community_communityHashtagDesc": "Лише для учасників спільноти",
   "pathTrace_you": "Ви",
   "pathTrace_notAvailable": "Трасування недоступне.",
   "pathTrace_refreshTooltip": "Оновити трасування.",
@@ -1604,6 +1658,13 @@
   "contacts_roomPing": "Ping Room-сервера",
   "contacts_chatTraceRoute": "Трасування маршруту",
   "contacts_pathTraceTo": "Трасування до {name}",
+  "@contacts_pathTraceTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_invalidAdvertFormat": "Хибні дані контакту",
   "contacts_contactImported": "Контакт імпортовано.",
   "contacts_contactImportFailed": "Не вдалося імпортувати контакт.",
@@ -1611,6 +1672,7 @@
   "contacts_floodAdvert": "Flood advert",
   "contacts_copyAdvertToClipboard": "Копіювати advert",
   "contacts_clipboardEmpty": "Буфер обміну порожній.",
+  "contacts_clipboardReadFailed": "Не вдалося прочитати буфер обміну. Дозвольте доступ до буфера обміну в браузері й спробуйте ще раз.",
   "appSettings_enableMessageTracing": "Показувати повний шлях через репітери",
   "appSettings_enableMessageTracingSubtitle": "Показує кількість повторів і час. Утримуйте повідомлення → «Шлях» для деталей.",
   "contacts_ShareContact": "Копіювати контакт",
@@ -1638,7 +1700,21 @@
     }
   },
   "notification_newNodesCount": "{count, plural, one{{count} новий вузол} few{{count} нові вузли} many{{count} нових вузлів} other{{count} нового вузла}}",
+  "@notification_newNodesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "notification_newTypeDiscovered": "Знайдено: {contactType}",
+  "@notification_newTypeDiscovered": {
+    "placeholders": {
+      "contactType": {
+        "type": "String"
+      }
+    }
+  },
   "notification_receivedNewMessage": "Нове повідомлення",
   "notification_sharedLocation": "Поділився розташуванням",
   "notification_sharedLocationNamed": "Поділився розташуванням: {label}",
@@ -1659,15 +1735,15 @@
   },
   "notification_sentGif": "Надіслав GIF",
   "notification_sentImage": "Надіслав зображення",
+  "export_messagesTitle": "Повідомлення",
+  "export_messagesDescription": "Повідомлення в закладках, збережені як файл Markdown.",
+  "export_locationsTitle": "Геопозиції контактів",
+  "export_locationsDescription": "Контакти з відомою геопозицією, збережені як файл GPX для картографічних застосунків.",
   "settings_gpxExportRepeaters": "Експорт репітерів / Room-серверів у GPX",
-  "settings_gpxExportRepeatersSubtitle": "Експортує репітери / Room-сервери з координатами у файл GPX.",
   "settings_gpxExportSuccess": "Файл GPX експортовано.",
   "settings_gpxExportNoContacts": "Немає контактів для експорту.",
-  "settings_gpxExportNotAvailable": "Не підтримується на цьому пристрої/ОС",
   "settings_gpxExportError": "Помилка експорту.",
-  "settings_gpxExportAllSubtitle": "Експортує всі контакти з координатами у файл GPX.",
-  "settings_gpxExportAll": "Експорт усіх контактів у GPX",
-  "settings_gpxExportContactsSubtitle": "Експортує companion-вузли з координатами у файл GPX.",
+  "settings_gpxExportAll": "Усі контакти",
   "settings_gpxExportContacts": "Експорт companion-вузлів у GPX",
   "settings_gpxExportRepeatersRoom": "Розташування репітерів і Room-серверів",
   "settings_gpxExportChat": "Розташування companion-вузлів",
@@ -1685,14 +1761,22 @@
   "map_pathTraceViewLast": "Останній результат",
   "scanner_enableBluetooth": "Увімкнути Bluetooth",
   "scanner_bluetoothOffMessage": "Увімкніть Bluetooth для пошуку пристроїв",
-  "scanner_chromeRequired": "Потрібен браузер Chrome",
-  "scanner_chromeRequiredMessage": "Для Bluetooth цей вебзастосунок потребує Google Chrome або браузера на Chromium.",
+  "scanner_browserCannotConnect": "Цей браузер не може підключитися до радіо",
+  "scanner_browserCannotConnectMessage": "Відкрийте цю сторінку через HTTPS у Chrome або Edge на комп’ютері чи в Chrome на Android. Або скористайтеся застосунком MeshCore Open.",
   "scanner_bluetoothOff": "Bluetooth вимкнено",
   "snrIndicator_nearByRepeaters": "Репітери поруч",
-  "chat_ShowAllPaths": "Показати всі шляхи",
   "settings_clientRepeatFreqWarning": "Off-grid repeat потребує частоти 433, 869,495 або 918 МГц",
-  "settings_clientRepeatSubtitle": "Дозволити пристрою повторювати mesh-пакети для інших",
   "settings_clientRepeat": "Off-grid repeat",
+  "settings_clientRepeatDescription": "Дозволяє цьому пристрою ретранслювати пакети. Призначений для місць, де немає покриття репітерів.\n\nЦей режим використовує обмежений набір частот. Після УВІМКНЕННЯ ви, ймовірно, втратите зв'язок із загальною mesh-мережею. Усі вузли, з якими ви спілкуєтеся, мають використовувати ту саму частоту, смугу пропускання й коефіцієнт розширення (SF). Відрізнятися може лише швидкість кодування (CR).",
+  "settings_clientRepeatSwitch": "Режим повтору",
+  "settings_clientRepeatNote": "Примітка: Після ВИМКНЕННЯ буде відновлено попередню частоту. Якщо потім не вдається підключитися до mesh-мережі, перевірте попередні налаштування/параметри.",
+  "settings_aboutOpenMeteoAttribution": "Дані про висоту LOS: Open-Meteo (CC BY 4.0)",
+  "about_project": "Проєкт",
+  "about_sourceCode": "Вихідний код",
+  "about_license": "Ліцензія",
+  "about_openSourceLicenses": "Ліцензії відкритого коду",
+  "about_credits": "Подяки",
+  "about_contributors": "Учасники",
   "appSettings_unitsTitle": "Одиниці",
   "appSettings_unitsMetric": "Метричні (м / км)",
   "appSettings_unitsImperial": "Імперські (фут / миля)",
@@ -1796,36 +1880,7 @@
   "listFilter_removeFromFavorites": "Прибрати з обраних",
   "listFilter_addToFavorites": "Додати в обрані",
   "listFilter_favorites": "Обрані",
-  "@contacts_searchFavorites": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchUsers": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@contacts_searchRepeaters": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
+  "contacts_searchRoomServers": "Пошук серед {number}{str} Room-серверів…",
   "@contacts_searchRoomServers": {
     "placeholders": {
       "number": {
@@ -1836,24 +1891,51 @@
       }
     }
   },
-  "contacts_searchRoomServers": "Пошук серед {number}{str} Room-серверів…",
   "contacts_searchUsers": "Пошук серед {number}{str} користувачів…",
+  "@contacts_searchUsers": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchFavorites": "Пошук серед {number}{str} обраних…",
+  "@contacts_searchFavorites": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_searchContactsNoNumber": "Пошук контактів…",
   "contacts_searchRepeaters": "Пошук серед {number}{str} репітерів…",
+  "@contacts_searchRepeaters": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "str": {
+        "type": "String"
+      }
+    }
+  },
   "contacts_unread": "Непрочитані",
   "settings_contactSettingsSubtitle": "Як додаються контакти",
   "settings_contactSettings": "Налаштування контактів",
-  "contactsSettings_autoAddUsersSubtitle": "Дозволити companion автоматично додавати знайдених користувачів.",
   "contactsSettings_autoAddRepeatersTitle": "Автододавання репітерів",
-  "contactsSettings_autoAddRepeatersSubtitle": "Дозволити companion автоматично додавати знайдені репітери.",
   "contactsSettings_autoAddRoomServersTitle": "Автододавання Room-серверів",
+  "contactsSettings_otherTitle": "Ліміти списку контактів",
   "contactsSettings_autoAddTitle": "Автовиявлення",
+  "contactsSettings_autoAddDescription": "Вперше почуті вузли цих типів додаються до контактів радіо. Інші можна додати пізніше на екрані «Виявлені контакти».",
   "contactsSettings_autoAddUsersTitle": "Автододавання користувачів",
-  "contactsSettings_autoAddRoomServersSubtitle": "Дозволити companion автоматично додавати знайдені Room-сервери.",
   "contactsSettings_autoAddSensorsTitle": "Автододавання сенсорів",
   "discoveredContacts_contactAdded": "Контакт додано",
-  "contactsSettings_autoAddSensorsSubtitle": "Дозволити companion автоматично додавати знайдені сенсори.",
   "contactsSettings_overwriteOldestTitle": "Заміщувати найстаріші",
   "discoveredContacts_Title": "Знайдені контакти",
   "discoveredContacts_noMatching": "Збігів немає",
@@ -1897,20 +1979,50 @@
   },
   "discoveredContacts_importInvalidFile": "Файл не є експортом знайдених контактів.",
   "discoveredContacts_importSummary": "Імпортовано знайдених контактів: {imported}. Пропущено відомих: {skipped}, нечитабельних: {invalid}.",
+  "@discoveredContacts_importSummary": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      },
+      "invalid": {
+        "type": "int"
+      }
+    }
+  },
   "discoveredContacts_importTooLarge": "Файл імпорту завеликий (макс. {maxMb} МБ).",
+  "@discoveredContacts_importTooLarge": {
+    "placeholders": {
+      "maxMb": {
+        "type": "int"
+      }
+    }
+  },
   "contactsSettings_overwriteOldestSubtitle": "Коли список контактів повний, найстаріший необраний контакт буде замінено.",
+  "contactsSettings_hopLimit": "Ліміт хопів",
+  "contactsSettings_hopLimitOption": "{hops, plural, =0{Без ліміту} =1{1 (лише напряму)} other{{hops}}}",
+  "contactsSettings_hopLimitSubtitle": "Радіо автоматично додає лише контакти, до яких менше хопів, ніж це значення.",
   "contactsSettings_evictDiscoveredContactsTitle": "Видаляти знайдені контакти",
   "contactsSettings_evictDiscoveredContactsSubtitle": "Коли ввімкнено, застосунок видаляє найстаріші знайдені контакти після досягнення ліміту списку ({limit}).",
+  "@contactsSettings_evictDiscoveredContactsSubtitle": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "common_deleteAll": "Видалити все",
   "discoveredContacts_deleteContactAll": "Видалити всі знайдені контакти",
   "discoveredContacts_deleteContactAllContent": "Видалити всі знайдені контакти?",
   "map_showGuessedLocations": "Показувати приблизні розташування вузлів",
   "map_guessedLocation": "Приблизне розташування",
-  "usbScreenTitle": "Підключення через USB",
   "connectionChoiceBluetoothLabel": "Bluetooth",
   "connectionChoiceUsbLabel": "USB",
   "usbScreenStatus": "Виберіть USB-пристрій",
   "usbScreenEmptyState": "USB-пристроїв немає. Підключіть і оновіть.",
+  "usbScreenEmptyStateAuto": "Не знайдено жодних пристроїв USB. Підключіть один, і він з'явиться тут.",
   "usbErrorPermissionDenied": "Доступ до USB заборонено.",
   "usbErrorDeviceMissing": "Вибраний USB-пристрій більше недоступний.",
   "usbErrorInvalidPort": "Виберіть коректний USB-пристрій.",
@@ -1924,16 +2036,17 @@
   "usbErrorPortClosed": "USB-підключення закрите.",
   "usbFallbackDeviceName": "Пристрій Web Serial",
   "usbStatus_searching": "Пошук USB-пристроїв…",
-  "usbStatus_notConnected": "Виберіть USB-пристрій",
-  "usbStatus_connecting": "Підключення до USB-пристрою…",
   "usbErrorConnectTimedOut": "Час вичерпано. Потрібна прошивка USB Companion.",
-  "@tcpStatus_connectingTo": {
-    "placeholders": {
-      "endpoint": {
-        "type": "String"
-      }
-    }
-  },
+  "connectionChoiceTcpLabel": "TCP",
+  "tcpHostHint": "192.168.40.10 / example.com",
+  "tcpHostLabel": "Адреса",
+  "tcpPortLabel": "Порт",
+  "tcpPortHint": "5000",
+  "tcpErrorHostRequired": "Вкажіть хост.",
+  "tcpErrorPortInvalid": "Порт: від 1 до 65535.",
+  "tcpErrorUnsupported": "TCP не підтримується на цій платформі.",
+  "tcpErrorTimedOut": "Час очікування TCP вичерпано.",
+  "tcpConnectionFailed": "Помилка TCP: {error}",
   "@tcpConnectionFailed": {
     "placeholders": {
       "error": {
@@ -1941,31 +2054,8 @@
       }
     }
   },
-  "connectionChoiceTcpLabel": "TCP",
-  "tcpHostHint": "192.168.40.10 / example.com",
-  "tcpHostLabel": "Адреса",
-  "tcpScreenTitle": "Підключення через TCP",
-  "tcpPortLabel": "Порт",
-  "tcpPortHint": "5000",
-  "tcpStatus_notConnected": "Введіть адресу й підключіться",
-  "tcpStatus_connectingTo": "Підключення до {endpoint}…",
-  "tcpErrorHostRequired": "Вкажіть хост.",
-  "tcpErrorPortInvalid": "Порт: від 1 до 65535.",
-  "tcpErrorUnsupported": "TCP не підтримується на цій платформі.",
-  "tcpErrorTimedOut": "Час очікування TCP вичерпано.",
-  "tcpConnectionFailed": "Помилка TCP: {error}",
   "map_showDiscoveryContacts": "Показувати знайдені контакти",
   "map_setAsMyLocation": "Встановити як моє розташування",
-  "@path_routeWeight": {
-    "placeholders": {
-      "weight": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
   "settings_privacySubtitle": "Які дані передавати",
   "settings_privacy": "Приватність",
   "settings_telemetryBaseMode": "Хто може запитувати заряд і статус",
@@ -1988,44 +2078,9 @@
   "contact_lastSeen": "Востаннє чули",
   "contact_teleEnv": "Телеметрія: середовище",
   "contact_teleEnvSubtitle": "Дозволити передачу даних сенсорів середовища",
-  "path_routeWeight": "{weight}/{max}",
+  "appSettings_ipfsImageLinks": "Налаштування IPFS-провайдера",
   "settings_telemetryModeUpdated": "Режим телеметрії оновлено",
   "map_showOverlaps": "Збіги ключів репітерів",
-  "@radioStats_noiseFloor": {
-    "placeholders": {
-      "noiseDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastRssi": {
-    "placeholders": {
-      "rssiDbm": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_lastSnr": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@radioStats_txAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
-  "@radioStats_rxAir": {
-    "placeholders": {
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "chat_sendCooldown": "Зачекайте перед наступним надсиланням.",
   "appSettings_jumpToOldestUnreadSubtitle": "При відкритті чату з непрочитаними прокручувати до першого непрочитаного, а не до останнього.",
   "appSettings_autoFetchRepeaterSettings": "Автозавантаження налаштувань репітера",
@@ -2037,20 +2092,48 @@
   "radioStats_firmwareTooOld": "Статистика радіо потребує прошивки companion v8 або новішої.",
   "radioStats_waiting": "Очікування даних…",
   "radioStats_noiseFloor": "Рівень шуму: {noiseDbm} дБм",
-  "radioStats_lastRssi": "Останній RSSI: {rssiDbm} дБм",
-  "radioStats_lastSnr": "Останній SNR: {snr} дБ",
-  "radioStats_txAir": "TX airtime (загалом): {seconds} с",
-  "radioStats_rxAir": "RX airtime (загалом): {seconds} с",
-  "radioStats_chartCaption": "Рівень шуму (дБм) за останні вибірки.",
-  "radioStats_settingsTile": "Статистика радіо",
-  "radioStats_settingsSubtitle": "Шум, RSSI, SNR і airtime",
-  "@translation_downloadFailed": {
+  "@radioStats_noiseFloor": {
     "placeholders": {
-      "error": {
+      "noiseDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastRssi": "Останній RSSI: {rssiDbm} дБм",
+  "@radioStats_lastRssi": {
+    "placeholders": {
+      "rssiDbm": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_lastSnr": "Останній SNR: {snr} дБ",
+  "@radioStats_lastSnr": {
+    "placeholders": {
+      "snr": {
         "type": "String"
       }
     }
   },
+  "radioStats_txAir": "TX airtime (загалом): {seconds} с",
+  "@radioStats_txAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_rxAir": "RX airtime (загалом): {seconds} с",
+  "@radioStats_rxAir": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "radioStats_chartCaption": "Рівень шуму (дБм) за останні вибірки.",
+  "radioStats_settingsTile": "Статистика радіо",
+  "radioStats_settingsSubtitle": "Шум, RSSI, SNR і airtime",
   "translation_composerTitle": "Переклад перед надсиланням",
   "translation_title": "Переклад",
   "translation_enableTitle": "Увімкнути переклад",
@@ -2066,14 +2149,19 @@
   "translation_modelDownloaded": "Модель перекладу завантажено.",
   "translation_downloadStopped": "Завантаження зупинено.",
   "translation_downloadFailed": "Помилка завантаження: {error}",
-  "translation_enterUrlFirst": "Спершу введіть URL моделі.",
-  "@scanner_linuxPairingPinPrompt": {
+  "@translation_downloadFailed": {
     "placeholders": {
-      "deviceName": {
+      "error": {
         "type": "String"
       }
     }
   },
+  "translation_enterUrlFirst": "Спершу введіть URL моделі.",
+  "translation_composerEnabledHint": "Повідомлення перекладатимуться перед надсиланням.",
+  "translation_messageTranslation": "Переклад повідомлень",
+  "translation_composerDisabledHint": "Повідомлення надсилаються мовою введення.",
+  "translation_translateBeforeSending": "Переклад перед надсиланням",
+  "translation_translateTo": "Перекласти: {language}",
   "@translation_translateTo": {
     "placeholders": {
       "language": {
@@ -2081,27 +2169,29 @@
       }
     }
   },
-  "translation_composerEnabledHint": "Повідомлення перекладатимуться перед надсиланням.",
-  "translation_messageTranslation": "Переклад повідомлень",
-  "translation_composerDisabledHint": "Повідомлення надсилаються мовою введення.",
-  "translation_translateBeforeSending": "Переклад перед надсиланням",
-  "translation_translateTo": "Перекласти: {language}",
   "translation_translationOptions": "Параметри перекладу",
   "translation_systemLanguage": "Мова системи",
   "scanner_linuxPairingPinTitle": "PIN Bluetooth-з'єднання",
   "scanner_linuxPairingShowPin": "Показати PIN",
   "scanner_linuxPairingPinPrompt": "Введіть PIN для {deviceName} (порожній, якщо немає).",
+  "@scanner_linuxPairingPinPrompt": {
+    "placeholders": {
+      "deviceName": {
+        "type": "String"
+      }
+    }
+  },
   "scanner_linuxPairingHidePin": "Сховати PIN",
   "repeater_cliQuickClockSync": "Clock sync",
   "repeater_cliQuickDiscovery": "Пошук сусідів",
-  "@repeater_clockSyncAfterLogin": {
-    "description": "Repeater setting: auto sync device clock after successful login"
-  },
+  "repeater_clockSyncAfterLoginSubtitle": "Автоматично надсилати «clock sync» після успішного входу",
   "@repeater_clockSyncAfterLoginSubtitle": {
     "description": "Repeater setting subtitle: describes the clock sync after login behavior"
   },
-  "repeater_clockSyncAfterLoginSubtitle": "Автоматично надсилати «clock sync» після успішного входу",
   "repeater_clockSyncAfterLogin": "Синхронізація годинника після входу",
+  "@repeater_clockSyncAfterLogin": {
+    "description": "Repeater setting: auto sync device clock after successful login"
+  },
   "repeater_guestTools": "Гостьові інструменти",
   "repeater_guest": "Інформація про репітер",
   "room_guest": "Інформація про Room-сервер",
@@ -2173,8 +2263,29 @@
   "background_serviceTitle": "MeshCore працює",
   "background_serviceText": "BLE-з'єднання активне",
   "appSettings_translationModelDeleted": "Видалено: {name}",
+  "@appSettings_translationModelDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "appSettings_translationModelDeleteFailed": "Помилка видалення: {error}",
+  "@appSettings_translationModelDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "channels_channelUpdateFailed": "Помилка оновлення каналу: {error}",
+  "@channels_channelUpdateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "contact_typeChat": "Чат",
   "contact_typeRepeater": "Репітер",
   "contact_typeRoom": "Room",
@@ -2182,6 +2293,10 @@
   "contact_typeUnknown": "Невідомо",
   "settings_multiAck": "Multi-ACK",
   "map_sharedAt": "Надіслано",
+  "losBlockedSpotsHint": "Торкніться перешкоди, щоб виділити її на карті.",
+  "losBlockedSpotsTitle": "Перешкоди",
+  "losSelectedObstructionTitle": "Вибрана перешкода",
+  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "@losBlockedSpotChip": {
     "placeholders": {
       "distance": {
@@ -2198,53 +2313,11 @@
       }
     }
   },
-  "losBlockedSpotsHint": "Торкніться перешкоди, щоб виділити її на карті.",
-  "losBlockedSpotsTitle": "Перешкоди",
-  "losSelectedObstructionTitle": "Вибрана перешкода",
-  "losBlockedSpotChip": "{distance} {distanceUnit} • {obstruction} {heightUnit}",
   "settings_companionDebugLog": "Журнал Companion",
   "settings_companionDebugLogSubtitle": "Команди, відповіді та сирі дані BLE/TCP/USB",
   "chat_newMessages": "Нові повідомлення",
   "chat_markAsUnread": "Позначити непрочитаним",
   "repeater_chanUtil": "Завантаження каналу",
-  "@routing_lastWorked": {
-    "placeholders": {
-      "when": {
-        "type": "String"
-      }
-    }
-  },
-  "@routing_deliveryCounts": {
-    "placeholders": {
-      "successes": {
-        "type": "int"
-      },
-      "failures": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_hopCounter": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathEditor_invalidTokens": {
-    "placeholders": {
-      "tokens": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_communityShortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
   "messageStatus_delivered": "Доставлено. Контакт підтвердив отримання.",
   "common_undo": "Скасувати",
   "messageStatus_pending": "Надсилання",
@@ -2278,14 +2351,45 @@
   "routing_floodDelivery": "Доставка flood",
   "pathEditor_title": "Побудова шляху",
   "pathEditor_hopCounter": "{count} з 64 хопів",
+  "@pathEditor_hopCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_noHops": "Хопів немає. Торкайтеся репітерів нижче по порядку або збережіть без хопів для direct.",
   "pathEditor_searchRepeaters": "Пошук репітерів",
   "pathEditor_advancedHex": "Додатково: шлях у hex",
   "pathEditor_hexLabel": "Hex-префікси",
   "pathEditor_hexHelper": "Hex-символів на хоп: {count}, через кому",
   "pathEditor_invalidTokens": "Некоректно: {tokens}",
+  "@pathEditor_invalidTokens": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
   "routing_lastWorked": "працював {when}",
+  "@routing_lastWorked": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "routing_deliveryCounts": "доставлено: {successes}, невдач: {failures}",
+  "@routing_deliveryCounts": {
+    "placeholders": {
+      "successes": {
+        "type": "int"
+      },
+      "failures": {
+        "type": "int"
+      }
+    }
+  },
   "pathEditor_tooManyHops": "Максимум 64 хопи",
   "pathEditor_usePath": "Використати шлях",
   "pathEditor_removeHop": "Прибрати хоп",
@@ -2293,66 +2397,20 @@
   "map_zoomIn": "Збільшити",
   "map_zoomOut": "Зменшити",
   "map_centerMap": "Центрувати карту",
-  "chrome_bluetoothRequiresChromium": "Web Bluetooth потребує браузера на Chromium",
   "channels_communityShortId": "ID: {id}…",
+  "@channels_communityShortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "pathTrace_legendGpsConfirmed": "GPS підтверджено",
   "pathTrace_legendInferred": "Оцінена позиція",
-  "@pathMap_hopOf": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_observedPaths": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_alternate": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_hopCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_gpsCount": {
-    "placeholders": {
-      "confirmed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_sharedNodeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathMap_partialAnimation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "scanner_bluetoothWebUnsupported": "Bluetooth недоступний у браузері. Підключіться через USB.",
+  "scanner_bluetoothWebUnsupported": "Bluetooth недоступний у цьому браузері або на цьому пристрої. Підключіться через USB.",
+  "scanner_webNoAnswer": "Немає відповіді від радіо. Переконайтеся, що воно увімкнене, у зоні досяжності та не підключене до іншого пристрою. Якщо раніше його було спарено з цим пристроєм, видаліть його в системних налаштуваннях Bluetooth і спробуйте ще раз.",
+  "scanner_webPairingFailed": "Спарювання не завершилося. Спробуйте ще раз і введіть PIN-код радіо, коли система його запитає.",
+  "scanner_webPickAgain": "Браузер більше не бачить радіо. Натисніть «Сканувати» й виберіть його знову.",
   "map_searchHint": "Ім'я чи ID вузла",
   "map_activity": "Активність",
   "map_online": "Онлайн",
@@ -2362,6 +2420,7 @@
   "map_hidden": "Приховані",
   "map_centerOnNode": "До вузла",
   "map_details": "Деталі",
+  "map_contactRemoved": "{name} прибрано з контактів",
   "map_noGps": "Немає GPS",
   "map_noResults": "Немає відповідних вузлів",
   "pathMap_viewSingle": "Окремо",
@@ -2374,14 +2433,59 @@
   "pathMap_animationOn": "Показати анімацію пакета",
   "pathMap_animationOff": "Сховати анімацію пакета",
   "pathMap_hopOf": "Хоп {current} з {total}",
+  "@pathMap_hopOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_observedPaths": "Спостережені шляхи: {count}",
+  "@pathMap_observedPaths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_primary": "Основний",
   "pathMap_alternate": "Альт. {index}",
+  "@pathMap_alternate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_hopCount": "{count, plural, one{{count} хоп} few{{count} хопи} many{{count} хопів} other{{count} хопа}}",
+  "@pathMap_hopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_legendShared": "Спільний сегмент",
   "pathMap_legendEstimated": "Оцінений сегмент",
   "pathMap_sharedNodeCount": "Шляхів: {count}",
+  "@pathMap_sharedNodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_partialAnimation": "{count, plural, one{{count} хоп без координат — шлях неповний} few{{count} хопи без координат — шлях неповний} many{{count} хопів без координат — шлях неповний} other{{count} хопа без координат — шлях неповний}}",
+  "@pathMap_partialAnimation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pathMap_showAllPaths": "Показати всі",
   "pathMap_hidePath": "Сховати шлях",
   "pathMap_showPath": "Показати шлях",
@@ -2391,6 +2495,24 @@
   "pathMap_followPacket": "Стежити за пакетом",
   "pathMap_unfollowPacket": "Не стежити за пакетом",
   "pathMap_gpsCount": "GPS {confirmed}/{total}",
+  "@pathMap_gpsCount": {
+    "placeholders": {
+      "confirmed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "settings_regionNameHint": "Назва регіону",
+  "settings_regionName": "Назва регіону",
+  "settings_infoFirmware": "Прошивка",
+  "repeater_pathHashModeOption0": "1 байт",
+  "repeater_pathHashModeOption1": "2 байти",
+  "repeater_pathHashModeOption2": "3 байти",
+  "appSettings_batteryLipoHv": "LiPo HV (3,0–4,35 В)",
+  "channels_regionSetTo": "Регіон: {region}",
   "@channels_regionSetTo": {
     "placeholders": {
       "region": {
@@ -2399,122 +2521,12 @@
       }
     }
   },
-  "@chat_imagePickFailed": {
-    "description": "Shown when picking or reading a photo to send fails"
-  },
-  "@repeater_pubKeyPrefixHelper": {
-    "placeholders": {
-      "tries": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_range": {
-    "placeholders": {
-      "min": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_longSendBody": {
-    "placeholders": {
-      "duration": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sentConfirmation": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_sendingProgress": {
-    "placeholders": {
-      "sent": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_senderPrefix": {
-    "placeholders": {
-      "prefix": {
-        "type": "String"
-      }
-    }
-  },
-  "@receivedImage_incoming": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_incomplete": {
-    "placeholders": {
-      "received": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "@receivedImage_awaiting": {
-    "placeholders": {
-      "bytes": {
-        "type": "int"
-      },
-      "packets": {
-        "type": "int"
-      }
-    }
-  },
-  "@imageSend_secondsValue": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageSend_minutesSecondsValue": {
-    "placeholders": {
-      "minutes": {
-        "type": "String"
-      },
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "settings_regionName": "Назва регіону",
-  "settings_infoHardware": "Обладнання",
-  "settings_infoFirmware": "Прошивка",
-  "repeater_pathHashModeOption0": "1 байт",
-  "repeater_pathHashModeOption1": "2 байти",
-  "repeater_pathHashModeOption2": "3 байти",
-  "appSettings_batteryLipoHv": "LiPo HV (3,0–4,35 В)",
-  "channels_regionSetTo": "Регіон: {region}",
   "chat_sendImageLora": "Надіслати зображення по радіо",
   "chat_ipfsSelectedFileEmpty": "Вибраний файл порожній.",
   "chat_imagePickFailed": "Не вдалося відкрити зображення",
+  "@chat_imagePickFailed": {
+    "description": "Shown when picking or reading a photo to send fails"
+  },
   "chat_receivedGif": "Отримано GIF",
   "repeater_keySettings": "Змінити ключі ідентичності",
   "repeater_keySettingsSubtitle": "Змінити пару публічного й приватного ключів",
@@ -2526,6 +2538,13 @@
   "repeater_pubKeyHelper": "Це публічний ключ, що відповідає згенерованому приватному. Задати його напряму не можна.",
   "repeater_pubKeyPrefix": "Потрібний префікс",
   "repeater_pubKeyPrefixHelper": "Пошук публічного ключа, що починається з цих hex-цифр. Очікувано спроб: {tries}.",
+  "@repeater_pubKeyPrefixHelper": {
+    "placeholders": {
+      "tries": {
+        "type": "int"
+      }
+    }
+  },
   "imageMessages_enableTitle": "Повідомлення із зображеннями",
   "imageMessages_enableSubtitle": "Надсилати зображення через mesh. Потрібно один раз завантажити модель.",
   "imageMessages_modelSectionTitle": "Модель зображень",
@@ -2545,11 +2564,28 @@
   "imageSend_packetsLabel": "Пакети",
   "imageSend_airtimeLabel": "Час в ефірі",
   "imageSend_range": "{min}–{max}",
+  "@imageSend_range": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_unknownValue": "—",
   "imageSend_radioUnknownTitle": "Параметри радіо невідомі",
   "imageSend_radioUnknownBody": "Підключіть пристрій, щоб розрахувати час в ефірі.",
   "imageSend_longSendTitle": "Довга передача",
   "imageSend_longSendBody": "Канал буде зайнято приблизно {duration}.",
+  "@imageSend_longSendBody": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_floodNote": "Flood: кожен репітер у зоні ретранслює кожен пакет, тож канал буде зайнято довше.",
   "imageSend_parityTitle": "Додати пакет відновлення",
   "imageSend_paritySubtitle": "Один додатковий пакет. Групові повідомлення не підтверджуються, тож приймач зможе відновити зображення при втраті одного пакета.",
@@ -2562,14 +2598,65 @@
   "imageSend_deviceUnsupported": "Це радіо не надсилає пакети зображень. Потрібна прошивка companion 13 або новіша.",
   "imageSend_tooLarge": "Зображення кодується в більшу кількість пакетів, ніж дозволяє формат.",
   "imageSend_sentConfirmation": "{count, plural, one{Зображення надіслано {count} пакетом} few{Зображення надіслано {count} пакетами} many{Зображення надіслано {count} пакетами} other{Зображення надіслано {count} пакетами}}",
+  "@imageSend_sentConfirmation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_sendFailed": "Не вдалося надіслати зображення: {error}",
+  "@imageSend_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_sendingProgress": "Надсилання зображення: пакет {sent} з {total}",
+  "@imageSend_sendingProgress": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_senderPrefix": "Вузол {prefix}",
+  "@receivedImage_senderPrefix": {
+    "placeholders": {
+      "prefix": {
+        "type": "String"
+      }
+    }
+  },
   "receivedImage_incoming": "Пакетів: {received} з {total}",
+  "@receivedImage_incoming": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_queued": "Очікує декодування",
   "receivedImage_tapToDecode": "Торкніться, щоб декодувати",
   "receivedImage_decoding": "Відновлення… близько 1 с",
   "receivedImage_incomplete": "Зображення неповне: отримано {received} з {total} пакетів",
+  "@receivedImage_incomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receivedImage_corrupt": "Не вдалося відновити зображення",
   "receivedImage_decoderMissing": "Зображення отримано, декодування вимкнено",
   "receivedImage_evicted": "Зображення більше не зберігається",
@@ -2578,10 +2665,45 @@
   "receivedImage_openSettings": "Налаштувати",
   "receivedImage_tapToProcess": "Торкніться, щоб обробити",
   "receivedImage_awaiting": "{bytes} Б · {packets, plural, one{{packets} пакет} few{{packets} пакети} many{{packets} пакетів} other{{packets} пакета}}",
+  "@receivedImage_awaiting": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      },
+      "packets": {
+        "type": "int"
+      }
+    }
+  },
   "imageSend_secondsValue": "{seconds} с",
+  "@imageSend_secondsValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "imageSend_minutesSecondsValue": "{minutes} хв {seconds} с",
+  "@imageSend_minutesSecondsValue": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "channels_noFreeSlots": "Усі слоти каналів зайняті",
   "chat_longMessageRetryNote": "Понад 158 Б: надсилається щонайбільше {count} разів",
+  "@chat_longMessageRetryNote": {
+    "description": "Shown under the DM composer when the message is too long for the firmware's later retry attempts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_report": "Емодзі-реакції",
   "repeater_bridgeNote": "Лише для прошивки з мостом (RS232 або ESP-NOW).",
   "repeater_cliHelpGetFloodMaxAdvert": "Показує макс. хопів для flood advert.",
@@ -2605,14 +2727,6 @@
   "settings_publicKeyCopied": "Публічний ключ скопійовано",
   "settings_radioSettingsNotApplied": "Радіо не застосувало ці налаштування",
   "settings_pathHashModeNotApplied": "Налаштування радіо застосовано, але радіо не підтвердило новий розмір path hash",
-  "@chat_longMessageRetryNote": {
-    "description": "Shown under the DM composer when the message is too long for the firmware's later retry attempts",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "messageStatus_failedChannel": "Радіо не змогло надіслати повідомлення.",
   "messageStatus_resending": "Репітерів поки замало. Повторно надіслано {resends} з {maxResends}.",
   "@messageStatus_resending": {
@@ -2626,13 +2740,6 @@
     }
   },
   "messageStatus_hopsNotReached": "Надіслано, але повтор чули лише {hops} з {required} репітерів. Повідомлення могло піти далі, ніж чує ваше радіо.",
-  "@contactsSettings_evictDiscoveredContactsSubtitle": {
-    "placeholders": {
-      "limit": {
-        "type": "int"
-      }
-    }
-  },
   "@messageStatus_hopsNotReached": {
     "placeholders": {
       "hops": {
@@ -2653,10 +2760,10 @@
       }
     }
   },
+  "settings_regionDefaultNone": "Немає",
   "settings_telemetryPerContactHint": "Щоб дозволити контакту, відкрийте його чат і виберіть «Налаштування контакту» в меню.",
   "settings_multiAckSubtitle": "Додаткові ACK для кращої доставки; більше ефірного часу",
   "settings_presetCustom": "Власний",
-  "settings_radioMatchWarning": "Усі вузли мають мати однакові частоту, bandwidth і SF. Coding rate (CR) може відрізнятися.",
   "settings_txPowerRangeHelper": "від {min} до {max} дБм",
   "@settings_txPowerRangeHelper": {
     "placeholders": {
@@ -2804,31 +2911,107 @@
   },
   "receivedImage_saveFailed": "Не вдалося зберегти зображення",
   "reviewMode_dialogTitle": "Увійти в режим перегляду?",
+  "@reviewMode_dialogTitle": {
+    "description": "Title of the review mode confirmation dialog"
+  },
   "reviewMode_dialogBody": "Режим перегляду підключає симульоване радіо із зразками контактів, каналів і повідомлень. Справжнє радіо не потрібне.",
+  "@reviewMode_dialogBody": {
+    "description": "Body of the review mode confirmation dialog"
+  },
   "reviewMode_confirm": "Увійти",
+  "@reviewMode_confirm": {
+    "description": "Confirm button of the review mode dialog"
+  },
   "reviewMode_cancel": "Скасувати",
+  "@reviewMode_cancel": {
+    "description": "Cancel button of the review mode dialog"
+  },
   "reviewMode_banner": "Режим перегляду — симульовані дані",
+  "@reviewMode_banner": {
+    "description": "Label of the banner shown while review mode is active"
+  },
   "reviewMode_sendTest": "Тестове повідомлення",
+  "@reviewMode_sendTest": {
+    "description": "Banner action that makes the simulated radio deliver a message"
+  },
   "reviewMode_testSent": "Тестове повідомлення скоро надійде.",
+  "@reviewMode_testSent": {
+    "description": "Snackbar shown after requesting a test message"
+  },
   "reviewMode_exit": "Вийти",
+  "@reviewMode_exit": {
+    "description": "Banner action that leaves review mode"
+  },
   "reviewMode_connectFailed": "Не вдалося запустити режим перегляду: {error}",
+  "@reviewMode_connectFailed": {
+    "description": "Snackbar shown when review mode fails to connect",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settings_regionRadioDefault": "Типовий регіон радіо",
   "appSettings_channelMinHopsCountRepeaters": "Рахувати також різні сусідні репітери",
   "appSettings_channelMinHopsCountRepeatersSubtitle": "Повідомлення вважається надісланим, коли його повторили {count, plural, one{{count} сусідній репітер} few{{count} різні сусідні репітери} many{{count} різних сусідніх репітерів} other{{count} різного сусіднього репітера}}, навіть якщо далі ви його не чуєте.",
+  "@appSettings_channelMinHopsCountRepeatersSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chat_futureTimestampWarning": "Час повідомлення в майбутньому: годинник відправника, ймовірно, збитий. Повідомлення показано в порядку надходження.",
   "discoveredContacts_scan": "Пошук вузлів поруч",
   "discoveredContacts_scanTitle": "Вузли поруч",
   "discoveredContacts_scanExplanation": "Просить вузли в зоні прямого прийому відповісти. Відповідають репітери й сенсори; Room-сервери й companion-вузли зазвичай ні.",
   "discoveredContacts_scanning": "Пошук…",
   "discoveredContacts_scanFound": "{count, plural, one{Знайдено {count} вузол} few{Знайдено {count} вузли} many{Знайдено {count} вузлів} other{Знайдено {count} вузла}}",
+  "@discoveredContacts_scanFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "discoveredContacts_scanNoResults": "Ніхто не відповів. Репітери обмежують частоту відповідей — повторіть за хвилину.",
   "discoveredContacts_scanAgain": "Шукати знову",
   "discoveredContacts_scanFailed": "Не вдалося надіслати запит.",
   "discoveredContacts_scanSignal": "Сигнал {snr} дБ · нас чули на {remoteSnr} дБ",
+  "@discoveredContacts_scanSignal": {
+    "placeholders": {
+      "snr": {
+        "type": "String"
+      },
+      "remoteSnr": {
+        "type": "String"
+      }
+    }
+  },
   "discoveredContacts_scanInContacts": "Уже в контактах",
   "discoveredContacts_scanNameLater": "Ім'я з'явиться після наступного advert",
   "channels_waitForSync": "Канали ще завантажуються з радіо. Повторіть після завершення синхронізації.",
+  "@channels_waitForSync": {
+    "description": "Snackbar when the user tries to add a channel before the channel list has fully synced"
+  },
   "channels_nameTooLong": "Задовга назва (макс. {maxBytes} Б).",
+  "@channels_nameTooLong": {
+    "description": "Snackbar when a channel name would not fit on the radio",
+    "placeholders": {
+      "maxBytes": {
+        "type": "int"
+      }
+    }
+  },
   "repeater_valueRequired": "{field}: введіть значення",
+  "@repeater_valueRequired": {
+    "description": "Save error when a changed repeater setting was left empty",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
   "repeater_floodMaxAdvert": "Макс. хопів flood advert",
   "repeater_floodMaxAdvertHelper": "Макс. хопів для flood advert (0–64, типово 8)",
   "repeater_floodMaxUnscoped": "Макс. хопів flood без регіону",
@@ -2851,68 +3034,310 @@
   "losBlockedBy": "Перешкода",
   "losObstruction": "Перешкода",
   "losDistanceFromA": "{distance} від A",
+  "@losDistanceFromA": {
+    "description": "Distance of the worst obstruction from point A, e.g. \"1.2 km from A\"",
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
   "losWorstBadge": "НАЙГІРШЕ",
+  "@losWorstBadge": {
+    "description": "Badge on the worst obstruction in the list"
+  },
   "losBlockedAmount": "Перешкода {amount}",
+  "@losBlockedAmount": {
+    "description": "How much an obstruction blocks the beam, e.g. \"Blocked 12 m\"",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "losFromA": "Від A",
   "losFromB": "Від B",
   "losElevation": "Висота",
   "losCenterOnMap": "Центрувати на карті",
   "losStatusClear": "Чисто",
+  "@losStatusClear": {
+    "description": "Line-of-sight status"
+  },
   "losStatusMarginal": "На межі",
+  "@losStatusMarginal": {
+    "description": "Line-of-sight status"
+  },
   "losStatusBlocked": "Перешкода",
+  "@losStatusBlocked": {
+    "description": "Line-of-sight status and legend entry"
+  },
   "losStatusCheckingShort": "Перевірка",
+  "@losStatusCheckingShort": {
+    "description": "Line-of-sight status while the check runs"
+  },
   "losStatusNoResult": "Немає результату",
+  "@losStatusNoResult": {
+    "description": "Line-of-sight status when there is no result"
+  },
   "losSelectedPill": "Вибрано",
+  "@losSelectedPill": {
+    "description": "Label drawn on the elevation chart at the selected point"
+  },
   "gif_tapToLoad": "Торкніться, щоб завантажити GIF",
   "gif_loadFailedRetry": "Не вдалося завантажити GIF\nТоркніться, щоб повторити",
   "qr_cameraPermissionDenied": "Доступ до камери заборонено.\nУвімкніть його в налаштуваннях.",
   "qr_cameraUnsupported": "Камера не підтримується на цьому пристрої.",
+  "qr_cameraUnavailableTitle": "Камера недоступна",
+  "qr_cameraUnavailableDesktop": "Застосунок не може використовувати камеру у Windows і Linux. Натомість відскануйте QR-код із зображення.",
   "qr_cameraStartFailed": "Не вдалося запустити камеру.\n{details}",
+  "@qr_cameraStartFailed": {
+    "placeholders": {
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "qr_flash": "Спалах",
+  "qr_switchCamera": "Перемкнути камеру",
   "imageMessages_downloadFailedWithError": "Не вдалося завантажити модель зображень: {error}",
+  "@imageMessages_downloadFailedWithError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "map_nodeId": "ID",
   "map_markerHideHint": "Сховати: приховано, доки не вийдете з карти.",
   "map_markerRemoveHint": "Видалити: приховано, доки не відновите з меню фільтра.",
   "map_markerRemoved": "Маркер видалено",
   "map_restoreRemovedMarkers": "Відновити видалені маркери",
   "map_restoreRemovedMarkersSubtitle": "Видалено: {count}",
+  "@map_restoreRemovedMarkersSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "map_markersRestored": "Відновлено маркерів: {count}",
+  "@map_markersRestored": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "map_setLocationConfirmTitle": "Задати як ваше розташування?",
   "map_setLocationConfirmBody": "Ваш вузол оголошуватиме цю позицію:\n{lat}, {lon}",
+  "@map_setLocationConfirmBody": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lon": {
+        "type": "String"
+      }
+    }
+  },
   "map_setLocationAction": "Задати",
   "map_locationSetSuccess": "Розташування вузла оновлено",
   "map_locationSetFailed": "Пристрій не підтвердив нове розташування. Повторіть.",
   "map_poiClusterTitle": "Маркерів тут: {count}",
+  "@map_poiClusterTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "map_poiClusterSemantics": "Спільних маркерів: {count}. Торкніться, щоб побачити список.",
+  "@map_poiClusterSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "map_youWithMarkers": "Ви та маркерів: {count}",
+  "@map_youWithMarkers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "map_sharedMarkerSemantics": "Спільний маркер: {label}",
+  "@map_sharedMarkerSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "map_nodeMarkerSemantics": "{name}, {type}, {status}",
+  "@map_nodeMarkerSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "map_requestLocation": "Оновити розташування",
   "map_locationUpdated": "Розташування оновлено",
   "map_locationNotShared": "{name} відповів без розташування",
+  "@map_locationNotShared": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "map_locationRequestFailed": "Немає відповіді від {name}",
+  "@map_locationRequestFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "mapCache_zoomLevel": "Масштаб {zoom}",
+  "@mapCache_zoomLevel": {
+    "placeholders": {
+      "zoom": {
+        "type": "int"
+      }
+    }
+  },
   "mapCache_sizeBytes": "{size} Б",
+  "@mapCache_sizeBytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "mapCache_sizeKilobytes": "{size} КБ",
+  "@mapCache_sizeKilobytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "mapCache_sizeMegabytes": "{size} МБ",
+  "@mapCache_sizeMegabytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "mapCache_sizeGigabytes": "{size} ГБ",
+  "@mapCache_sizeGigabytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "mapCache_downloadCancelled": "Завантаження скасовано. Кешовано тайлів: {count}.",
+  "@mapCache_downloadCancelled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mapCache_tooManyTilesTitle": "Завелика область",
   "mapCache_tooManyTiles": "Для області потрібно тайлів: {count}, а ліміт — {max}. Виберіть меншу область або менший макс. масштаб.",
+  "@mapCache_tooManyTiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "chat_clearChatConfirm": "Усі повідомлення цієї розмови буде стерто з цього пристрою. Дію не можна скасувати.",
   "channels_clearChatConfirm": "Усі повідомлення цього каналу, зокрема отримані зображення, буде стерто з цього пристрою. Дію не можна скасувати.",
   "channels_timeNow": "зараз",
   "channels_timeMinutes": "{minutes} хв",
+  "@channels_timeMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "channels_timeHours": "{hours} год",
+  "@channels_timeHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "channels_timeDays": "{days} дн",
+  "@channels_timeDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "channels_indexChip": "CH {index}",
+  "@channels_indexChip": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "reaction_unknownSender": "Невідомо",
   "pathMap_noSelfGpsFix": "Локальний вузол без GPS-фіксації",
   "pathTrace_sendFailed": "Не вдалося надіслати трасування: {error}",
+  "@pathTrace_sendFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "losErrorNoInternet": "Для даних про висоти потрібен інтернет",
   "losResultStale": "Застаріло: змінено висоту антени",
   "losSnrValue": "{snr} дБ",
+  "@losSnrValue": {
+    "placeholders": {
+      "snr": {
+        "type": "String"
+      }
+    }
+  },
   "losFrequencyValue": "{frequency} МГц",
+  "@losFrequencyValue": {
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      }
+    }
+  },
   "losKFactorValue": "k={kFactor}",
+  "@losKFactorValue": {
+    "placeholders": {
+      "kFactor": {
+        "type": "String"
+      }
+    }
+  },
   "losEndpointA": "A",
   "losEndpointB": "B",
   "units_km": "км",
@@ -2921,18 +3346,76 @@
   "units_ft": "фути",
   "telemetry_loading": "Завантаження телеметрії…",
   "telemetry_axisValue": "X: {x}, Y: {y}, Z: {z}",
+  "@telemetry_axisValue": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      },
+      "z": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_colourValue": "R: {red}, G: {green}, B: {blue}",
+  "@telemetry_colourValue": {
+    "placeholders": {
+      "red": {
+        "type": "String"
+      },
+      "green": {
+        "type": "String"
+      },
+      "blue": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_altitudeValueFeet": "{feet} фт",
+  "@telemetry_altitudeValueFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
   "telemetry_distanceValueFeet": "{feet} фт",
+  "@telemetry_distanceValueFeet": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      }
+    }
+  },
   "settings_notConnectedError": "Немає зв'язку з радіо. Підключіться й повторіть.",
   "settings_requiresConnection": "Підключіть радіо, щоб скористатися",
   "settings_txPowerInvalidRange": "Хибна потужність TX (від {min} до {max} дБм)",
+  "@settings_txPowerInvalidRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "settings_contactSettingsSaved": "Налаштування контакту збережено",
-  "settings_batteryToggleHint": "Торкніться, щоб перемкнути між відсотками й напругою",
-  "settings_publicKeyCopyHint": "Копіювати публічний ключ",
   "settings_locationClearHelper": "Залиште обидва поля порожніми, щоб видалити розташування.",
   "settings_locationCleared": "Розташування видалено",
   "appSettings_sourceSummary": "{label} — {description}",
+  "@appSettings_sourceSummary": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
   "appSettings_routingSection": "Маршрутизація",
   "appSettings_resetRoutingToDefault": "Скинути алгоритм маршрутизації",
   "appSettings_resetRoutingToDefaultSubtitle": "Повернути налаштування маршрутизації до типових",
@@ -2955,8 +3438,32 @@
   "repeater_unsavedChangesMessage": "Є зміни, не збережені на репітері.",
   "repeater_discardChanges": "Скасувати зміни",
   "repeater_actionSentNoReply": "{action}: команду надіслано. Репітер на неї не відповідає.",
+  "@repeater_actionSentNoReply": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
   "repeater_invalidSettingValue": "{setting}: «{value}» недопустиме",
+  "@repeater_invalidSettingValue": {
+    "placeholders": {
+      "setting": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "repeater_prvKeyLengthError": "Приватний ключ має містити рівно {length} hex-символів",
+  "@repeater_prvKeyLengthError": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
   "contacts_advertFailed": "Не вдалося надіслати advert",
   "contacts_manageGroups": "Керування групами",
   "contacts_keyPrefixSemantics": "Префікс ключа {prefix}",
@@ -2968,12 +3475,45 @@
     }
   },
   "community_shortId": "ID: {id}…",
-  "tcpSectionTitle": "TCP / IP",
+  "@community_shortId": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "tcpConnectedToHeader": "Підключено до",
   "usbChooseSerialPort": "Виберіть serial-порт",
   "neighbors_durationSeconds": "{seconds} с",
+  "@neighbors_durationSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "neighbors_durationMinutes": "{minutes} хв {seconds} с",
+  "@neighbors_durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
   "neighbors_durationHours": "{hours} год {minutes} хв",
+  "@neighbors_durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "networkMap_zoomInHint": "Збільште масштаб, щоб побачити онлайн-карту мережі",
   "networkMap_loadFailed": "Не вдалося завантажити онлайн-карту мережі",
   "networkMap_inYourContacts": "У ваших контактах",
@@ -2995,9 +3535,21 @@
   "networkMap_addFailed": "Не вдалося додати в контакти",
   "networkMap_unnamed": "Репітер без імені",
   "holidayGreeting_halloween": "З Гелловіном",
+  "@holidayGreeting_halloween": {
+    "description": "Holiday greeting that plays the Halloween bats animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
+  },
   "holidayGreeting_thanksgiving": "З Днем подяки",
+  "@holidayGreeting_thanksgiving": {
+    "description": "Holiday greeting that plays the Thanksgiving turkey animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
+  },
   "holidayGreeting_christmas": "З Різдвом|З Різдвом Христовим|Веселого Різдва",
+  "@holidayGreeting_christmas": {
+    "description": "Holiday greeting that plays the Christmas Santa animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
+  },
   "holidayGreeting_newYear": "З Новим роком|З Новим Роком",
+  "@holidayGreeting_newYear": {
+    "description": "Holiday greeting that plays the New Year's fireworks animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
+  },
   "appSettings_colorTheme": "Колірна тема",
   "appSettings_holidayAnimations": "Святкові анімації",
   "appSettings_holidayAnimationsSubtitle": "Кажани, індик, Дід Мороз або феєрверк у відповідь на святкове привітання",
@@ -3009,6 +3561,13 @@
   "themes_holidayAutoSwitch": "Перемикати автоматично",
   "themes_holidayAutoSwitchSubtitle": "Тема свята діє за 17 днів до нього й у сам день",
   "themes_holidayAutoApplied": "Тема «{holiday}» увімкнена автоматично. Після свята повернеться ваша тема.",
+  "@themes_holidayAutoApplied": {
+    "placeholders": {
+      "holiday": {
+        "type": "String"
+      }
+    }
+  },
   "themes_holidayAutoAppliedTag": "Увімкнено автоматично",
   "themes_myThemes": "Мої теми",
   "themes_myThemesEmpty": "Створіть власну тему: виберіть фон і акцентний колір.",
@@ -3017,11 +3576,32 @@
   "themes_importHint": "Вставте код теми",
   "themes_importInvalid": "Некоректний код теми",
   "themes_imported": "Тему «{name}» додано",
+  "@themes_imported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "themes_customize": "Змінити копію",
   "themes_copyCode": "Копіювати код теми",
   "themes_codeCopied": "Код теми скопійовано",
   "themes_deleteConfirm": "Видалити тему «{name}»?",
+  "@themes_deleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "themes_copyName": "{name} (копія)",
+  "@themes_copyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "themes_newTitle": "Нова тема",
   "themes_editTitle": "Редагування теми",
   "themes_name": "Назва",
@@ -3055,10 +3635,24 @@
   "themes_pasteCode": "Вставити код теми",
   "themes_exportFailed": "Не вдалося експортувати теми",
   "themes_importFileResult": "Імпортовано тем: {count}",
+  "@themes_importFileResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "themes_importFileNone": "У файлі немає тем",
   "chatBackground_title": "Фон чату",
   "chatBackground_thisChatOnly": "Лише для цього чату",
   "chatBackground_themeOverrides": "Ваша тема «{name}» задає фон у кожному чаті. Вимкніть це в темі, щоб використати цей фон.",
+  "@chatBackground_themeOverrides": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "chatBackground_none": "Немає",
   "chatBackground_picture": "Зображення",
   "chatBackground_choosePicture": "Вибрати зображення",
@@ -3068,68 +3662,305 @@
   "themes_chatBackgroundHelp": "Показується в чатах без власного фону",
   "themes_chatBackgroundEverywhere": "Для всіх чатів",
   "themes_chatBackgroundEverywhereHelp": "Також замінює фони окремих чатів",
-  "appSettings_showOnlineLinks": "Показувати онлайн-зв'язки",
-  "appSettings_showOnlineLinksSubtitle": "Лінії зв'язків між вузлами з онлайн-карти",
   "map_showOnlineLinks": "Онлайн-зв'язки",
   "chat_loadOlderMessages": "Завантажити старіші повідомлення",
+  "@chat_loadOlderMessages": {
+    "description": "Button on an empty channel when filtered messages hide the loaded ones and older history may exist"
+  },
   "messageFilter_title": "Фільтр повідомлень",
+  "@messageFilter_title": {
+    "description": "Message filter: Message filter"
+  },
   "messageFilter_settingsSubtitle": "Приховування спаму й повторів",
+  "@messageFilter_settingsSubtitle": {
+    "description": "Message filter: Hide spam and repeated messages"
+  },
   "messageFilter_enabled": "Фільтрувати повідомлення",
+  "@messageFilter_enabled": {
+    "description": "Message filter: Filter messages"
+  },
+  "messageFilter_filteringSection": "Фільтрація",
   "messageFilter_enabledSubtitle": "Застосовується до повідомлень каналів",
+  "@messageFilter_enabledSubtitle": {
+    "description": "Message filter: Applies to channel messages"
+  },
+  "messageFilter_info": "Приховує спам і повідомлення, що повторюються, у каналах. Працює лише в застосунку й не впливає на ваш пристрій-компаньйон.",
   "messageFilter_displayTitle": "Відфільтровані повідомлення",
-  "messageFilter_displayPlaceholder": "Показувати невеликий заповнювач",
+  "@messageFilter_displayTitle": {
+    "description": "Message filter: Filtered messages"
+  },
   "messageFilter_displayHide": "Ховати повністю",
-  "messageFilter_displayHideHelp": "Приховані повідомлення лишаються в списку відфільтрованих.",
+  "@messageFilter_displayHide": {
+    "description": "Message filter: Hide completely"
+  },
+  "messageFilter_displayHideSubtitle": "Приховувати відфільтровані повідомлення замість показу замінника",
   "messageFilter_rulesSection": "Ваші правила",
+  "@messageFilter_rulesSection": {
+    "description": "Message filter: Your rules"
+  },
+  "messageFilter_rulesCount": "Правила ({count})",
+  "messageFilter_rulesTitle": "Правила",
+  "messageFilter_rulesHint": "Приховувати повідомлення за словом, фразою або ім’ям відправника",
+  "messageFilter_rulesEmptyTitle": "Правил ще немає",
   "messageFilter_rulesEmpty": "Правил немає. Додайте слово, фразу чи ім'я відправника, щоб ховати такі повідомлення.",
+  "@messageFilter_rulesEmpty": {
+    "description": "Message filter: No rules yet. Add a word, phrase or sender name to hide messages that match it."
+  },
   "messageFilter_addRule": "Додати правило",
+  "@messageFilter_addRule": {
+    "description": "Message filter: Add rule"
+  },
   "messageFilter_editRule": "Редагувати правило",
+  "@messageFilter_editRule": {
+    "description": "Message filter: Edit rule"
+  },
   "messageFilter_rulePattern": "Слово, фраза або ім'я",
+  "@messageFilter_rulePattern": {
+    "description": "Message filter: Word, phrase or name"
+  },
   "messageFilter_rulePatternHint": "напр. meshos",
+  "@messageFilter_rulePatternHint": {
+    "description": "Message filter: e.g. meshos"
+  },
   "messageFilter_ruleWhere": "Де шукати",
+  "@messageFilter_ruleWhere": {
+    "description": "Message filter: Look in"
+  },
   "messageFilter_ruleFieldText": "Текст повідомлення",
+  "@messageFilter_ruleFieldText": {
+    "description": "Message filter: Message text"
+  },
   "messageFilter_ruleFieldSender": "Ім'я відправника",
+  "@messageFilter_ruleFieldSender": {
+    "description": "Message filter: Sender name"
+  },
   "messageFilter_ruleFieldBoth": "Обидва",
+  "@messageFilter_ruleFieldBoth": {
+    "description": "Message filter: Both"
+  },
   "messageFilter_ruleMatch": "Збіг",
+  "@messageFilter_ruleMatch": {
+    "description": "Message filter: Match"
+  },
   "messageFilter_ruleMatchContains": "Містить",
+  "@messageFilter_ruleMatchContains": {
+    "description": "Message filter: Contains"
+  },
   "messageFilter_ruleMatchWholeWord": "Ціле слово",
+  "@messageFilter_ruleMatchWholeWord": {
+    "description": "Message filter: Whole word"
+  },
   "messageFilter_ruleMatchExact": "Точно",
+  "@messageFilter_ruleMatchExact": {
+    "description": "Message filter: Exact"
+  },
   "messageFilter_ruleDeleted": "Правило видалено",
+  "@messageFilter_ruleDeleted": {
+    "description": "Message filter: Rule deleted"
+  },
   "messageFilter_ruleSaved": "Правило збережено",
+  "@messageFilter_ruleSaved": {
+    "description": "Message filter: Rule saved"
+  },
+  "messageFilter_rulesDeleted": "{count, plural, one{{count} правило видалено} few{{count} правила видалено} many{{count} правил видалено} other{{count} правила видалено}}",
+  "@messageFilter_rulesDeleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_deleteRulesTitle": "Видалити правила?",
+  "messageFilter_deleteRulesConfirm": "{count, plural, one{Видалити {count} правило з фільтра повідомлень?} few{Видалити {count} правила з фільтра повідомлень?} many{Видалити {count} правил з фільтра повідомлень?} other{Видалити {count} правила з фільтра повідомлень?}}",
+  "messageFilter_rulesTurnedOn": "{count, plural, one{{count} правило увімкнено} few{{count} правила увімкнено} many{{count} правил увімкнено} other{{count} правила увімкнено}}",
+  "@messageFilter_rulesTurnedOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_rulesTurnedOff": "{count, plural, one{{count} правило вимкнено} few{{count} правила вимкнено} many{{count} правил вимкнено} other{{count} правила вимкнено}}",
+  "@messageFilter_rulesTurnedOff": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_searchRules": "Пошук правил",
+  "messageFilter_rulesNoResults": "Відповідних правил немає",
+  "messageFilter_selectRules": "Вибрати правила",
+  "messageFilter_turnOn": "Увімкнути",
+  "messageFilter_turnOff": "Вимкнути",
   "messageFilter_automaticSection": "Автоматично",
+  "@messageFilter_automaticSection": {
+    "description": "Message filter: Automatic"
+  },
   "messageFilter_duplicates": "Повторювані повідомлення",
+  "@messageFilter_duplicates": {
+    "description": "Message filter: Repeated messages"
+  },
   "messageFilter_duplicatesSubtitle": "Те саме повідомлення повторно або від кількох відправників",
-  "messageFilter_repeatSends": "Яка відправка вважається повтором",
-  "messageFilter_repeatSendsSubtitle": "Приховувати повтори від одного відправника: {count} за 10 хв",
+  "@messageFilter_duplicatesSubtitle": {
+    "description": "Message filter: The same message sent again, or by several senders"
+  },
+  "messageFilter_repeatSendsCount": "Скільки відправлень вважати повтором: {count}",
+  "messageFilter_repeatSendsHint": "Одна людина, кожне відправлення протягом 10 хвилин після попереднього",
   "messageFilter_repeatedCharacters": "Повтор символів",
+  "@messageFilter_repeatedCharacters": {
+    "description": "Message filter: Repeated characters"
+  },
   "messageFilter_repeatedCharactersSubtitle": "Довгі послідовності одного символу, напр. «aaaaaaaaaaaaaaaaaaaa»",
+  "@messageFilter_repeatedCharactersSubtitle": {
+    "description": "Message filter: Messages like \"aaaaaaaa\" or \"!!!!!!!!\""
+  },
   "messageFilter_learning": "Навчання за позначками «Спам»",
+  "@messageFilter_learning": {
+    "description": "Message filter: Learn from Spam taps"
+  },
   "messageFilter_learningSubtitle": "Спам: {spam}, не спам: {notSpam}",
+  "@messageFilter_learningSubtitle": {
+    "description": "Message filter: {spam} spam and {notSpam} not-spam examples",
+    "placeholders": {
+      "spam": {
+        "type": "int"
+      },
+      "notSpam": {
+        "type": "int"
+      }
+    }
+  },
   "messageFilter_resetLearning": "Скинути навчання",
+  "@messageFilter_resetLearning": {
+    "description": "Message filter: Reset learning"
+  },
+  "messageFilter_resetLearningSubtitle": "Забути все, чого фільтр навчився з повідомлень, позначених як спам, і недавніх повідомлень",
+  "messageFilter_resetLearningNothing": "Ще нічого не вивчено",
   "messageFilter_resetLearningConfirm": "Забути все, чого навчилися з ваших позначок «Спам» і «Не спам»? Правила збережуться.",
+  "@messageFilter_resetLearningConfirm": {
+    "description": "Message filter: Forget everything learned from your Spam and Not spam taps? Your rules are kept."
+  },
   "messageFilter_filteredMessages": "Відфільтровані повідомлення ({count})",
-  "messageFilter_filteredMessagesEmpty": "Нічого не відфільтровано.",
+  "@messageFilter_filteredMessages": {
+    "description": "Message filter: Filtered messages ({count})",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "messageFilter_filteredMessagesSubtitle": "Список до 200 нещодавно відфільтрованих повідомлень з усіх каналів",
+  "messageFilter_filteredMessagesEmpty": "Немає відфільтрованих повідомлень",
   "messageFilter_ghostSingle": "Приховане · торкніться, щоб показати",
+  "@messageFilter_ghostSingle": {
+    "description": "Message filter: Hidden message · Tap to view"
+  },
   "messageFilter_ghostMany": "{count, plural, one{{count} приховане повідомлення · торкніться, щоб показати} few{{count} приховані повідомлення · торкніться, щоб показати} many{{count} прихованих повідомлень · торкніться, щоб показати} other{{count} прихованого повідомлення · торкніться, щоб показати}}",
+  "@messageFilter_ghostMany": {
+    "description": "Message filter: {count, plural, one{{count} hidden message · Tap to view} other{{count} hidden messages · Tap to view}}",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "messageFilter_ghostSingleExpanded": "Приховане показано · торкніться, щоб сховати",
+  "@messageFilter_ghostSingleExpanded": {
+    "description": "Header above one revealed filtered message; tapping it hides the message again"
+  },
   "messageFilter_ghostManyExpanded": "{count, plural, one{Показано {count} приховане повідомлення · торкніться, щоб сховати} few{Показано {count} приховані повідомлення · торкніться, щоб сховати} many{Показано {count} прихованих повідомлень · торкніться, щоб сховати} other{Показано {count} прихованого повідомлення · торкніться, щоб сховати}}",
+  "@messageFilter_ghostManyExpanded": {
+    "description": "Header above a revealed run of filtered messages; tapping it hides them again",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "messageFilter_reasonTextRule": "Відфільтровано: збіг із «{pattern}»",
+  "@messageFilter_reasonTextRule": {
+    "description": "Message filter: Filtered: matches \"{pattern}\"",
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
   "messageFilter_reasonSenderRule": "Відфільтровано: відправник «{pattern}»",
+  "@messageFilter_reasonSenderRule": {
+    "description": "Message filter: Filtered: sender \"{pattern}\"",
+    "placeholders": {
+      "pattern": {
+        "type": "String"
+      }
+    }
+  },
   "messageFilter_reasonRepeatedCharacters": "Відфільтровано: повтор символів",
+  "@messageFilter_reasonRepeatedCharacters": {
+    "description": "Message filter: Filtered: repeated characters"
+  },
   "messageFilter_reasonDuplicate": "Відфільтровано: повторне повідомлення",
+  "@messageFilter_reasonDuplicate": {
+    "description": "Message filter: Filtered: repeated message"
+  },
   "messageFilter_reasonCrossSenderDuplicate": "Відфільтровано: те саме від кількох відправників",
+  "@messageFilter_reasonCrossSenderDuplicate": {
+    "description": "Message filter: Filtered: same message from several senders"
+  },
   "messageFilter_reasonLearned": "Відфільтровано: схоже на ваш спам",
+  "@messageFilter_reasonLearned": {
+    "description": "Message filter: Filtered: looks like messages you marked as spam"
+  },
   "messageFilter_reasonManual": "Відфільтровано: ви позначили як спам",
+  "@messageFilter_reasonManual": {
+    "description": "Message filter: Filtered: you marked this as spam"
+  },
   "messageFilter_notSpam": "Не спам",
+  "@messageFilter_notSpam": {
+    "description": "Message filter: Not spam"
+  },
   "messageFilter_hideAgain": "Сховати",
+  "@messageFilter_hideAgain": {
+    "description": "Message filter: Hide"
+  },
   "messageFilter_markSpam": "Позначити як спам",
+  "@messageFilter_markSpam": {
+    "description": "Message filter: Mark as spam"
+  },
   "messageFilter_markedSpam": "Позначено як спам",
+  "@messageFilter_markedSpam": {
+    "description": "Message filter: Marked as spam"
+  },
   "messageFilter_markedNotSpam": "Позначено як не спам",
+  "@messageFilter_markedNotSpam": {
+    "description": "Message filter: Marked as not spam"
+  },
   "messageFilter_filterSender": "Фільтрувати відправника",
+  "@messageFilter_filterSender": {
+    "description": "Message filter: Filter this sender"
+  },
   "messageFilter_filterSenderConfirm": "Ховати всі повідомлення від «{name}»?",
+  "@messageFilter_filterSenderConfirm": {
+    "description": "Message filter: Hide all messages from \"{name}\"?",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "messageFilter_filterLikeThis": "Фільтрувати схожі…",
+  "@messageFilter_filterLikeThis": {
+    "description": "Message filter: Filter messages like this…"
+  },
   "messageFilter_channelToggle": "Фільтрувати повідомлення цього каналу",
+  "@messageFilter_channelToggle": {
+    "description": "Message filter: Filter messages in this channel"
+  },
   "messageFilter_ghostIconTooltip": "Приховано вашим фільтром",
+  "@messageFilter_ghostIconTooltip": {
+    "description": "Message filter: Hidden by your message filter"
+  },
   "chatSearch_tooltip": "Пошук повідомлень",
   "chatSearch_hint": "Пошук повідомлень",
   "chatSearch_close": "Закрити пошук",
@@ -3197,7 +4028,6 @@
   "manualTrace_errorMixedWidths": "Усі хеші мають бути однакової довжини",
   "manualTrace_errorUnsupportedWidth": "Хеш має бути 1, 2 або 3 байти (2, 4 або 6 hex-символів)",
   "manualTrace_errorTooManyHops": "Шлях задовгий (максимум {max} байт)",
-  "manualTrace_errorTraceTooLong": "Забагато хопів для одного запиту. Видаліть частину або виберіть «Як введено».",
   "@manualTrace_errorTooManyHops": {
     "placeholders": {
       "max": {
@@ -3205,6 +4035,7 @@
       }
     }
   },
+  "manualTrace_errorTraceTooLong": "Забагато хопів для одного запиту. Видаліть частину або виберіть «Як введено».",
   "chatSearch_jumpFailed": "Не вдалося знайти це повідомлення в чаті",
   "chat_clearSelection": "Скасувати вибір",
   "chat_deleteSelectedConfirm": "{count, plural, one{Видалити {count} повідомлення з цього пристрою?} few{Видалити {count} повідомлення з цього пристрою?} many{Видалити {count} повідомлень з цього пристрою?} other{Видалити {count} повідомлення з цього пристрою?}}",
@@ -3255,17 +4086,20 @@
   "pathMap_showMap": "Показати карту",
   "routing_modeDirect": "Напряму",
   "routing_modeDirectHint": "Завжди надсилає напряму цьому контакту, без проміжних репітерів. Використовуйте, якщо він у зоні радіозв'язку.",
-  "settings_export": "Експорт",
-  "settings_exportSubtitle": "Експорт контактів і репітерів у GPX",
+  "settings_exportData": "Експорт даних",
+  "settings_exportSubtitle": "Закладки та геопозиції контактів",
   "backupRestore_title": "Резервне копіювання",
-  "backupRestore_subtitle": "Збереження й відновлення даних і налаштувань радіо",
-  "backupRestore_import": "Імпорт",
-  "backupRestore_selectImportFile": "Імпорт файлу",
-  "backupRestore_password": "Пароль (необов'язково)",
-  "backupRestore_passwordHelp": "Пароль шифрує файл. Без пароля файл відкритий і може містити приватні ключі, ключі каналів, історію й облікові дані.",
+  "backupRestore_backupSubtitle": "Зберегти дані застосунку й налаштування радіо у файл",
+  "backupRestore_restoreTitle": "Відновити копію",
+  "backupRestore_restoreSubtitle": "Завантажити дані застосунку й налаштування радіо з файлу",
+  "backupRestore_backupWarning": "Резервні копії можуть містити приватний ключ радіо, ключі каналів, історію повідомлень, збережені паролі та ключі API. Зберігайте файл у надійному місці.",
+  "backupRestore_passwordOptional": "Необов'язково: пароль шифрує файл. Без пароля файл зберігається незашифрованим.",
   "backupRestore_importUnavailable": "Перевірте пароль або виберіть підтримуваний файл резервної копії.",
-  "backupRestore_items": "Що зберігати й відновлювати",
-  "backupRestore_nodeSettings": "Налаштування вузла",
+  "backupRestore_unsupportedFile": "Файл не є підтримуваною резервною копією.",
+  "backupRestore_restoreInfo": "Відновлені елементи замінюють дані в застосунку та на радіо. Для більшості елементів потрібне підключене радіо.",
+  "backupRestore_fileHeader": "Файл копії",
+  "backupRestore_chooseFile": "Обрати файл",
+  "backupRestore_chooseFileHint": "Торкніться, щоб вибрати файл копії",
   "backupRestore_deviceName": "Назва пристрою",
   "backupRestore_privateKey": "Приватний ключ (секретний)",
   "backupRestore_publicKey": "Публічний ключ",
@@ -3275,7 +4109,7 @@
   "backupRestore_contactSettings": "Налаштування контактів",
   "backupRestore_privacySettings": "Налаштування приватності",
   "backupRestore_contactsData": "Контакти",
-  "backupRestore_perContactSettings": "Налаштування й фільтри контактів",
+  "backupRestore_perContactSettings": "Налаштування для кожного контакту",
   "backupRestore_contactGroups": "Групи контактів",
   "backupRestore_contactHistory": "Історія контактів",
   "backupRestore_channelsData": "Канали",
@@ -3283,7 +4117,6 @@
   "backupRestore_channelSettings": "Налаштування каналів",
   "backupRestore_communities": "Спільноти",
   "backupRestore_channelHistory": "Історія каналів",
-  "backupRestore_locationSettings": "Налаштування місцезнаходження",
   "backupRestore_appSettings": "Налаштування застосунку",
   "backupRestore_ipfsKey": "Ключ API IPFS (секретний)",
   "backupRestore_stadiaMapKey": "Ключ API Stadia Maps (секретний)",
@@ -3301,9 +4134,10 @@
   "backupRestore_cancelDownload": "Скасувати завантаження",
   "backupRestore_failed": "Помилка резервного копіювання: {error}",
   "backupRestore_fileTooLarge": "Файл резервної копії перевищує ліміт 100 МБ.",
-  "backupRestore_selectAtLeastOne": "Виберіть принаймні один елемент.",
   "backupRestore_replaceIdentityTitle": "Замінити ідентифікатор радіо?",
-  "backupRestore_replaceIdentityMessage": "Відновлення налаштувань вузла замінює приватний ключ підключеного радіо та змінює його ідентифікатор. Продовжуйте, лише якщо це навмисно.",
+  "backupRestore_replaceIdentityMessage": "Це замінює приватний ключ підключеного радіо та змінює його ідентифікатор. Продовжуйте, лише якщо це навмисно.",
+  "backupRestore_confirmRestoreTitle": "Відновити вибрані елементи?",
+  "backupRestore_confirmRestoreMessage": "Вибрані елементи замінять поточні в застосунку та на радіо. Цю дію неможливо скасувати.",
   "receivedImage_syntheticBadge": "Відновлено ШІ",
   "appBar_offlineSubtitle": "Офлайн · {name}",
   "appBar_offline": "Офлайн",
@@ -3454,6 +4288,9 @@
   "chess_squareWhitePiece": "{square}: {piece}, білі",
   "chess_squareBlackPiece": "{square}: {piece}, чорні",
   "backupRestore_bookmarks": "Закладки",
+  "backupRestore_messages": "Повідомлення",
+  "backupRestore_itemsHeader": "Елементи",
+  "backupRestore_selectAll": "Вибрати все",
   "appSettings_showCompressionIndicator": "Індикатор стиснення",
   "appSettings_showCompressionIndicatorSubtitle": "Показувати значок на стиснутих повідомленнях (SMAZ, UaZip, UaPack).",
   "contacts_groupCurrentMembers": "Поточні учасники ({count})",
@@ -3463,14 +4300,12 @@
   "contacts_lastSeenNever": "ще не чули",
   "chat_bookmark": "У закладки",
   "chat_removeBookmark": "Прибрати із закладок",
-  "chat_showBookmarks": "Показати закладки",
   "bookmarks_title": "Закладки",
   "bookmarks_empty": "Немає повідомлень у закладках",
   "bookmarks_channel": "Канал",
   "bookmarks_contact": "Контакт",
   "bookmarks_remove": "Прибрати із закладок",
-  "settings_exportBookmarks": "Експорт закладок у Markdown",
-  "settings_exportBookmarksSubtitle": "Поділіться закладками або збережіть їх у файл Markdown.",
+  "settings_exportBookmarks": "Закладки",
   "settings_exportBookmarksSuccess": "Закладки експортовано.",
   "settings_exportBookmarksNoBookmarks": "Немає закладок для експорту.",
   "receivedImage_packetEchoes": "Пакет {number}: {count, plural, =0{репітер не чутно} one{повторено {count} раз} few{повторено {count} рази} many{повторено {count} разів} other{повторено {count} разу}}",
@@ -3485,7 +4320,6 @@
   "chatCompression_off": "Вимк.",
   "chatCompression_smaz": "SMAZ",
   "chatCompression_cyr2lat": "Cyr2Lat",
-  "chatCompression_changeHint": "Змінити стиснення для цього чату",
   "chatCompression_sheetSubtitle": "Для ваших повідомлень у цьому чаті. Зберігається на телефоні.",
   "chatCompression_offDescription": "Без стиснення. Текст іде як набрано, його прочитає будь-який застосунок. Байти не економляться.",
   "chatCompression_smazDescription": "Без втрат: SMAZ або UaZip/UaPack, якщо так коротше (найкраще для української). Отримувач має мати цю збірку, інші застосунки покажуть нечитабельне «s:…». Стискається лише те, що стає коротшим.",
@@ -3509,867 +4343,385 @@
   "coordinate_copyLocation": "Копіювати координати",
   "coordinate_openInMaps": "Відкрити на карті",
   "coordinate_copied": "Координати скопійовано",
-  "@themes_holidayAutoApplied": {
-    "placeholders": {
-      "holiday": {
-        "type": "String"
-      }
-    }
-  },
-  "@themes_imported": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@themes_deleteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@themes_copyName": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@themes_importFileResult": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@chatBackground_themeOverrides": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@appSettings_channelMinHopsCountRepeatersSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@contacts_searchContacts": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "str": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_via": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_cyr2latSettingsDialogWrongJSON": {
-    "placeholders": {
-      "error": {}
-    }
-  },
-  "@settings_cyr2latProfileDeleteDscr": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@chat_shareMyLocation": {
-    "description": "Chat input menu action that shares the radio's own position as a map marker"
-  },
-  "@chat_noRadioLocation": {
-    "description": "Shown when sharing a location but the radio reports no usable position"
-  },
-  "@telemetry_altitudeValue": {
-    "placeholders": {
-      "meters": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_frequencyValue": {
-    "placeholders": {
-      "hertz": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_pressureValue": {
-    "placeholders": {
-      "hpa": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_luminosityValue": {
-    "placeholders": {
-      "lux": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_powerValue": {
-    "placeholders": {
-      "watts": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_distanceValue": {
-    "placeholders": {
-      "meters": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_energyValue": {
-    "placeholders": {
-      "kilowattHours": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_directionValue": {
-    "placeholders": {
-      "degrees": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_concentrationValue": {
-    "placeholders": {
-      "ppm": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_percentageValue": {
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_analogValue": {
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "@discoveredContacts_importSummary": {
-    "placeholders": {
-      "imported": {
-        "type": "int"
-      },
-      "skipped": {
-        "type": "int"
-      },
-      "invalid": {
-        "type": "int"
-      }
-    }
-  },
-  "@discoveredContacts_importTooLarge": {
-    "placeholders": {
-      "maxMb": {
-        "type": "int"
-      }
-    }
-  },
-  "@notification_newNodesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@notification_newTypeDiscovered": {
-    "placeholders": {
-      "contactType": {
-        "type": "String"
-      }
-    }
-  },
-  "@discoveredContacts_scanFound": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@discoveredContacts_scanSignal": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      },
-      "remoteSnr": {
-        "type": "String"
-      }
-    }
-  },
-  "@appSettings_translationModelDeleted": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@appSettings_translationModelDeleteFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_channelUpdateFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@reviewMode_dialogTitle": {
-    "description": "Title of the review mode confirmation dialog"
-  },
-  "@reviewMode_dialogBody": {
-    "description": "Body of the review mode confirmation dialog"
-  },
-  "@reviewMode_confirm": {
-    "description": "Confirm button of the review mode dialog"
-  },
-  "@reviewMode_cancel": {
-    "description": "Cancel button of the review mode dialog"
-  },
-  "@reviewMode_banner": {
-    "description": "Label of the banner shown while review mode is active"
-  },
-  "@reviewMode_sendTest": {
-    "description": "Banner action that makes the simulated radio deliver a message"
-  },
-  "@reviewMode_testSent": {
-    "description": "Snackbar shown after requesting a test message"
-  },
-  "@reviewMode_exit": {
-    "description": "Banner action that leaves review mode"
-  },
-  "@reviewMode_connectFailed": {
-    "description": "Snackbar shown when review mode fails to connect",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@channels_waitForSync": {
-    "description": "Snackbar when the user tries to add a channel before the channel list has fully synced"
-  },
-  "@channels_nameTooLong": {
-    "description": "Snackbar when a channel name would not fit on the radio",
-    "placeholders": {
-      "maxBytes": {
-        "type": "int"
-      }
-    }
-  },
-  "@repeater_valueRequired": {
-    "description": "Save error when a changed repeater setting was left empty",
-    "placeholders": {
-      "field": {
-        "type": "String"
-      }
-    }
-  },
-  "@losDistanceFromA": {
-    "description": "Distance of the worst obstruction from point A, e.g. \"1.2 km from A\"",
-    "placeholders": {
-      "distance": {
-        "type": "String"
-      }
-    }
-  },
-  "@losWorstBadge": {
-    "description": "Badge on the worst obstruction in the list"
-  },
-  "@losBlockedAmount": {
-    "description": "How much an obstruction blocks the beam, e.g. \"Blocked 12 m\"",
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "@losStatusClear": {
-    "description": "Line-of-sight status"
-  },
-  "@losStatusMarginal": {
-    "description": "Line-of-sight status"
-  },
-  "@losStatusBlocked": {
-    "description": "Line-of-sight status and legend entry"
-  },
-  "@losStatusCheckingShort": {
-    "description": "Line-of-sight status while the check runs"
-  },
-  "@losStatusNoResult": {
-    "description": "Line-of-sight status when there is no result"
-  },
-  "@losSelectedPill": {
-    "description": "Label drawn on the elevation chart at the selected point"
-  },
-  "@qr_cameraStartFailed": {
-    "placeholders": {
-      "details": {
-        "type": "String"
-      }
-    }
-  },
-  "@imageMessages_downloadFailedWithError": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@map_restoreRemovedMarkersSubtitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@map_markersRestored": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@map_setLocationConfirmBody": {
-    "placeholders": {
-      "lat": {
-        "type": "String"
-      },
-      "lon": {
-        "type": "String"
-      }
-    }
-  },
-  "@map_poiClusterTitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@map_poiClusterSemantics": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@map_youWithMarkers": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@map_sharedMarkerSemantics": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "@map_nodeMarkerSemantics": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "type": {
-        "type": "String"
-      },
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "@map_locationNotShared": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@map_locationRequestFailed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@mapCache_zoomLevel": {
-    "placeholders": {
-      "zoom": {
-        "type": "int"
-      }
-    }
-  },
-  "@mapCache_sizeBytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "@mapCache_sizeKilobytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "@mapCache_sizeMegabytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "@mapCache_sizeGigabytes": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
-  "@mapCache_downloadCancelled": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@mapCache_tooManyTiles": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "@channels_timeMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "@channels_timeHours": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "@channels_timeDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "@channels_indexChip": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      }
-    }
-  },
-  "@pathTrace_sendFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "@losSnrValue": {
-    "placeholders": {
-      "snr": {
-        "type": "String"
-      }
-    }
-  },
-  "@losFrequencyValue": {
-    "placeholders": {
-      "frequency": {
-        "type": "String"
-      }
-    }
-  },
-  "@losKFactorValue": {
-    "placeholders": {
-      "kFactor": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_axisValue": {
-    "placeholders": {
-      "x": {
-        "type": "String"
-      },
-      "y": {
-        "type": "String"
-      },
-      "z": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_colourValue": {
-    "placeholders": {
-      "red": {
-        "type": "String"
-      },
-      "green": {
-        "type": "String"
-      },
-      "blue": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_altitudeValueFeet": {
-    "placeholders": {
-      "feet": {
-        "type": "String"
-      }
-    }
-  },
-  "@telemetry_distanceValueFeet": {
-    "placeholders": {
-      "feet": {
-        "type": "String"
-      }
-    }
-  },
-  "@settings_txPowerInvalidRange": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "@appSettings_sourceSummary": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "description": {
-        "type": "String"
-      }
-    }
-  },
-  "@repeater_actionSentNoReply": {
-    "placeholders": {
-      "action": {
-        "type": "String"
-      }
-    }
-  },
-  "@repeater_invalidSettingValue": {
-    "placeholders": {
-      "setting": {
-        "type": "String"
-      },
-      "value": {
-        "type": "String"
-      }
-    }
-  },
-  "@repeater_prvKeyLengthError": {
-    "placeholders": {
-      "length": {
-        "type": "int"
-      }
-    }
-  },
-  "@community_shortId": {
-    "placeholders": {
-      "id": {
-        "type": "String"
-      }
-    }
-  },
-  "@neighbors_durationSeconds": {
-    "placeholders": {
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@neighbors_durationMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      },
-      "seconds": {
-        "type": "String"
-      }
-    }
-  },
-  "@neighbors_durationHours": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
-  "@holidayGreeting_halloween": {
-    "description": "Holiday greeting that plays the Halloween bats animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
-  },
-  "@holidayGreeting_thanksgiving": {
-    "description": "Holiday greeting that plays the Thanksgiving turkey animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
-  },
-  "@holidayGreeting_christmas": {
-    "description": "Holiday greeting that plays the Christmas Santa animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
-  },
-  "@holidayGreeting_newYear": {
-    "description": "Holiday greeting that plays the New Year's fireworks animation when it appears in a chat message. Matched in every app language and ignoring case and punctuation, so translate it as people actually write the greeting. Separate alternative phrasings with |."
-  },
-  "@chat_loadOlderMessages": {
-    "description": "Button on an empty channel when filtered messages hide the loaded ones and older history may exist"
-  },
-  "@messageFilter_title": {
-    "description": "Message filter: Message filter"
-  },
-  "@messageFilter_settingsSubtitle": {
-    "description": "Message filter: Hide spam and repeated messages"
-  },
-  "@messageFilter_enabled": {
-    "description": "Message filter: Filter messages"
-  },
-  "@messageFilter_enabledSubtitle": {
-    "description": "Message filter: Applies to channel messages"
-  },
-  "@messageFilter_displayTitle": {
-    "description": "Message filter: Filtered messages"
-  },
-  "@messageFilter_displayPlaceholder": {
-    "description": "Message filter: Show a small placeholder"
-  },
-  "@messageFilter_displayHide": {
-    "description": "Message filter: Hide completely"
-  },
-  "@messageFilter_displayHideHelp": {
-    "description": "Message filter: Hidden messages stay in the Filtered messages list."
-  },
-  "@messageFilter_rulesSection": {
-    "description": "Message filter: Your rules"
-  },
-  "@messageFilter_rulesEmpty": {
-    "description": "Message filter: No rules yet. Add a word, phrase or sender name to hide messages that match it."
-  },
-  "@messageFilter_addRule": {
-    "description": "Message filter: Add rule"
-  },
-  "@messageFilter_editRule": {
-    "description": "Message filter: Edit rule"
-  },
-  "@messageFilter_rulePattern": {
-    "description": "Message filter: Word, phrase or name"
-  },
-  "@messageFilter_rulePatternHint": {
-    "description": "Message filter: e.g. meshos"
-  },
-  "@messageFilter_ruleWhere": {
-    "description": "Message filter: Look in"
-  },
-  "@messageFilter_ruleFieldText": {
-    "description": "Message filter: Message text"
-  },
-  "@messageFilter_ruleFieldSender": {
-    "description": "Message filter: Sender name"
-  },
-  "@messageFilter_ruleFieldBoth": {
-    "description": "Message filter: Both"
-  },
-  "@messageFilter_ruleMatch": {
-    "description": "Message filter: Match"
-  },
-  "@messageFilter_ruleMatchContains": {
-    "description": "Message filter: Contains"
-  },
-  "@messageFilter_ruleMatchWholeWord": {
-    "description": "Message filter: Whole word"
-  },
-  "@messageFilter_ruleMatchExact": {
-    "description": "Message filter: Exact"
-  },
-  "@messageFilter_ruleDeleted": {
-    "description": "Message filter: Rule deleted"
-  },
-  "@messageFilter_ruleSaved": {
-    "description": "Message filter: Rule saved"
-  },
-  "@messageFilter_automaticSection": {
-    "description": "Message filter: Automatic"
-  },
-  "@messageFilter_duplicates": {
-    "description": "Message filter: Repeated messages"
-  },
-  "@messageFilter_duplicatesSubtitle": {
-    "description": "Message filter: The same message sent again, or by several senders"
-  },
-  "@messageFilter_repeatedCharacters": {
-    "description": "Message filter: Repeated characters"
-  },
-  "@messageFilter_repeatedCharactersSubtitle": {
-    "description": "Message filter: Messages like \"aaaaaaaa\" or \"!!!!!!!!\""
-  },
-  "@messageFilter_learning": {
-    "description": "Message filter: Learn from Spam taps"
-  },
-  "@messageFilter_learningSubtitle": {
-    "description": "Message filter: {spam} spam and {notSpam} not-spam examples",
-    "placeholders": {
-      "spam": {
-        "type": "int"
-      },
-      "notSpam": {
-        "type": "int"
-      }
-    }
-  },
-  "@messageFilter_resetLearning": {
-    "description": "Message filter: Reset learning"
-  },
-  "@messageFilter_resetLearningConfirm": {
-    "description": "Message filter: Forget everything learned from your Spam and Not spam taps? Your rules are kept."
-  },
-  "@messageFilter_filteredMessages": {
-    "description": "Message filter: Filtered messages ({count})",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@messageFilter_filteredMessagesEmpty": {
-    "description": "Message filter: Nothing has been filtered."
-  },
-  "@messageFilter_ghostSingle": {
-    "description": "Message filter: Hidden message · Tap to view"
-  },
-  "@messageFilter_ghostMany": {
-    "description": "Message filter: {count, plural, one{{count} hidden message · Tap to view} other{{count} hidden messages · Tap to view}}",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@messageFilter_ghostSingleExpanded": {
-    "description": "Header above one revealed filtered message; tapping it hides the message again"
-  },
-  "@messageFilter_ghostManyExpanded": {
-    "description": "Header above a revealed run of filtered messages; tapping it hides them again",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "@messageFilter_reasonTextRule": {
-    "description": "Message filter: Filtered: matches \"{pattern}\"",
-    "placeholders": {
-      "pattern": {
-        "type": "String"
-      }
-    }
-  },
-  "@messageFilter_reasonSenderRule": {
-    "description": "Message filter: Filtered: sender \"{pattern}\"",
-    "placeholders": {
-      "pattern": {
-        "type": "String"
-      }
-    }
-  },
-  "@messageFilter_reasonRepeatedCharacters": {
-    "description": "Message filter: Filtered: repeated characters"
-  },
-  "@messageFilter_reasonDuplicate": {
-    "description": "Message filter: Filtered: repeated message"
-  },
-  "@messageFilter_reasonCrossSenderDuplicate": {
-    "description": "Message filter: Filtered: same message from several senders"
-  },
-  "@messageFilter_reasonLearned": {
-    "description": "Message filter: Filtered: looks like messages you marked as spam"
-  },
-  "@messageFilter_reasonManual": {
-    "description": "Message filter: Filtered: you marked this as spam"
-  },
-  "@messageFilter_notSpam": {
-    "description": "Message filter: Not spam"
-  },
-  "@messageFilter_hideAgain": {
-    "description": "Message filter: Hide"
-  },
-  "@messageFilter_markSpam": {
-    "description": "Message filter: Mark as spam"
-  },
-  "@messageFilter_markedSpam": {
-    "description": "Message filter: Marked as spam"
-  },
-  "@messageFilter_markedNotSpam": {
-    "description": "Message filter: Marked as not spam"
-  },
-  "@messageFilter_filterSender": {
-    "description": "Message filter: Filter this sender"
-  },
-  "@messageFilter_filterSenderConfirm": {
-    "description": "Message filter: Hide all messages from \"{name}\"?",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "@messageFilter_filterLikeThis": {
-    "description": "Message filter: Filter messages like this…"
-  },
-  "@messageFilter_channelToggle": {
-    "description": "Message filter: Filter messages in this channel"
-  },
-  "@messageFilter_ghostIconTooltip": {
-    "description": "Message filter: Hidden by your message filter"
-  },
+  "repeater_startOta": "Запустити OTA",
+  "repeater_startOtaConfirm": "Це переведе репітер у режим OTA. Продовжити?",
+  "repeater_startOtaSubtitle": "Це переведе репітер у режим OTA",
+  "deviceInfo_lastConnectedAgo": "Востаннє підключено {time}",
+  "deviceInfo_lastConnectedJustNow": "Востаннє підключено щойно",
+  "deviceInfo_storage": "Сховище",
+  "deviceInfo_storageOf": "/ {total}КБ",
+  "deviceInfo_ofMax": "/ {max}",
+  "deviceInfo_volts": "{volts}В",
+  "deviceInfo_device": "Пристрій",
+  "deviceInfo_model": "Модель",
+  "deviceInfo_buildDate": "Дата збірки",
+  "deviceInfo_runningSince": "Працює з",
+  "deviceInfo_radioClock": "Годинник радіо",
+  "deviceInfo_clockBehind": "Відстає на {duration}",
+  "deviceInfo_clockAhead": "Поспішає на {duration}",
+  "deviceInfo_clockInSync": "Синхронізовано",
+  "deviceInfo_connection": "Підключення",
+  "deviceInfo_link": "Зв'язок",
+  "deviceInfo_connectedSince": "Підключено з",
+  "deviceInfo_lastConnected": "Востаннє підключено",
+  "deviceInfo_signal": "Сигнал",
+  "deviceInfo_dbm": "{dbm} дБм",
+  "deviceInfo_blePin": "PIN Bluetooth",
+  "deviceInfo_pinFixed": "Фіксований",
+  "deviceInfo_pinNotFixed": "Не фіксований",
+  "deviceInfo_pinNotFixedHint": "Випадковий або 123456",
+  "deviceInfo_showPin": "Показати PIN",
+  "deviceInfo_hidePin": "Приховати PIN",
+  "deviceInfo_frequency": "Частота",
+  "deviceInfo_khz": "{khz} кГц",
+  "deviceInfo_txPower": "Потужність TX",
+  "deviceInfo_hashSize": "Розмір хешу",
+  "deviceInfo_repeat": "Повтор",
+  "deviceInfo_on": "Увімк.",
+  "deviceInfo_off": "Вимк.",
+  "deviceInfo_airtimeDescription": "Загалом від запуску радіо",
+  "deviceInfo_transmit": "Передача",
+  "deviceInfo_receive": "Прийом",
+  "deviceInfo_telemetryDescription": "З вашого радіо, оновлюється під час відкриття або оновлення сторінки",
+  "deviceInfo_asText": "Як текст",
+  "deviceInfo_viewAsText": "Як текст",
+  "deviceInfo_copied": "Дані пристрою скопійовано",
+  "deviceInfo_durationDays": "{days}дн {hours}год",
+  "deviceInfo_durationHours": "{hours}год {minutes}хв",
+  "deviceInfo_durationMinutes": "{minutes}хв {seconds}с",
+  "deviceInfo_durationSeconds": "{seconds}с",
+  "deviceInfo_dayTime": "{day}, {time}",
+  "deviceInfo_valueWithDetail": "{value} ({detail})",
+  "deviceInfo_app": "Застосунок",
+  "shareContact_title": "Поділитись контактом",
+  "shareContact_scanHint": "Відскануйте, щоб додати цей контакт",
+  "shareContact_copyKey": "Копіювати ключ",
+  "shareContact_shareFailed": "Не вдалося поділитись контактом",
+  "shareContact_info": "Щоб спілкуватися з кимось напряму, ви обоє маєте бути в контактах одне одного.",
+  "deviceInfo_signalUpdated": "Оновлюється кожні 10с",
+  "deviceInfo_forSeconds": "{seconds} с",
+  "deviceInfo_forMinutes": "{minutes} хв",
+  "deviceInfo_forHours": "{hours, plural, one{{hours} година} few{{hours} години} many{{hours} годин} other{{hours} години}}",
+  "deviceInfo_forDays": "{days, plural, one{{days} день} few{{days} дні} many{{days} днів} other{{days} дня}} {hours, plural, one{{hours} година} few{{hours} години} many{{hours} годин} other{{hours} години}}",
+  "deviceInfo_saved": "Дані пристрою збережено",
+  "deviceInfo_reportGenerated": "Створено",
+  "deviceInfo_protocolVersion": "Версія протоколу",
+  "deviceInfo_customVars": "Власні змінні",
+  "deviceInfo_maxTxPower": "Макс. потужність TX",
+  "deviceInfo_noiseFloor": "Рівень шуму",
+  "deviceInfo_lastRssi": "Останній RSSI",
+  "deviceInfo_lastSnr": "Останній SNR",
+  "deviceInfo_db": "{db} дБ",
+  "deviceInfo_privacy": "Приватність",
+  "deviceInfo_reportPinNotFixed": "Не фіксований (випадковий чи типовий)",
+  "deviceInfo_locationSet": "Задана",
+  "deviceInfo_locationNotSet": "Не задана",
+  "deviceInfo_forDaysOnly": "{days, plural, one{{days} день} few{{days} дні} many{{days} днів} other{{days} дня}}",
+  "chat_joinHashtagTitle": "Приєднатися до #{tag}?",
+  "chat_joinHashtagPublicBody": "Буде додано публічний хештег-канал. Приєднатися може будь-хто.",
+  "chat_joinHashtagCommunityBody": "Буде додано хештег-канал спільноти {community}. Приєднатися можуть лише її учасники.",
+  "chat_joinHashtagAction": "Приєднатися",
+  "chat_joinHashtagFailed": "Не вдалося приєднатися до #{tag}",
+  "mention_suggestions": "Пропозиції згадок",
+  "mention_recent": "Нещодавні",
+  "repeater_deviceInfoSubtitle": "Прошивка та інформація про оператора",
+  "repeaterInfo_operatorInfo": "Про оператора",
+  "repeaterInfo_firmwareCopied": "Версію прошивки скопійовано",
+  "repeaterInfo_operatorInfoCopied": "Дані оператора скопійовано",
+  "repeaterInfo_ownerInfoFailed": "Немає відповіді від репітера",
+  "repeaterInfo_needsFirmware": "Прошивка цього репітера не повідомляє версію та інформацію про оператора. Потрібна v1.12 або новіша.",
+  "repeaterInfo_adminDetails": "Для адміністратора",
+  "repeaterInfo_adminDetailsDescription": "Запитуються лише після торкання",
+  "repeaterInfo_tapToLoad": "Торкніться, щоб завантажити",
+  "repeaterInfo_lastReset": "Останній перезапуск",
+  "repeaterInfo_shutdownReason": "Вимкнення: {reason}",
+  "repeaterInfo_notOnFirmware": "Немає в цій прошивці",
+  "repeaterInfo_notOnBoard": "Недоступно на цій платі",
+  "repeaterInfo_power": "Живлення",
+  "repeaterInfo_powerUsb": "USB: {state}",
+  "repeaterInfo_powerSolar": "Сонячна: {state}",
+  "repeaterInfo_powerExternal": "Зовнішнє: {state}",
+  "repeaterInfo_powerCharger": "Заряджання: {state}",
+  "repeaterInfo_noReply": "{item}: немає відповіді",
+  "common_yes": "Так",
+  "common_no": "Ні",
+  "repeaterInfo_operatorInfoNotSet": "Не задана",
+  "bookmarks_removeConfirmTitle": "Видалити закладку",
+  "bookmarks_removeConfirmMessage": "Видалити це повідомлення із закладок?",
+  "bookmarks_removeSelectedConfirmTitle": "Видалити закладки",
+  "bookmarks_removeSelectedConfirmMessage": "Видалити із закладок повідомлення: {count}?",
+  "chat_resendSelectedTitle": "Надіслати знову?",
+  "chat_resendSelectedConfirm": "{count, plural, one{Повторно надіслати {count} вибране вихідне повідомлення цьому контакту?} few{Повторно надіслати {count} вибрані вихідні повідомлення цьому контакту?} many{Повторно надіслати {count} вибраних вихідних повідомлень цьому контакту?} other{Повторно надіслати {count} вибраного вихідного повідомлення цьому контакту?}}",
+  "neighbors_tabList": "Список",
+  "neighbors_tabMap": "Карта",
+  "neighbors_discoverTooltip": "Надіслати запит на виявлення",
+  "neighbors_discoverySent": "Запит на виявлення надіслано репітеру.",
+  "neighbors_discoveryFailed": "Помилка виявлення: {error}",
+  "neighbors_eraseTooltip": "Стерти всіх сусідів",
+  "neighbors_eraseConfirm": "Усіх сусідів буде видалено з репітера. Вони з'являться знову, коли буде почуто їхні оголошення.",
+  "neighbors_erased": "Усіх сусідів стерто.",
+  "neighbors_eraseFailed": "Не вдалося стерти сусідів: {error}",
+  "neighbors_fetchedOfTotal": "Отримано {fetched} із {total}",
+  "neighbors_retryRemaining": "Повторити для решти",
+  "neighbors_mapNoNeighborLocations": "Жоден сусід не має геопозиції для показу на карті.",
+  "neighbors_mapHiddenWithoutLocation": "Приховано сусідів без геопозиції: {count}.",
+  "channelPath_loadingOnlineMap": "Завантаження розташування репітерів з онлайн-карти...",
+  "neighbors_durationDays": "{days}д {hours}г",
+  "messageUrlImageLoadFailed": "Не вдалося завантажити зображення",
+  "repeater_accessRegionsTitle": "Доступ і регіони",
+  "repeater_aclAdd": "Додати компаньйона",
+  "repeater_aclAddAction": "Додати компаньйона",
+  "repeater_aclEmpty": "У ACL немає компаньйонів",
+  "repeater_aclInvalidPubkey": "Введіть публічний ключ повністю (64 hex-символи)",
+  "repeater_aclLoadFailed": "Не вдалося завантажити ACL: {error}",
+  "repeater_aclLoadHint": "Натисніть «Оновити», щоб завантажити ACL із репітера",
+  "repeater_aclManualAdd": "Додати",
+  "repeater_aclManualEntry": "Публічний ключ",
+  "repeater_aclManualEntryHelper": "Повний публічний ключ у hex (64 символи)",
+  "repeater_aclNoCompanionsFound": "Компаньйонів не знайдено",
+  "repeater_aclRefresh": "Оновити ACL",
+  "repeater_aclRemoveAction": "Прибрати {name}",
+  "repeater_aclRemoveConfirmMessage": "Прибрати {name} з ACL?",
+  "repeater_aclRemoveConfirmTitle": "Прибрати з ACL",
+  "repeater_aclRemoveTooltip": "Прибрати з ACL",
+  "repeater_aclRole": "Роль",
+  "repeater_aclRoleAdmin": "Адміністратор",
+  "repeater_aclRoleGuest": "Гість",
+  "repeater_aclRoleReadOnly": "Лише читання",
+  "repeater_aclRoleReadWrite": "Читання й запис",
+  "repeater_aclScreenTitle": "Список контролю доступу",
+  "repeater_aclSearch": "Пошук компаньйонів",
+  "repeater_aclTileSubtitle": "Компаньйони, яким дозволено вхід на цей репітер",
+  "repeater_aclTitle": "Контроль доступу",
+  "repeater_aclUnknownNode": "Невідомий вузол",
+  "repeater_cliCommandCopied": "Команду скопійовано",
+  "repeater_cliResendCommand": "Повторити команду",
+  "repeater_regionsAdd": "Додати регіон",
+  "repeater_regionsAddAction": "Додати регіон",
+  "repeater_regionsDefault": "Типовий регіон",
+  "repeater_regionsDefaultHelper": "Область для власного трафіку репітера",
+  "repeater_regionsDefaultNone": "Немає",
+  "repeater_regionsEmpty": "Регіони не задано",
+  "repeater_regionsFloodAllowed": "Flood дозволено",
+  "repeater_regionsFloodAllowTooltip": "Дозволити Flood",
+  "repeater_regionsFloodDenied": "Flood заборонено",
+  "repeater_regionsFloodDenyTooltip": "Заборонити Flood",
+  "repeater_regionsHome": "Домашній регіон",
+  "repeater_regionsHomeHelper": "Місце цього репітера в дереві регіонів",
+  "repeater_regionsLoadFailed": "Не вдалося завантажити регіони: {error}",
+  "repeater_regionsLoadHint": "Натисніть «Оновити», щоб завантажити регіони з репітера",
+  "repeater_regionsRefresh": "Оновити регіони",
+  "repeater_regionsRemoveAction": "Прибрати {name}",
+  "repeater_regionsRemoveConfirmMessage": "Прибрати {name} з репітера?",
+  "repeater_regionsRemoveConfirmTitle": "Прибрати регіон",
+  "repeater_regionsRemoveTooltip": "Прибрати регіон",
+  "repeater_regionsScreenTitle": "Регіони репітера",
+  "repeater_regionsTileSubtitle": "Flood-регіони та домашній регіон цього репітера",
+  "repeater_regionsTitle": "Регіони",
+  "repeater_regionsWildcard": "Без регіону (*)",
+  "mcoimg_drawAction": "Намалювати зображення (MCOimg)",
+  "mcoimg_received": "Отримано зображення",
+  "mcoimg_startTitle": "Надіслати малюнок",
+  "mcoimg_drawNew": "Намалювати новий MCOimg",
+  "mcoimg_drawShapes": "Малювати фігурами й текстом",
+  "mcoimg_importPicture": "Імпортувати картинку",
+  "mcoimg_couldNotReadImage": "Не вдалося прочитати це зображення",
+  "mcoimg_versionSizeChoice": "{version} ({bytes} Б)",
+  "mcoimg_importTitle": "Імпорт зображення",
+  "mcoimg_size": "Розмір",
+  "mcoimg_palette": "Палітра",
+  "mcoimg_paletteMonochrome": "Монохромна",
+  "mcoimg_paletteMaster": "Master {colors}",
+  "mcoimg_dither": "Дизеринг",
+  "mcoimg_dimensions": "{width} × {height}",
+  "mcoimg_usingProfileToFit": "Щоб вміститися в один пакет: {profile}, {width} × {height}",
+  "mcoimg_useInEditor": "Відкрити в редакторі",
+  "mcoimg_transportChannelData": "Дані каналу",
+  "mcoimg_transportChannelText": "Текст каналу",
+  "mcoimg_transportDirectMessage": "Особисте повідомлення",
+  "mcoimg_sendTitle": "Надіслати MCOimg",
+  "mcoimg_formatLabel": "MCOimg {version}",
+  "mcoimg_bytesUsed": "{bytes} / {budget} байтів",
+  "mcoimg_airtime": "Час в ефірі",
+  "mcoimg_airtimeUnknown": "невідомо",
+  "mcoimg_conversionWarning": "Це кодування перетворює малюнок: кольори або можливість редагування можуть змінитися.",
+  "mcoimg_doesNotFit": "Не вміщується",
+  "mcoimg_saveAsPng": "Зберегти як PNG",
+  "mcoimg_copyPayload": "Копіювати дані",
+  "mcoimg_payloadCopied": "Дані зображення скопійовано",
+  "mcoimg_unsupportedFormat": "Непідтримуваний формат зображення",
+  "mcoimg_decodeFailed": "Не вдалося показати це зображення",
+  "mcoimg_editorTitle": "Малювання MCOimg",
+  "mcoimg_textTitle": "Текст",
+  "mcoimg_textHint": "Текст для малюнка",
+  "mcoimg_canvasSize": "Розмір полотна",
+  "mcoimg_previewAndSend": "Перегляд і надсилання",
+  "mcoimg_toolPencil": "Олівець",
+  "mcoimg_toolEraser": "Гумка",
+  "mcoimg_toolFill": "Заливка",
+  "mcoimg_toolPickColor": "Піпетка",
+  "mcoimg_toolDot": "Точка",
+  "mcoimg_toolLine": "Лінія",
+  "mcoimg_toolRectangle": "Прямокутник",
+  "mcoimg_toolEllipse": "Еліпс",
+  "mcoimg_redo": "Повторити",
+  "mcoimg_bytesOver": "Перевищення: {bytes} Б",
+  "mcoimg_airtimeOnePacket": "Орієнтовний час в ефірі (1 пакет, це радіо)",
+  "mcoimg_encoding": "Кодування…",
+  "mcoimg_compressingFurther": "Шукаємо компактніше кодування. Надіслати можна вже зараз.",
+  "mcoimg_senderNameUnknown": "Надсилання стане доступним, коли буде відоме ім'я радіо.",
+  "mcoimg_radioDisconnected": "Підключіть радіо, щоб надіслати це зображення.",
+  "mcoimg_previewFailed": "Це кодування не декодується назад правильно, тому його не можна надіслати.",
+  "mcoimg_encodeFailed": "Цей малюнок не можна закодувати. Спробуйте менше кольорів або менше тексту.",
+  "mcoimg_flattenToV3": "Звести до v3 (без редагування, текст стане пікселями)",
+  "mcoimg_flattenWarning": "Лінії, фігури й текст стануть пікселями. Одержувачі не зможуть їх редагувати.",
+  "mcoimg_keepEditing": "Продовжити редагування",
+  "mcoimg_sendFailed": "Зображення не надіслано. Ваш малюнок збережено.",
+  "mcoimg_sendUnconfirmed": "Радіо не підтвердило надсилання зображення, можливо, його не було надіслано. Ваш малюнок збережено.",
+  "mcoimg_sendNoLongerFits": "Зображення більше не вміщується в один пакет. Ваш малюнок збережено.",
+  "mcoimg_sendConnectionChanged": "З'єднання змінилося. Перевірте перегляд і надішліть знову.",
+  "mcoimg_imagePreview": "Зображення",
+  "mcoimg_snr": "SNR {snr} дБ",
+  "mcoimg_unsupportedTokenText": "Початковий текст",
+  "mcoimg_sendFailedRow": "Не надіслано",
+  "mcoimg_sendUnconfirmedRow": "Не підтверджено",
+  "mcoimg_toolSelect": "Вибрати й перемістити",
+  "mcoimg_toolPan": "Зсунути вигляд",
+  "mcoimg_toolPath": "Ламана",
+  "mcoimg_toolWave": "Крива",
+  "mcoimg_strokeColor": "Колір лінії",
+  "mcoimg_fillColor": "Колір заливки",
+  "mcoimg_noFill": "Без заливки",
+  "mcoimg_strokeWidthValue": "Товщина лінії {width}",
+  "mcoimg_thinner": "Тонша лінія",
+  "mcoimg_thicker": "Товща лінія",
+  "mcoimg_closedShape": "Замкнена фігура",
+  "mcoimg_finishPath": "Завершити лінію",
+  "mcoimg_layers": "Шари",
+  "mcoimg_pixelLayer": "Піксельний шар",
+  "mcoimg_layerText": "Текст: {text}",
+  "mcoimg_layerGroup": "Група",
+  "mcoimg_bringForward": "Перемістити вище",
+  "mcoimg_sendBackward": "Перемістити нижче",
+  "mcoimg_showLayer": "Показати шар",
+  "mcoimg_hideLayer": "Приховати шар",
+  "mcoimg_hiddenNotSent": "Приховані шари залишаються тут, але не надсилаються.",
+  "mcoimg_editText": "Редагувати текст",
+  "mcoimg_deeperCurve": "Більший вигин",
+  "mcoimg_shallowerCurve": "Менший вигин",
+  "mcoimg_flipCurve": "Перевернути вигин",
+  "mcoimg_zoomIn": "Збільшити",
+  "mcoimg_zoomOut": "Зменшити",
+  "mcoimg_fitToView": "Показати повністю",
+  "mcoimg_pixelGrid": "Піксельна сітка",
+  "mcoimg_customSize": "Власний розмір",
+  "mcoimg_width": "Ширина",
+  "mcoimg_height": "Висота",
+  "mcoimg_sizeRange": "від 1 до 256",
+  "mcoimg_apply": "Застосувати",
+  "mcoimg_pixelPresets": "Малюнок за пікселями",
+  "mcoimg_vectorPresets": "Фігури й текст",
+  "mcoimg_paletteGrayscale": "Відтінки сірого, {colors}",
+  "mcoimg_paletteDynamic": "Широкий вибір, {colors}",
+  "mcoimg_paletteCurrent": "Поточна палітра",
+  "mcoimg_paletteRemapNote": "Уже намальовані кольори заміняться найближчими кольорами нової палітри.",
+  "mcoimg_customColor": "Власний колір",
+  "mcoimg_customColorRequested": "Вибраний",
+  "mcoimg_customColorNearest": "Найближчий у палітрі",
+  "mcoimg_red": "Червоний",
+  "mcoimg_green": "Зелений",
+  "mcoimg_blue": "Синій",
+  "mcoimg_useColor": "Використати колір",
+  "mcoimg_colorSwatch": "Колір {hex}",
+  "mcoimg_clearTitle": "Очистити полотно?",
+  "mcoimg_clearMessage": "Усе намальоване буде видалено.",
+  "mcoimg_discardTitle": "Відхилити цей малюнок?",
+  "mcoimg_discardMessage": "Зміни в цьому малюнку буде втрачено.",
+  "mcoimg_discard": "Відхилити",
+  "mcoimg_tooManyColors": "У цьому малюнку вже 64 кольори. Виберіть колір, який у ньому вже є.",
+  "mcoimg_noTransparentColor": "Усі кольори цієї палітри є в картинці, тому не лишилося кольору для позначення прозорості.",
+  "mcoimg_transparencyDropped": "У цій палітрі немає вільного кольору для прозорості, тому прозорі місця стали білими.",
+  "mcoimg_textUnsupported": "У цьому тексті є символи, які не можна надіслати.",
+  "mcoimg_fontSize": "Розмір тексту {size}",
+  "mcoimg_textBoxFullWidth": "Рамка до правого краю",
+  "mcoimg_textBoxWidth": "Ширина рамки {width}",
+  "mcoimg_alignLeft": "Ліворуч",
+  "mcoimg_alignCenter": "По центру",
+  "mcoimg_alignRight": "Праворуч",
+  "mcoimg_sizePending": "Вимірювання розміру…",
+  "mcoimg_sizeFits": "MCOimg {version} · {bytes} / {budget} байтів · вміщується",
+  "mcoimg_sizeOver": "MCOimg {version} · {bytes} / {budget} байтів · перевищення на {over}",
+  "mcoimg_canvasLabel": "Полотно для малювання, {width} × {height}",
+  "mcoimg_moreOptions": "Ще",
+  "mcoimg_textSheetTitle": "Текст",
+  "mcoimg_importTooLarge": "Ця картинка завелика для імпорту",
+  "mcoimg_importCrop": "Обрізання",
+  "mcoimg_cropAspectOriginal": "Оригінал",
+  "mcoimg_cropAspectSquare": "Квадрат",
+  "mcoimg_cropAspectFree": "Довільно",
+  "mcoimg_cropReset": "Скинути обрізання",
+  "mcoimg_cropAreaLabel": "Область обрізання. Перетягніть її, щоб перемістити, або потягніть за кут, щоб змінити розмір.",
+  "mcoimg_importPreview": "Перегляд",
+  "mcoimg_importOriginal": "Оригінал",
+  "mcoimg_importResult": "Як буде надіслано",
+  "mcoimg_importQuality": "Розмір і кольори",
+  "mcoimg_scaling": "Масштабування",
+  "mcoimg_scalingPixelArt": "Піксель-арт",
+  "mcoimg_scalingPhoto": "Фото",
+  "mcoimg_scalingHelp": "Піксель-арт зберігає чіткі краї та точні кольори. Фото змішує сусідні пікселі для плавніших переходів.",
+  "mcoimg_paletteColors": "Кольорів: {count}",
+  "mcoimg_paletteGrays": "Відтінків сірого: {count}",
+  "mcoimg_paletteExtended": "Кольорів: {count}, розширений набір",
+  "mcoimg_paletteExact": "У цій палітрі є всі кольори картинки.",
+  "mcoimg_transparency": "Прозорість",
+  "mcoimg_transparencyHelp": "Пікселі MCOimg або повністю прозорі, або суцільні. Частково прозорі пікселі стають прозорими або змішуються з кольором тла.",
+  "mcoimg_transparencyKeep": "Залишити прозорість",
+  "mcoimg_transparencyFill": "Залити тло",
+  "mcoimg_transparencyThreshold": "Прозоро при непрозорості нижче {percent}%",
+  "mcoimg_backgroundColor": "Колір тла",
+  "mcoimg_colorWhite": "Білий",
+  "mcoimg_colorLightGray": "Світло-сірий",
+  "mcoimg_colorDarkGray": "Темно-сірий",
+  "mcoimg_colorBlack": "Чорний",
+  "mcoimg_colorRed": "Червоний",
+  "mcoimg_colorGreen": "Зелений",
+  "mcoimg_colorBlue": "Синій",
+  "mcoimg_colorYellow": "Жовтий",
+  "mcoimg_bytesLabel": "Байти",
+  "mcoimg_format": "Формат",
+  "mcoimg_formatValue": "MCOimg {version} · {transport}",
+  "mcoimg_updatingPreview": "Оновлення перегляду…",
+  "mcoimg_tryHarder": "Стиснути сильніше",
+  "mcoimg_tryHarderHelp": "Довше шукає компактніше кодування. Це може тривати певний час.",
+  "mcoimg_tryingHarder": "Стараємося дужче…",
+  "mcoimg_tooBigTitle": "Завелике для надсилання",
+  "mcoimg_tooBigBody": "Перевищення ліміту одного пакета на {over} байтів. Ви можете відкрити його в редакторі й спростити або вибрати менший розмір чи палітру.",
+  "mcoimg_sendAsPhoto": "Надіслати як фото",
+  "mcoimg_optimizeToFit": "Вмістити в розмір",
+  "mcoimg_optimizeToFitHelp": "Малюнок не вміщується в один пакет. Виберіть версію, яка вміститься. Доки ви не виберете, нічого не зміниться.",
+  "mcoimg_optimizeToFitCurrent": "Зараз",
+  "mcoimg_fitExactPalette": "Ті самі кольори, менша палітра",
+  "mcoimg_fitPalette": "Менше кольорів: {palette}",
+  "mcoimg_fitSize": "Менше: {width} × {height}",
+  "mcoimg_fitSizeAndPalette": "{width} × {height}, {palette}",
+  "mcoimg_fitNone": "Меншої версії, що вміститься, немає. Спростіть малюнок або використайте менше кольорів.",
+  "mcoimg_fitSearching": "Пошук відповідних версій…",
+  "mcoimg_useThisVersion": "Використати цю версію",
+  "mcoimg_sizeBody": "MCOimg {version} · {bytes} байтів",
+  "chess_noticeStarted": "{name} почав партію в шахи з {opponent}",
+  "chess_noticePlayed": "{name} зіграв {move}",
+  "chess_noticeResigned": "{name} здався",
+  "chess_noticeWatch": "Дивитися",
+  "appSettings_gameNotices": "Сповіщення про ігри в каналах",
+  "appSettings_gameNoticesSubtitle": "Показує шахові партії в чаті каналу. Для одного каналу їх можна сховати в його меню. Приховування не зупиняє гру.",
+  "channels_gameNotices": "Ігрові сповіщення",
+  "channels_gameNoticesShown": "Показані в цьому каналі",
+  "channels_gameNoticesHidden": "Сховані в цьому каналі",
+  "channels_gameNoticesDefault": "Як у налаштуваннях застосунку",
+  "chess_moveConfirmTitle": "Зіграти цей хід?",
+  "chess_moveConfirmBody": "Ви впевнені, що хочете зіграти {move}?",
+  "chess_moveConfirmPlay": "Зіграти хід",
+  "messageFilter_repeatSends": "Яка відправка вважається повтором",
   "fileTransfer_action": "Надіслати файл по радіо",
   "fileTransfer_openList": "Передачі файлів",
   "fileTransfer_title": "Передачі файлів",

@@ -475,9 +475,9 @@ class _MapCacheScreenState extends State<MapCacheScreen> {
                     maxZoom: _mapMaxZoom,
                     interactionOptions: InteractionOptions(
                       flags: ~InteractiveFlag.rotate,
-                      scrollZoomOptions: isDesktop
-                          ? const ScrollZoomOptions.snap(zoomRate: 0.012)
-                          : const ScrollZoomOptions.smooth(),
+                      scrollZoomOptions: ScrollZoomOptions.snap(
+                        zoomRate: isDesktop ? 0.012 : 0.005,
+                      ),
                       cursorKeyboardRotationOptions:
                           CursorKeyboardRotationOptions.disabled(),
                       keyboardOptions: isDesktop
@@ -616,6 +616,7 @@ class _MapCacheScreenState extends State<MapCacheScreen> {
                         max: 18,
                         divisions: 15,
                         labels: RangeLabels('$_minZoom', '$_maxZoom'),
+                        semanticFormatterCallback: (zoom) => '${zoom.round()}',
                         onChanged: _isDownloading
                             ? null
                             : (values) {

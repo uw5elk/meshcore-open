@@ -207,6 +207,11 @@ class NetworkMapApiClient {
 
   static const Duration _timeout = Duration(seconds: 20);
 
+  /// False in builds without internet features (set in main): every fetch
+  /// fails without a request, so online links, online path hops and the
+  /// online layer stay empty even when a restored backup turns them on.
+  static bool fetchesAllowed = true;
+
   Future<List<NetworkMapRepeater>> fetchRepeaters(NetworkMapBbox bbox) async {
     final json = await _get('/v1/repeaters', {
       'bbox': bbox.query,
@@ -248,6 +253,7 @@ class NetworkMapApiClient {
     String path,
     Map<String, String> query,
   ) async {
+    if (!fetchesAllowed) throw const NetworkMapApiException(0);
     final uri = Uri.parse(
       '$baseUrl$path',
     ).replace(queryParameters: query.isEmpty ? null : query);
