@@ -85,6 +85,12 @@ jobs:
       - name: Build APK (retry)
         run: |
           for i in 1 2 3 4; do
+            # Недокачаний NDK (битий zip на runner-і) лишає теку без
+            # source.properties, і всі наступні спроби падають на ній же.
+            # Видаляємо такі теки, щоб Gradle завантажив NDK заново.
+            for d in "$ANDROID_HOME"/ndk/*/; do
+              [ -d "$d" ] && [ ! -f "$d/source.properties" ] && { echo "Removing broken NDK $d"; rm -rf "$d"; }
+            done
             flutter build apk --release --no-pub --target-platform android-arm64 && exit 0
             echo "Build failed, retry $i"
             sleep 60
