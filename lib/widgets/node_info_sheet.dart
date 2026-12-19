@@ -229,7 +229,7 @@ void showNodeInfoSheet(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               BottomSheetHeader(
-                title: contact.name,
+                title: contact.displayName,
                 subtitle: contact.typeLabel(l10n),
                 trailing: mapMarkerSlotForNodeType(contact.type) == null
                     ? Icon(

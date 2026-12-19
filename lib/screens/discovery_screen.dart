@@ -188,7 +188,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         child: Row(
           children: [
             AvatarCircle(
-              name: contact.name,
+              name: contact.displayName,
               size: 42,
               color: isChat ? null : contactTypeColor(contact.type),
               iconSlot: contactTypeIconSlot(contact.type),
@@ -205,8 +205,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                   Text(
                     // Nodes can advertise without a name; show the key
                     // prefix rather than a blank title.
-                    contact.name.isNotEmpty
-                        ? contact.name
+                    contact.displayName.isNotEmpty
+                        ? contact.displayName
                         : contact.publicKeyHex.substring(0, 8),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -344,7 +344,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 BottomSheetHeader(
-                  title: contact.name,
+                  title: contact.displayName,
                   subtitle: contact.typeLabel(l10n),
                 ),
                 ListTile(
@@ -634,9 +634,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         case ContactSortOption.lastSeen:
           return b.lastSeen.compareTo(a.lastSeen);
         case ContactSortOption.name:
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
         default:
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
       }
     }
 
@@ -646,7 +650,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           filtered.sort((a, b) => b.lastSeen.compareTo(a.lastSeen));
         case ContactSortOption.name:
           filtered.sort(
-            (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+            (a, b) => a.displayName.toLowerCase().compareTo(
+              b.displayName.toLowerCase(),
+            ),
           );
         default:
           break;

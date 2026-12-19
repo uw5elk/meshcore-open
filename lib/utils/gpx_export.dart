@@ -68,7 +68,7 @@ class GpxExport {
           ? "meshcore://${pubKeyToHex(contact.rawPacket!)}"
           : "";
       _addContact(
-        contact.name,
+        contact.displayName,
         contact.latitude!,
         contact.longitude!,
         url,
@@ -87,7 +87,7 @@ class GpxExport {
           ? "meshcore://${pubKeyToHex(contact.rawPacket!)}"
           : "";
       _addContact(
-        contact.name,
+        contact.displayName,
         contact.latitude!,
         contact.longitude!,
         url,
@@ -106,7 +106,7 @@ class GpxExport {
           ? "meshcore://${pubKeyToHex(contact.rawPacket!)}"
           : "";
       _addContact(
-        contact.name,
+        contact.displayName,
         contact.latitude ?? 0.0,
         contact.longitude ?? 0.0,
         url,

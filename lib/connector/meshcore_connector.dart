@@ -76,6 +76,7 @@ import '../storage/channel_region_store.dart';
 import '../storage/channel_storage_migration.dart';
 import '../storage/channel_store.dart';
 import '../storage/contact_added_at_store.dart';
+import '../storage/contact_alias_store.dart';
 import '../storage/contact_discovery_store.dart';
 import '../storage/contact_settings_store.dart';
 import '../storage/contact_store.dart';
@@ -2313,6 +2314,13 @@ class MeshCoreConnector extends ChangeNotifier {
     if (channelId != null) {
       await _channelSettingsStore.saveUrlImagesEnabled(channelId, enabled);
     }
+    notifyListeners();
+  }
+
+  /// Sets or, for a null or blank [alias], clears a contact's local custom
+  /// name. Only the phone keeps it; the radio and the air never see it.
+  Future<void> setContactAlias(String contactKeyHex, String? alias) async {
+    await ContactAliasStore.setAlias(contactKeyHex, alias);
     notifyListeners();
   }
 
@@ -8435,7 +8443,7 @@ class MeshCoreConnector extends ChangeNotifier {
         final settings = _appSettingsService!.settings;
         if (settings.notificationsEnabled && settings.notifyOnNewAdvert) {
           _notificationService.showAdvertNotification(
-            contactName: contact.name,
+            contactName: contact.displayName,
             contactType: contact.typeLabelRaw,
             contactId: contact.publicKeyHex,
           );
@@ -8508,7 +8516,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final settings = _appSettingsService!.settings;
       if (settings.notificationsEnabled && settings.notifyOnNewAdvert) {
         _notificationService.showAdvertNotification(
-          contactName: contact.name,
+          contactName: contact.displayName,
           contactType: contact.typeLabelRaw,
           contactId: contact.publicKeyHex,
         );
@@ -8744,7 +8752,7 @@ class MeshCoreConnector extends ChangeNotifier {
                   ? translationResult.translatedText.trim()
                   : msg.text.trim();
               await _notificationService.showMessageNotification(
-                contactName: c?.name ?? 'Unknown',
+                contactName: c?.displayName ?? 'Unknown',
                 message: resolvedText,
                 urlImagesEnabled:
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
@@ -8760,7 +8768,7 @@ class MeshCoreConnector extends ChangeNotifier {
                   ? translationResult.translatedText.trim()
                   : msg.text.trim();
               await _notificationService.showMessageNotification(
-                contactName: c?.name ?? 'Unknown Room',
+                contactName: c?.displayName ?? 'Unknown Room',
                 message: resolvedText,
                 urlImagesEnabled:
                     c != null && isContactUrlImagesEnabled(c.publicKeyHex),
@@ -10556,6 +10564,7 @@ class MeshCoreConnector extends ChangeNotifier {
     _channelSettingsStore.setPublicKeyHex = keyHex;
     _channelRegionStore.setPublicKeyHex = keyHex;
     _contactSettingsStore.setPublicKeyHex = keyHex;
+    ContactAliasStore.scopeKeyHex = keyHex;
     _contactStore.setPublicKeyHex = keyHex;
     _contactAddedAtStore.setPublicKeyHex = keyHex;
     _channelStore.setPublicKeyHex = keyHex;
@@ -11411,7 +11420,7 @@ class MeshCoreConnector extends ChangeNotifier {
       final settings = _appSettingsService!.settings;
       if (settings.notificationsEnabled && settings.notifyOnNewAdvert) {
         _notificationService.showAdvertNotification(
-          contactName: contact.name,
+          contactName: contact.displayName,
           contactType: contact.typeLabelRaw,
           contactId: contact.publicKeyHex,
         );

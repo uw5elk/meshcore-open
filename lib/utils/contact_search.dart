@@ -30,7 +30,16 @@ ContactQueryRank? rankNameQuery(String name, String query) {
 
 ContactQueryRank? rankContactQuery(Contact contact, String query) {
   if (query.trim().isEmpty) return ContactQueryRank.exact;
-  final byName = rankNameQuery(contact.name, query);
+  // The custom name and the advertised one both find the contact.
+  ContactQueryRank? byName = rankNameQuery(contact.displayName, query);
+  final custom = contact.customName;
+  if (custom != null) {
+    final byOriginal = rankNameQuery(contact.name, query);
+    if (byOriginal != null &&
+        (byName == null || byOriginal.index < byName.index)) {
+      byName = byOriginal;
+    }
+  }
   if (byName != null) return byName;
   if (_publicKeyPrefixMatches(contact, query.trim().toLowerCase())) {
     return ContactQueryRank.keyPrefix;
@@ -87,7 +96,7 @@ int compareContactQueryRank(
   );
   if (byRank != 0) return byRank;
   return tieBreak?.call(a, b) ??
-      a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      a.displayName.toLowerCase().compareTo(b.displayName.toLowerCase());
 }
 
 /// Hex queries stay literal (`0x6060` is not the name `6060`), and they skip

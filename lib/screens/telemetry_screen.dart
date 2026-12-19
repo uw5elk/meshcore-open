@@ -1,8 +1,10 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../models/path_selection.dart';
@@ -417,7 +419,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             Text(
-              widget.contact.name,
+              widget.contact.displayName,
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.normal,
@@ -918,7 +920,7 @@ class _TelemetryScreenState extends State<TelemetryScreen> {
             // Cayenne payloads from creating an invalid FlutterMap center.
             latitude: latitude!,
             longitude: longitude!,
-            label: widget.contact.name,
+            label: widget.contact.displayName,
             contactType: widget.contact.type,
             contactPublicKeyHex: widget.contact.publicKeyHex,
           ),

@@ -302,7 +302,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         });
         showDismissibleSnackBar(
           context,
-          content: Text(context.l10n.map_contactRemoved(contact.name)),
+          content: Text(context.l10n.map_contactRemoved(contact.displayName)),
         );
       },
     );
@@ -888,7 +888,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                           for (final c in contactsWithLocation) {
                             candidates.add(
                               LineOfSightEndpoint(
-                                label: c.name,
+                                label: c.displayName,
                                 point: LatLng(c.latitude!, c.longitude!),
                                 color: mapNodeTypeColor(c.type),
                                 icon: mapNodeTypeIcon(c.type),
@@ -1460,7 +1460,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         markers.add(
           _buildNodeLabelMarker(
             point: guess.position,
-            label: guess.contact.name,
+            label: guess.contact.displayName,
           ),
         );
       }
@@ -1604,8 +1604,8 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
           _buildNodeLabelMarker(
             point: LatLng(contact.latitude!, contact.longitude!),
             label: overlap
-                ? "${contact.publicKeyHex.substring(0, 2)}:${contact.name}"
-                : contact.name,
+                ? "${contact.publicKeyHex.substring(0, 2)}:${contact.displayName}"
+                : contact.displayName,
           ),
         );
       }
@@ -1650,7 +1650,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       markers.add(
         _buildNodeLabelMarker(
           point: LatLng(selectedContact.latitude!, selectedContact.longitude!),
-          label: selectedContact.name,
+          label: selectedContact.displayName,
         ),
       );
     }
@@ -1680,7 +1680,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
         button: true,
         selected: selected,
         label: context.l10n.map_nodeMarkerSemantics(
-          contact.name,
+          contact.displayName,
           contact.typeLabel(context.l10n),
           _ageLabel(age),
         ),
@@ -2339,7 +2339,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                c.name,
+                                c.displayName,
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
@@ -2561,7 +2561,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
               Row(
                 children: [
                   AvatarCircle(
-                    name: contact.name,
+                    name: contact.displayName,
                     size: 38,
                     color: color,
                     icon: mapNodeTypeIcon(contact.type),
@@ -2576,7 +2576,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                           children: [
                             Flexible(
                               child: Text(
-                                contact.name,
+                                contact.displayName,
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
@@ -2800,10 +2800,10 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     final message = switch (result) {
       TelemetryLocationResult.located => l10n.map_locationUpdated,
       TelemetryLocationResult.noLocation => l10n.map_locationNotShared(
-        contact.name,
+        contact.displayName,
       ),
       TelemetryLocationResult.failed => l10n.map_locationRequestFailed(
-        contact.name,
+        contact.displayName,
       ),
     };
     showDismissibleSnackBar(context, content: Text(message));
@@ -2927,11 +2927,12 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
       for (final message in messages) {
         final payload = parseMarkerText(message.text);
         if (payload == null) continue;
-        final fromName = message.isOutgoing ? selfName : contact.name;
+        final fromName = message.isOutgoing ? selfName : contact.displayName;
+        // Keyed by the advertised name so a rename keeps removed pins hidden.
         final key = buildSharedMarkerKey(
           sourceId: contact.publicKeyHex,
           label: payload.label,
-          fromName: fromName,
+          fromName: message.isOutgoing ? selfName : contact.name,
           flags: payload.flags,
           isChannel: false,
         );
@@ -2944,7 +2945,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                 : payload.label,
             flags: payload.flags,
             fromName: fromName,
-            sourceLabel: contact.name,
+            sourceLabel: contact.displayName,
             timestamp: message.timestamp,
             isChannel: false,
             isPublicChannel: false,
@@ -3565,7 +3566,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
                       ...people.map((contact) {
                         return ListTile(
                           leading: const Icon(Icons.person),
-                          title: Text(contact.name),
+                          title: Text(contact.displayName),
                           onTap: () {
                             Navigator.pop(sheetContext);
                             if (!_markerFits(
@@ -4130,7 +4131,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver {
     final hasHops = _pathTrace.isNotEmpty;
     final returnPath = _traceDraft.returnPath;
     const buttonSize = Size(48, 48);
-    final hopNames = _pathTraceContacts.map((c) => c.name).join(' → ');
+    final hopNames = _pathTraceContacts.map((c) => c.displayName).join(' → ');
     return Positioned(
       top: 16,
       left: 16,
@@ -4315,7 +4316,7 @@ int _bytesSignature(Iterable<int>? bytes) {
 int _mapContactSignature(Contact contact) {
   return Object.hash(
     contact.publicKeyHex,
-    contact.name,
+    contact.displayName,
     contact.type,
     contact.flags,
     contact.pathLength,
@@ -4372,7 +4373,7 @@ class _MapConnectorSnapshot {
       markerParts.add(
         Object.hash(
           contact.publicKeyHex,
-          contact.name,
+          contact.displayName,
           messages.length,
           messages.isEmpty ? null : messages.last.messageId,
         ),

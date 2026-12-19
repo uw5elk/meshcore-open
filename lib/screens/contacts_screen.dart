@@ -41,6 +41,7 @@ import '../helpers/snack_bar_builder.dart';
 import 'add_contact_screen.dart';
 import 'bookmarks_screen.dart';
 import 'channels_screen.dart';
+import '../widgets/contact_rename_dialog.dart';
 import 'chat_screen.dart';
 import 'discovery_screen.dart';
 import 'map_screen.dart';
@@ -1122,9 +1123,13 @@ class _ContactsScreenState extends State<ContactsScreen> {
         case ContactSortOption.recentMessages:
           final timeCompare = lastMessageAt![b]!.compareTo(lastMessageAt[a]!);
           if (timeCompare != 0) return timeCompare;
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
         case ContactSortOption.name:
-          return a.name.toLowerCase().compareTo(b.name.toLowerCase());
+          return a.displayName.toLowerCase().compareTo(
+            b.displayName.toLowerCase(),
+          );
       }
     }
 
@@ -1369,7 +1374,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               BottomSheetHeader(
-                title: contact.name,
+                title: contact.displayName,
                 subtitle: contact.typeLabel(context.l10n),
               ),
               if (isRepeater) ...[
@@ -1482,7 +1487,7 @@ class _ContactsScreenState extends State<ContactsScreen> {
                         MaterialPageRoute(
                           builder: (context) => PathTraceMapScreen(
                             title: context.l10n.contacts_pathTraceTo(
-                              contact.name,
+                              contact.displayName,
                             ),
                             path: contact.pathBytesForDisplay,
                             flipPathAround: true,
@@ -1511,6 +1516,15 @@ class _ContactsScreenState extends State<ContactsScreen> {
                     contact,
                     isFavorite: !isFavorite,
                   );
+                },
+              ),
+              // Local only, so allowed even when the radio is read-only.
+              ListTile(
+                leading: const Icon(Icons.edit),
+                title: Text(context.l10n.contacts_rename),
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  showContactRenameDialog(context, contact);
                 },
               ),
               ListTile(
@@ -1586,7 +1600,11 @@ void confirmRemoveContact(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(context.l10n.contacts_removeFromContactsConfirm(contact.name)),
+            Text(
+              context.l10n.contacts_removeFromContactsConfirm(
+                contact.displayName,
+              ),
+            ),
             if (connector.autoAddsContactType(contact.type)) ...[
               const SizedBox(height: 12),
               Text(
@@ -1669,7 +1687,7 @@ class _ContactTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final emoji = firstEmoji(contact.name);
+    final emoji = firstEmoji(contact.displayName);
     final isChat = contact.type == advTypeChat;
 
     final tile = GestureDetector(
@@ -1697,7 +1715,7 @@ class _ContactTile extends StatelessWidget {
               )
             else
               AvatarCircle(
-                name: contact.name,
+                name: contact.displayName,
                 size: 42,
                 color: isChat ? null : contactTypeColor(contact.type),
                 iconSlot: contactTypeIconSlot(contact.type),
@@ -1714,7 +1732,7 @@ class _ContactTile extends StatelessWidget {
                 children: [
                   Text.rich(
                     TextSpan(
-                      text: contact.name,
+                      text: contact.displayName,
                       children: [
                         if (isFavorite)
                           WidgetSpan(

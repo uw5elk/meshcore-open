@@ -892,6 +892,11 @@
     }
   },
   "contact_info": "Contact Info",
+  "contacts_rename": "Rename",
+  "contacts_renameTitle": "Rename contact",
+  "contacts_originalName": "Original name",
+  "contacts_customName": "Custom name",
+  "contacts_customNameHint": "Shown only on this phone. Leave empty to use the original name.",
   "contact_settings": "Contact Settings",
   "contact_telemetry": "Telemetry",
   "contact_lastSeen": "Last seen",

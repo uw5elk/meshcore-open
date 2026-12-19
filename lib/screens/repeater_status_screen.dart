@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+
 import '../l10n/l10n.dart';
 import '../models/contact.dart';
 import '../models/path_selection.dart';
@@ -481,7 +483,7 @@ class _RepeaterStatusScreenState extends State<RepeaterStatusScreen> {
                 onRefresh: connector.isConnected ? _loadStatus : () async {},
                 child: _isLoading && !_hasAnyStatus
                     ? const Center(child: CircularProgressIndicator())
-                    : _buildBody(l10n, repeater.name),
+                    : _buildBody(l10n, repeater.displayName),
               ),
             ),
           ],

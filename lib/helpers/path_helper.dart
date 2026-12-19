@@ -30,8 +30,8 @@ class PathHelper {
         )
         .toList();
     if (matches.isEmpty) return null;
-    if (matches.length == 1) return matches.first.name;
-    return matches.map((c) => c.name).join(' | ');
+    if (matches.length == 1) return matches.first.displayName;
+    return matches.map((c) => c.displayName).join(' | ');
   }
 
   static List<Uint8List> splitPathBytes(
@@ -79,9 +79,9 @@ class PathHelper {
       if (matches.isEmpty) {
         parts.add(hex);
       } else if (matches.length == 1) {
-        parts.add(matches.first.name);
+        parts.add(matches.first.displayName);
       } else {
-        parts.add(matches.map((c) => c.name).join(' | '));
+        parts.add(matches.map((c) => c.displayName).join(' | '));
       }
     }
 

@@ -19,6 +19,7 @@ import '../helpers/cyr2lat.dart';
 import '../helpers/message_url_image_helper.dart';
 import '../helpers/path_helper.dart';
 import '../helpers/reaction_helper.dart';
+import '../widgets/contact_rename_dialog.dart';
 import '../widgets/message_status_icon.dart';
 import '../widgets/empty_state.dart';
 import '../helpers/chat_scroll_anchor.dart';
@@ -402,7 +403,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     );
     String senderOf(Message m) {
       if (m.isOutgoing) return youLabel;
-      if (!isRoom) return contact.name;
+      if (!isRoom) return contact.displayName;
       // Room posts name their author by a 4-byte key prefix, as in the list.
       final key = m.fourByteRoomContactKey;
       final hex = key
@@ -412,7 +413,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       final author = key.isEmpty
           ? null
           : _resolveContactFrom4Bytes(connector, key);
-      return author != null ? '${author.name} [$hex]' : '[$hex]';
+      return author != null ? '${author.displayName} [$hex]' : '[$hex]';
     }
 
     return [
@@ -468,7 +469,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              contact.name,
+                              contact.displayName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -541,6 +542,8 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                   );
                                 case 'info':
                                   _showContactInfo(context);
+                                case 'rename':
+                                  showContactRenameDialog(context, contact);
                                 case 'compression':
                                   _openCompressionScreen();
                                 case 'settings':
@@ -554,7 +557,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                             BookmarkSourceType.contact,
                                         initialSourceId:
                                             widget.contact.publicKeyHex,
-                                        initialSourceName: contact.name,
+                                        initialSourceName: contact.displayName,
                                       ),
                                     ),
                                   );
@@ -600,6 +603,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                                 child: MeshMenuItemRow(
                                   icon: Icons.info_outline,
                                   label: context.l10n.contact_info,
+                                ),
+                              ),
+                              PopupMenuItem(
+                                value: 'rename',
+                                child: MeshMenuItemRow(
+                                  icon: Icons.edit,
+                                  label: context.l10n.contacts_rename,
                                 ),
                               ),
                               PopupMenuItem(
@@ -759,7 +769,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       icon: Icons.chat_bubble_outline,
       title: context.l10n.chat_noMessages,
       subtitle: context.l10n.chat_sendMessageTo(
-        _resolveContact(context.read<MeshCoreConnector>()).name,
+        _resolveContact(context.read<MeshCoreConnector>()).displayName,
       ),
     );
   }
@@ -858,6 +868,13 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                 maxSendAttempts: retryLimit,
                 senderName: isRoom
                     ? (roomAuthor != null
+                          ? "${roomAuthor.displayName} [$fourByteHex]"
+                          : "[$fourByteHex]")
+                    : contact.displayName,
+                // Shared-pin ids (and the map's removed-pin list) are keyed
+                // by the advertised name, so a rename doesn't change them.
+                markerFromName: isRoom
+                    ? (roomAuthor != null
                           ? "${roomAuthor.name} [$fourByteHex]"
                           : "[$fourByteHex]")
                     : contact.name,
@@ -949,7 +966,7 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           : null,
       onSend: () => _sendMessage(connector),
       sendTooltip: context.l10n.chat_sendMessageTo(
-        _resolveContact(connector).name,
+        _resolveContact(connector).displayName,
       ),
       mentionCandidates: () => _mentionCandidates(connector),
       actionsBuilder: () {
@@ -1211,12 +1228,26 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: SelectableText(contact.name),
+        title: Row(
+          children: [
+            Expanded(child: SelectableText(contact.displayName)),
+            IconButton(
+              tooltip: context.l10n.contacts_rename,
+              icon: const Icon(Icons.edit),
+              onPressed: () {
+                Navigator.pop(context);
+                showContactRenameDialog(this.context, contact);
+              },
+            ),
+          ],
+        ),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (contact.customName != null)
+                _buildInfoRow(context.l10n.contacts_originalName, contact.name),
               _buildInfoRow(
                 context.l10n.chat_type,
                 contact.typeLabel(context.l10n),
@@ -1406,9 +1437,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       // only the prefix rather than mislabeling the post with the room's name.
       senderName = contact.type == advTypeRoom
           ? "[$fourByteHex]"
-          : "${contact.name} [$fourByteHex]";
+          : "${contact.displayName} [$fourByteHex]";
     } else {
-      senderName = _resolveContact(connector).name;
+      senderName = _resolveContact(connector).displayName;
     }
     final pathMessage = ChannelMessage(
       senderKey: null,
@@ -1544,8 +1575,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
                   final bookmark = BookmarkedMessage.fromContact(
                     message: message,
                     contactKey: widget.contact.publicKeyHex,
-                    contactName: widget.contact.name,
-                    senderName: message.isOutgoing ? selfLabel : contact.name,
+                    contactName: widget.contact.displayName,
+                    senderName: message.isOutgoing
+                        ? selfLabel
+                        : contact.displayName,
                   );
                   await connector.setBookmarkedMessage(
                     bookmark,
@@ -1718,11 +1751,11 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
           BookmarkedMessage.fromContact(
             message: m,
             contactKey: widget.contact.publicKeyHex,
-            contactName: widget.contact.name,
+            contactName: widget.contact.displayName,
             senderName: m.isOutgoing
                 ? me
-                : (isRoom ? _roomAuthorOf(connector, m) : null)?.name ??
-                      contact.name,
+                : (isRoom ? _roomAuthorOf(connector, m) : null)?.displayName ??
+                      contact.displayName,
           ),
           isBookmarked: true,
         ),
@@ -1841,6 +1874,7 @@ class _MessageBubble extends StatelessWidget {
   final Message message;
   final int maxSendAttempts;
   final String senderName;
+  final String? markerFromName;
   final VoidCallback? onLongPress;
   final VoidCallback? onMoreOptions;
   final void Function(Message message, String emoji)? onRetryReaction;
@@ -1853,6 +1887,7 @@ class _MessageBubble extends StatelessWidget {
     required this.message,
     required this.maxSendAttempts,
     required this.senderName,
+    this.markerFromName,
     required this.sourceId,
     required this.textScale,
     required this.isBookmarked,
@@ -2229,7 +2264,9 @@ class _MessageBubble extends StatelessWidget {
             final selfName =
                 context.read<MeshCoreConnector>().selfName ??
                 context.l10n.chat_me;
-            final fromName = message.isOutgoing ? selfName : senderName;
+            final fromName = message.isOutgoing
+                ? selfName
+                : (markerFromName ?? senderName);
             final key = buildSharedMarkerKey(
               sourceId: sourceId,
               label: poi.label,

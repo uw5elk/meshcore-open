@@ -268,7 +268,7 @@ class _SNRIndicatorState extends State<SNRIndicator> {
                         preferFavorites: true,
                       );
 
-                      final name = contact?.name;
+                      final name = contact?.displayName;
                       final prefixLabel = PathHelper.formatHopHex(
                         repeater.pubkeyPrefix,
                       );

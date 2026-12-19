@@ -1,7 +1,9 @@
 import 'dart:typed_data';
+
 import 'package:meshcore_open/utils/app_logger.dart';
 
 import '../connector/meshcore_protocol.dart';
+import '../storage/contact_alias_store.dart';
 
 class Contact {
   final Uint8List publicKey;
@@ -99,6 +101,14 @@ class Contact {
   }
 
   bool get isFavorite => (flags & contactFlagFavorite) != 0;
+
+  /// The user's local custom name, if one is set (see [ContactAliasStore]).
+  String? get customName => ContactAliasStore.aliasFor(publicKeyHex);
+
+  /// The name to show in the UI: the custom name, else the advertised one.
+  /// Anything sent to the radio or matched against other nodes' text
+  /// (mentions, channel senders) keeps using [name].
+  String get displayName => customName ?? name;
 
   Contact copyWith({
     Uint8List? publicKey,

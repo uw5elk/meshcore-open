@@ -776,7 +776,7 @@ class _ChannelMessagePathMapScreenState
       }
       locatedHops++;
       points.add(hop.position!);
-      labels.add(hop.contact?.name ?? _formatPrefix(hop.prefix));
+      labels.add(hop.contact?.displayName ?? _formatPrefix(hop.prefix));
       confirmed.add(true);
       rowIdx.add(i);
       gapBefore.add(pendingGap);
@@ -1337,7 +1337,7 @@ class _ChannelMessagePathMapScreenState
         markers.add(
           buildPathNodeLabelMarker(
             point: point,
-            label: hop.contact?.name ?? _formatPrefix(hop.prefix),
+            label: hop.contact?.displayName ?? _formatPrefix(hop.prefix),
           ),
         );
       }
@@ -1485,7 +1485,7 @@ class _ChannelMessagePathMapScreenState
         markers.add(
           buildPathNodeLabelMarker(
             point: point,
-            label: hop.contact?.name ?? label,
+            label: hop.contact?.displayName ?? label,
           ),
         );
       }
@@ -1801,7 +1801,7 @@ class _PathHop {
   /// Avatar source: the repeater's own name, or the hop's hex prefix when
   /// the hop is unresolved or its name has nothing to make initials from.
   String get avatarName {
-    final name = contact?.name.trim() ?? '';
+    final name = contact?.displayName.trim() ?? '';
     if (name.toLowerCase() == 'unknown' || avatarInitials(name) == null) {
       return prefixLabel;
     }
@@ -1900,7 +1900,7 @@ String _formatHopCount(
 
 String _resolveName(Contact? contact, AppLocalizations l10n) {
   if (contact == null) return l10n.channelPath_unknownRepeater;
-  final name = contact.name.trim();
+  final name = contact.displayName.trim();
   if (name.isEmpty || name.toLowerCase() == 'unknown') {
     return l10n.channelPath_unknownRepeater;
   }

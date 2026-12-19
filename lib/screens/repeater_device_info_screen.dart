@@ -562,7 +562,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
             child: Column(
               children: [
                 Text(
-                  repeater.name,
+                  repeater.displayName,
                   textAlign: TextAlign.center,
                   style: MeshTheme.mono(
                     fontSize: 20,
@@ -616,7 +616,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
               context,
               MaterialPageRoute<void>(
                 builder: (_) => ShareContactScreen(
-                  name: repeater.name,
+                  name: repeater.displayName,
                   publicKeyHex: repeater.publicKeyHex,
                   type: repeater.type,
                 ),
@@ -637,7 +637,7 @@ class _RepeaterDeviceInfoScreenState extends State<RepeaterDeviceInfoScreen> {
                 context,
                 MaterialPageRoute<void>(
                   builder: (_) => NodeLocationScreen(
-                    name: repeater.name,
+                    name: repeater.displayName,
                     type: repeater.type,
                     latitude: latitude,
                     longitude: longitude,

@@ -25,6 +25,7 @@ const List<String> _contactPreferencePrefixes = [
   'contact_smaz_',
   'contact_cyr2lat_',
   'contact_url_images_',
+  'contact_alias_',
   'contact_unread_count',
   'messages_',
   'path_history_',
@@ -1079,7 +1080,8 @@ class BackupService {
     if (items.contains(BackupItem.perContactSettings) &&
         (key.startsWith('contact_smaz_$devicePrefix') ||
             key.startsWith('contact_cyr2lat_$devicePrefix') ||
-            key.startsWith('contact_url_images_$devicePrefix'))) {
+            key.startsWith('contact_url_images_$devicePrefix') ||
+            key.startsWith('contact_alias_$devicePrefix'))) {
       return true;
     }
     if (items.contains(BackupItem.contactGroups) &&
