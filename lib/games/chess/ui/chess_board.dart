@@ -148,8 +148,7 @@ class _ChessBoardViewState extends State<ChessBoardView> {
             if (!mounted || promotion == null) return;
             uci = promotion;
           }
-          final play = await _confirmMove(uci);
-          if (!mounted || !play) return;
+          // Sent straight away, without a "Play this move?" dialog.
           widget.onMove?.call(uci);
         } finally {
           _confirming = false;
@@ -162,43 +161,6 @@ class _ChessBoardViewState extends State<ChessBoardView> {
           ? square
           : null;
     });
-  }
-
-  /// Asks before the move is sent. Cancel leaves the position unchanged.
-  Future<bool> _confirmMove(String uci) async {
-    final l10n = context.l10n;
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.chess_moveConfirmTitle),
-        content: Text(l10n.chess_moveConfirmBody(_moveLabel(uci))),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(l10n.common_cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text(l10n.chess_moveConfirmPlay),
-          ),
-        ],
-      ),
-    );
-    return yes == true;
-  }
-
-  String _moveLabel(String uci) {
-    final l10n = context.l10n;
-    final squares = '${uci.substring(0, 2)}\u2013${uci.substring(2, 4)}';
-    if (uci.length < 5) return squares;
-    final piece = switch (uci[4].toLowerCase()) {
-      'q' => l10n.chess_pieceQueen,
-      'r' => l10n.chess_pieceRook,
-      'b' => l10n.chess_pieceBishop,
-      'n' => l10n.chess_pieceKnight,
-      _ => '',
-    };
-    return piece.isEmpty ? squares : '$squares ($piece)';
   }
 
   Future<String?> _pickPromotion(List<String> moves) {

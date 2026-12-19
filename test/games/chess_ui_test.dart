@@ -159,6 +159,7 @@ void main() {
     await tester.pump();
     expect(find.byType(ChessBoardView), findsOne);
     expect(find.text(_l10n.chess_statusYourMove), findsWidgets);
+    final sentBefore = link.sent.length;
 
     await tester.tap(
       find.bySemanticsLabel(
@@ -168,12 +169,9 @@ void main() {
     await tester.pump();
     await tester.tap(find.bySemanticsLabel('e4'));
     await tester.pumpAndSettle();
-    expect(find.text(_l10n.chess_moveConfirmBody('e2–e4')), findsOneWidget);
-    final sentBeforeConfirm = link.sent.length;
-
-    await tester.tap(find.text(_l10n.chess_moveConfirmPlay));
-    await tester.pumpAndSettle();
-    expect(link.sent.length, sentBeforeConfirm + 1);
+    // No confirmation dialog: the move goes out on the second tap.
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(link.sent.length, sentBefore + 1);
 
     final move = ChessPacket.decode(link.sent.last);
     expect(move, isA<ChessMovePacket>());
@@ -181,40 +179,7 @@ void main() {
     expect(find.text(_l10n.chess_statusWaiting('Bob')), findsOne);
   });
 
-  testWidgets('cancelling a move sends nothing', (tester) async {
-    tester.view.physicalSize = const Size(400, 1600);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      app(ChessGameScreen(channelId: channelId, gameId: myGame.gameId)),
-    );
-    await tester.pump();
-    final sentBefore = link.sent.length;
-    await tester.tap(
-      find.bySemanticsLabel(
-        _l10n.chess_squareWhitePiece('e2', _l10n.chess_piecePawn),
-      ),
-    );
-    await tester.pump();
-    await tester.tap(find.bySemanticsLabel('e4'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(_l10n.common_cancel));
-    await tester.pumpAndSettle();
-
-    expect(link.sent, hasLength(sentBefore));
-    expect(myGame.ply, 0);
-    expect(myGame.fen, ChessGame.startFen);
-    expect(
-      find.bySemanticsLabel(
-        _l10n.chess_squareWhitePiece('e2', _l10n.chess_piecePawn),
-      ),
-      findsOneWidget,
-    );
-  });
-
-  testWidgets('promotion shows piece picker then confirmation and sends move', (
-    tester,
-  ) async {
+  testWidgets('promotion shows piece picker and sends move', (tester) async {
     tester.view.physicalSize = const Size(400, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -238,21 +203,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(_l10n.chess_promoteTitle), findsOneWidget);
+    final sentBeforePick = link.sent.length;
     await tester.tap(find.text(_l10n.chess_pieceQueen));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text(
-        _l10n.chess_moveConfirmBody('e7\u2013e8 (${_l10n.chess_pieceQueen})'),
-      ),
-      findsOneWidget,
-    );
-    final sentBeforeConfirm = link.sent.length;
-
-    await tester.tap(find.text(_l10n.chess_moveConfirmPlay));
-    await tester.pumpAndSettle();
-
-    expect(link.sent.length, sentBeforeConfirm + 1);
+    expect(link.sent.length, sentBeforePick + 1);
     final move = ChessPacket.decode(link.sent.last);
     expect(move, isA<ChessMovePacket>());
     expect((move as ChessMovePacket).moveIndex, expectedMoveIndex);
